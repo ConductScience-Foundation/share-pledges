@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sharescore.org/schemas/pledge-v1.json",
+  "title": "SHARE Score Repository Pledge",
+  "description": "Schema for mapping repository metadata fields to SHARE universal signals",
+  "type": "object",
+  "required": ["repository", "repository_url", "pledge_version", "vocabulary_version", "signals"],
+  "properties": {
+    "repository": {
+      "type": "string",
+      "description": "Short name of the repository (lowercase, no spaces)"
+    },
+    "repository_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL of the repository's main page"
+    },
+    "api_endpoint": {
+      "type": "string",
+      "format": "uri",
+      "description": "Base URL of the repository's API"
+    },
+    "api_documentation": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL of the API documentation"
+    },
+    "pledge_version": {
+      "type": "string",
+      "description": "Version of this pledge file"
+    },
+    "vocabulary_version": {
+      "type": "string",
+      "description": "Version of the SHARE signal vocabulary this pledge targets"
+    },
+    "date_created": {
+      "type": "string",
+      "format": "date",
+      "description": "Date this pledge was created"
+    },
+    "contact": {
+      "type": "string",
+      "description": "Contact email for pledge maintainer"
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of the repository"
+    },
+    "signals": {
+      "type": "object",
+      "description": "Signal mappings organized by SHARE bucket",
+      "required": ["S", "H", "A", "R", "E"],
+      "properties": {
+        "S": { "type": "object", "description": "Stewardship signals (S1-S5)" },
+        "H": { "type": "object", "description": "Harmonization signals (H1-H5)" },
+        "A": { "type": "object", "description": "Access signals (A1-A4, value-weighted)" },
+        "R": { "type": "object", "description": "Reuse signal (R1, log-scaled composite)" },
+        "E": { "type": "object", "description": "Engagement signals (E1-E5)" }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "description": "Statistics about scoring coverage",
+      "properties": {
+        "total_records": { "type": "integer" },
+        "signals_mapped": { "type": "integer" },
+        "max_possible_score": { "type": "integer" },
+        "average_share_score": { "type": "number" },
+        "date_last_scored": { "type": ["string", "null"], "format": "date" }
+      }
+    }
+  }
+}

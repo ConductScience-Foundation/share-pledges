@@ -1,0 +1,160 @@
+{
+  "$schema": "https://sharescore.org/schemas/pledge-v1.json",
+  "pledge_version": "1.0",
+  "repository": {
+    "id": "openaire",
+    "name": "OpenAIRE Research Graph",
+    "url": "https://graph.openaire.eu",
+    "type": "aggregator",
+    "operator": "OpenAIRE AMKE",
+    "geography": "eu"
+  },
+  "metadata": {
+    "created": "2026-02-01",
+    "last_updated": "2026-02-01",
+    "status": "validated",
+    "records_count": 73443566,
+    "notes": "Feasibility demonstration using adapted methodology with proxy fields"
+  },
+  "signals": {
+    "S1_consent": {
+      "field": null,
+      "supported": false,
+      "notes": "Not tracked in aggregated metadata"
+    },
+    "S2_deidentification": {
+      "field": null,
+      "supported": false
+    },
+    "S3_geographic": {
+      "field": "country",
+      "supported": true,
+      "validation": "iso3166_alpha2",
+      "notes": "Derived from hosting organization location"
+    },
+    "S4_temporal": {
+      "field": "dateofcollection",
+      "supported": true,
+      "validation": "iso8601_date"
+    },
+    "S5_contributors": {
+      "field": "creator",
+      "supported": true,
+      "validation": "array_not_empty"
+    },
+    "H1_description": {
+      "field": "description",
+      "supported": true,
+      "validation": "length_gt_100"
+    },
+    "H2_methods": {
+      "field": null,
+      "supported": false,
+      "notes": "Not consistently available in aggregated records"
+    },
+    "H3_format": {
+      "field": "format",
+      "supported": true,
+      "validation": "mime_type"
+    },
+    "H4_standard": {
+      "field": null,
+      "supported": false
+    },
+    "H5_version": {
+      "field": "version",
+      "supported": true,
+      "validation": "not_empty"
+    },
+    "A1_doi": {
+      "field": "pid[?type='doi']",
+      "supported": true,
+      "validation": "resolvable_doi"
+    },
+    "A2_license": {
+      "field": "bestaccessright",
+      "supported": true,
+      "validation": "openaire_access_vocabulary"
+    },
+    "A3_access_conditions": {
+      "field": "bestaccessright",
+      "supported": true,
+      "validation": "enum:OPEN,RESTRICTED,CLOSED,EMBARGO"
+    },
+    "A4_embargo_date": {
+      "field": "embargoenddate",
+      "supported": true,
+      "validation": "iso8601_date"
+    },
+    "A5_download_url": {
+      "field": "instance[].url",
+      "supported": true,
+      "validation": "url_format"
+    },
+    "R1_citations": {
+      "field": "citationCount",
+      "supported": true,
+      "validation": "integer_gte_0",
+      "notes": "Via OpenAIRE citation graph"
+    },
+    "R2_downloads": {
+      "field": null,
+      "supported": false,
+      "notes": "Usage stats not consistently aggregated"
+    },
+    "R3_views": {
+      "field": null,
+      "supported": false
+    },
+    "R4_derivatives": {
+      "field": "isSupplementedBy",
+      "supported": true,
+      "validation": "relation_count"
+    },
+    "E1_orcid": {
+      "field": "creator[].orcid",
+      "supported": true,
+      "validation": "valid_orcid"
+    },
+    "E2_ror": {
+      "field": "affiliation[].id",
+      "supported": true,
+      "validation": "ror_id"
+    },
+    "E3_funding": {
+      "field": "projects",
+      "supported": true,
+      "validation": "has_project_link",
+      "notes": "Strong funding linkage via EC project IDs"
+    },
+    "E4_related_publication": {
+      "field": "isSupplementTo",
+      "supported": true,
+      "validation": "valid_doi"
+    },
+    "E5_keywords": {
+      "field": "subjects",
+      "supported": true,
+      "validation": "array_length_gte_3"
+    }
+  },
+  "signal_summary": {
+    "total_signals": 25,
+    "supported": 18,
+    "unsupported": 7,
+    "coverage_percent": 72
+  },
+  "validation_notes": {
+    "methodology": "Adapted methodology using proxy fields",
+    "mean_share": 53.8,
+    "interpretation": "Feasibility demonstration for large-scale aggregator",
+    "limitations": "Some signals approximated from available metadata"
+  },
+  "api": {
+    "base_url": "https://api.openaire.eu",
+    "search_endpoint": "/search/datasets",
+    "graph_endpoint": "https://graph.openaire.eu/develop/api.html",
+    "rate_limit": "token_based",
+    "authentication": "required_for_bulk"
+  }
+}

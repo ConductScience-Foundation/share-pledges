@@ -1,0 +1,160 @@
+{
+  "$schema": "https://sharescore.org/schemas/pledge-v1.json",
+  "pledge_version": "1.0",
+  "repository": {
+    "id": "openneuro",
+    "name": "OpenNeuro",
+    "url": "https://openneuro.org",
+    "type": "domain",
+    "domain": "neuroimaging",
+    "operator": "Stanford Center for Reproducible Neuroscience",
+    "geography": "international"
+  },
+  "metadata": {
+    "created": "2026-02-01",
+    "last_updated": "2026-02-01",
+    "status": "validated",
+    "records_count": 375
+  },
+  "signals": {
+    "S1_consent": {
+      "field": "affirmedConsent",
+      "supported": true,
+      "validation": "boolean_true",
+      "notes": "Optional field, only 8% completion rate"
+    },
+    "S2_deidentification": {
+      "field": "affirmedDefaced",
+      "supported": true,
+      "validation": "boolean_true",
+      "notes": "BIDS requires defacing for anatomical images"
+    },
+    "S3_geographic": {
+      "field": null,
+      "supported": false
+    },
+    "S4_temporal": {
+      "field": null,
+      "supported": false
+    },
+    "S5_contributors": {
+      "field": "authors",
+      "supported": true,
+      "validation": "array_not_empty"
+    },
+    "H1_description": {
+      "field": "description",
+      "supported": true,
+      "validation": "length_gt_100"
+    },
+    "H2_methods": {
+      "field": "README",
+      "supported": true,
+      "validation": "file_exists"
+    },
+    "H3_format": {
+      "field": null,
+      "supported": true,
+      "validation": "bids_structure",
+      "notes": "All OpenNeuro datasets are BIDS-compliant"
+    },
+    "H4_standard": {
+      "field": null,
+      "supported": true,
+      "validation": "always_true",
+      "notes": "BIDS compliance is enforced by repository"
+    },
+    "H5_version": {
+      "field": "version",
+      "supported": true,
+      "validation": "semver"
+    },
+    "A1_doi": {
+      "field": "doi",
+      "supported": true,
+      "validation": "resolvable_doi"
+    },
+    "A2_license": {
+      "field": "license",
+      "supported": true,
+      "validation": "known_license"
+    },
+    "A3_access_conditions": {
+      "field": null,
+      "supported": true,
+      "validation": "always_open",
+      "notes": "All OpenNeuro datasets are open access"
+    },
+    "A4_embargo_date": {
+      "field": null,
+      "supported": false,
+      "notes": "No embargo system"
+    },
+    "A5_download_url": {
+      "field": "downloadURI",
+      "supported": true,
+      "validation": "http_200"
+    },
+    "R1_citations": {
+      "field": null,
+      "supported": false,
+      "external_source": "opencitations"
+    },
+    "R2_downloads": {
+      "field": "downloads",
+      "supported": true,
+      "validation": "integer_gte_0"
+    },
+    "R3_views": {
+      "field": "views",
+      "supported": true,
+      "validation": "integer_gte_0"
+    },
+    "R4_derivatives": {
+      "field": null,
+      "supported": false,
+      "external_source": "datacite"
+    },
+    "E1_orcid": {
+      "field": "authors[].ORCID",
+      "supported": true,
+      "validation": "valid_orcid"
+    },
+    "E2_ror": {
+      "field": null,
+      "supported": false
+    },
+    "E3_funding": {
+      "field": "funding",
+      "supported": true,
+      "validation": "not_empty"
+    },
+    "E4_related_publication": {
+      "field": "references",
+      "supported": true,
+      "validation": "has_doi"
+    },
+    "E5_keywords": {
+      "field": "modality",
+      "supported": true,
+      "validation": "not_empty",
+      "notes": "Modality tags serve as domain-specific keywords"
+    }
+  },
+  "signal_summary": {
+    "total_signals": 25,
+    "supported": 20,
+    "unsupported": 5,
+    "coverage_percent": 80
+  },
+  "validation_notes": {
+    "stewardship_gap": "S component = 2.9/20 due to low consent attestation completion (8%)",
+    "harmonization_strength": "H component = 17.9/20 due to mandatory BIDS compliance",
+    "improvement_opportunity": "Adding consent attestation prompt could raise S to 8.0+"
+  },
+  "api": {
+    "base_url": "https://openneuro.org/crn/graphql",
+    "type": "graphql",
+    "rate_limit": "100/minute"
+  }
+}

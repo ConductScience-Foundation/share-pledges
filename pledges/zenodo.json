@@ -1,0 +1,154 @@
+{
+  "$schema": "https://sharescore.org/schemas/pledge-v1.json",
+  "pledge_version": "1.0",
+  "repository": {
+    "id": "zenodo",
+    "name": "Zenodo",
+    "url": "https://zenodo.org",
+    "type": "general",
+    "operator": "CERN",
+    "geography": "international"
+  },
+  "metadata": {
+    "created": "2026-02-01",
+    "last_updated": "2026-02-01",
+    "status": "validated",
+    "records_count": 1328100
+  },
+  "signals": {
+    "S1_consent": {
+      "field": null,
+      "supported": false,
+      "notes": "No consent attestation field in Zenodo schema"
+    },
+    "S2_deidentification": {
+      "field": null,
+      "supported": false
+    },
+    "S3_geographic": {
+      "field": "metadata.locations",
+      "supported": true,
+      "validation": "array_not_empty"
+    },
+    "S4_temporal": {
+      "field": "metadata.dates",
+      "supported": true,
+      "validation": "iso8601_date"
+    },
+    "S5_contributors": {
+      "field": "metadata.contributors",
+      "supported": true,
+      "validation": "has_role"
+    },
+    "H1_description": {
+      "field": "metadata.description",
+      "supported": true,
+      "validation": "length_gt_100"
+    },
+    "H2_methods": {
+      "field": "metadata.method",
+      "supported": true,
+      "validation": "not_empty"
+    },
+    "H3_format": {
+      "field": "files[].type",
+      "supported": true,
+      "validation": "mime_type"
+    },
+    "H4_standard": {
+      "field": "metadata.related_identifiers[?relation_type='conformsTo']",
+      "supported": true,
+      "validation": "known_standard"
+    },
+    "H5_version": {
+      "field": "metadata.version",
+      "supported": true,
+      "validation": "semver_or_date"
+    },
+    "A1_doi": {
+      "field": "doi",
+      "supported": true,
+      "validation": "resolvable_doi",
+      "notes": "System-assigned, does not count toward score"
+    },
+    "A2_license": {
+      "field": "metadata.license",
+      "supported": true,
+      "validation": "spdx_identifier"
+    },
+    "A3_access_conditions": {
+      "field": "metadata.access_right",
+      "supported": true,
+      "validation": "enum:open,embargoed,restricted,closed"
+    },
+    "A4_embargo_date": {
+      "field": "metadata.embargo_date",
+      "supported": true,
+      "validation": "iso8601_date"
+    },
+    "A5_download_url": {
+      "field": "files[].links.self",
+      "supported": true,
+      "validation": "http_200"
+    },
+    "R1_citations": {
+      "field": null,
+      "supported": false,
+      "external_source": "opencitations",
+      "notes": "Retrieved from OpenCitations via DOI lookup"
+    },
+    "R2_downloads": {
+      "field": "stats.downloads",
+      "supported": true,
+      "validation": "integer_gte_0"
+    },
+    "R3_views": {
+      "field": "stats.views",
+      "supported": true,
+      "validation": "integer_gte_0"
+    },
+    "R4_derivatives": {
+      "field": null,
+      "supported": false,
+      "external_source": "datacite",
+      "notes": "Retrieved from DataCite IsSourceOf relationships"
+    },
+    "E1_orcid": {
+      "field": "metadata.creators[].orcid",
+      "supported": true,
+      "validation": "valid_orcid"
+    },
+    "E2_ror": {
+      "field": "metadata.creators[].affiliation",
+      "supported": true,
+      "validation": "ror_id_or_text"
+    },
+    "E3_funding": {
+      "field": "metadata.grants",
+      "supported": true,
+      "validation": "has_funder_id"
+    },
+    "E4_related_publication": {
+      "field": "metadata.related_identifiers[?relation_type='isSupplementTo']",
+      "supported": true,
+      "validation": "valid_doi"
+    },
+    "E5_keywords": {
+      "field": "metadata.keywords",
+      "supported": true,
+      "validation": "array_length_gte_3"
+    }
+  },
+  "signal_summary": {
+    "total_signals": 25,
+    "supported": 19,
+    "unsupported": 6,
+    "coverage_percent": 76
+  },
+  "api": {
+    "base_url": "https://zenodo.org/api",
+    "records_endpoint": "/records",
+    "rate_limit": "60/minute",
+    "authentication": "optional_token"
+  }
+}

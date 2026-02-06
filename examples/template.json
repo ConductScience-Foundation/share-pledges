@@ -1,0 +1,64 @@
+{
+  "$schema": "https://sharescore.org/schemas/pledge-v1.json",
+  "repository": "YOUR_REPOSITORY_NAME",
+  "repository_url": "https://your-repository.org",
+  "api_endpoint": "https://api.your-repository.org/v1/",
+  "api_documentation": "https://your-repository.org/api-docs",
+  "pledge_version": "1.0",
+  "vocabulary_version": "1.0",
+  "date_created": "2026-MM-DD",
+  "contact": "your-email@domain.org",
+  "description": "Brief description of your repository and its focus area.",
+  "signals": {
+    "S": {
+      "S1_geo_spatial": {
+        "field": "YOUR_FIELD_NAME",
+        "type": "boolean",
+        "notes": "How this field maps to geographic/spatial metadata"
+      },
+      "S2_temporal_context": null,
+      "S3_contributor_roles": null,
+      "S4_subject_classification": null,
+      "S5_ethical_statement": null
+    },
+    "H": {
+      "H1_methods_documentation": null,
+      "H2_contributor_pid": null,
+      "H3_organization_pid": null,
+      "H4_bibliographic_refs": null,
+      "H5_description_quality": null
+    },
+    "A": {
+      "A1_open_access": {
+        "field": "YOUR_ACCESS_FIELD",
+        "value": "open",
+        "points": 8,
+        "notes": "8 pts if open, 4 pts if embargoed, 0 if restricted"
+      },
+      "A2_license_clarity": null,
+      "A3_license_permissive": null,
+      "A4_no_embargo": null
+    },
+    "R": {
+      "R1_usage_metrics": {
+        "fields": ["views", "downloads", "citations"],
+        "formula": "20 * log10(sum + 1) / log10(max + 1)",
+        "notes": "Replace field names with your repository's metric fields"
+      }
+    },
+    "E": {
+      "E1_related_publication": null,
+      "E2_related_data": null,
+      "E3_funding_info": null,
+      "E4_version_tracking": null,
+      "E5_publication_context": null
+    }
+  },
+  "coverage": {
+    "total_records": 0,
+    "signals_mapped": 0,
+    "max_possible_score": 0,
+    "average_share_score": 0,
+    "date_last_scored": null
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "https://sharescore.org/schemas/pledge-v1.json",
+  "pledge_version": "1.0",
+  "repository": {
+    "id": "dryad",
+    "name": "Dryad",
+    "url": "https://datadryad.org",
+    "type": "curated",
+    "operator": "Dryad Digital Repository",
+    "geography": "international"
+  },
+  "metadata": {
+    "created": "2026-02-01",
+    "last_updated": "2026-02-01",
+    "status": "validated",
+    "records_count": 68184
+  },
+  "signals": {
+    "S1_consent": {
+      "field": null,
+      "supported": false
+    },
+    "S2_deidentification": {
+      "field": null,
+      "supported": false
+    },
+    "S3_geographic": {
+      "field": "locations",
+      "supported": true,
+      "validation": "array_not_empty",
+      "notes": "De-emphasized after 2019 platform redesign"
+    },
+    "S4_temporal": {
+      "field": "publicationDate",
+      "supported": true,
+      "validation": "iso8601_date"
+    },
+    "S5_contributors": {
+      "field": "authors",
+      "supported": true,
+      "validation": "array_not_empty"
+    },
+    "H1_description": {
+      "field": "abstract",
+      "supported": true,
+      "validation": "length_gt_100"
+    },
+    "H2_methods": {
+      "field": "methods",
+      "supported": true,
+      "validation": "not_empty"
+    },
+    "H3_format": {
+      "field": "files[].mimeType",
+      "supported": true,
+      "validation": "mime_type"
+    },
+    "H4_standard": {
+      "field": null,
+      "supported": false
+    },
+    "H5_version": {
+      "field": "versionNumber",
+      "supported": true,
+      "validation": "integer_gte_1"
+    },
+    "A1_doi": {
+      "field": "identifier",
+      "supported": true,
+      "validation": "resolvable_doi"
+    },
+    "A2_license": {
+      "field": "license",
+      "supported": true,
+      "validation": "always_cc0",
+      "notes": "Dryad enforces CC0 for all datasets"
+    },
+    "A3_access_conditions": {
+      "field": null,
+      "supported": true,
+      "validation": "always_open",
+      "notes": "All Dryad datasets are open access"
+    },
+    "A4_embargo_date": {
+      "field": "embargoEndDate",
+      "supported": true,
+      "validation": "iso8601_date"
+    },
+    "A5_download_url": {
+      "field": "files[].downloadUri",
+      "supported": true,
+      "validation": "http_200"
+    },
+    "R1_citations": {
+      "field": null,
+      "supported": false,
+      "external_source": "datacite"
+    },
+    "R2_downloads": {
+      "field": "downloads",
+      "supported": true,
+      "validation": "integer_gte_0"
+    },
+    "R3_views": {
+      "field": "views",
+      "supported": true,
+      "validation": "integer_gte_0"
+    },
+    "R4_derivatives": {
+      "field": null,
+      "supported": false,
+      "external_source": "datacite"
+    },
+    "E1_orcid": {
+      "field": "authors[].orcid",
+      "supported": true,
+      "validation": "valid_orcid"
+    },
+    "E2_ror": {
+      "field": "authors[].affiliation",
+      "supported": true,
+      "validation": "ror_or_text"
+    },
+    "E3_funding": {
+      "field": "funders",
+      "supported": true,
+      "validation": "has_funder_id"
+    },
+    "E4_related_publication": {
+      "field": "relatedWorks[?relationship='IsCitedBy']",
+      "supported": true,
+      "validation": "valid_doi"
+    },
+    "E5_keywords": {
+      "field": "keywords",
+      "supported": true,
+      "validation": "array_length_gte_3"
+    }
+  },
+  "signal_summary": {
+    "total_signals": 25,
+    "supported": 19,
+    "unsupported": 6,
+    "coverage_percent": 76
+  },
+  "validation_notes": {
+    "access_ceiling": "A component = 20/20 due to enforced CC0 licensing",
+    "validation_impact": "CC0 enforcement eliminates Access variance, lowering overall correlation (r=+0.066)",
+    "platform_change": "2019 redesign de-emphasized locations field (Appendix E case study)"
+  },
+  "api": {
+    "base_url": "https://datadryad.org/api/v2",
+    "datasets_endpoint": "/datasets",
+    "rate_limit": "30/minute",
+    "authentication": "optional_token"
+  }
+}
