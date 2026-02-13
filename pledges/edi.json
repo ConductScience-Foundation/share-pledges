@@ -1,0 +1,171 @@
+{
+  "$schema": "https://sharescore.org/schemas/pledge-v1.json",
+  "pledge_version": "1.0",
+  "repository": {
+    "id": "edi",
+    "name": "Environmental Data Initiative",
+    "url": "https://edirepository.org",
+    "type": "domain",
+    "domain": "environmental-science",
+    "operator": "EDI/NSF",
+    "geography": "us"
+  },
+  "metadata": {
+    "created": "2026-02-12",
+    "last_updated": "2026-02-12",
+    "status": "validated",
+    "records_count": 46710
+  },
+  "signals": {
+    "S1_consent": {
+      "field": null,
+      "supported": false,
+      "notes": "Not applicable for environmental data"
+    },
+    "S2_deidentification": {
+      "field": null,
+      "supported": false,
+      "notes": "Not applicable for environmental data"
+    },
+    "S3_geographic": {
+      "field": "geographic_coverage",
+      "supported": true,
+      "validation": "table_has_rows",
+      "notes": "EML geographic_coverage element with bounding coordinates"
+    },
+    "S4_temporal": {
+      "field": "temporal_coverage",
+      "supported": true,
+      "validation": "table_has_rows",
+      "notes": "EML temporal_coverage element with date ranges"
+    },
+    "S5_contributors": {
+      "field": "parties",
+      "supported": true,
+      "validation": "count_creators_gt_0",
+      "notes": "EML creator elements in parties table"
+    },
+    "H1_description": {
+      "field": "abstract",
+      "supported": true,
+      "validation": "length_gt_100",
+      "notes": "EML abstract element"
+    },
+    "H2_methods": {
+      "field": "methods_xml",
+      "supported": true,
+      "validation": "not_empty",
+      "notes": "EML methods element with methodStep descriptions"
+    },
+    "H3_format": {
+      "field": "entities",
+      "supported": true,
+      "validation": "table_has_rows",
+      "notes": "EML dataTable entities with file format information"
+    },
+    "H4_standard": {
+      "field": "attributes",
+      "supported": true,
+      "validation": "table_has_rows",
+      "notes": "EML attribute metadata (units, measurement scales, definitions)"
+    },
+    "H5_version": {
+      "field": null,
+      "supported": false,
+      "notes": "Revision number exists but mapped to E4"
+    },
+    "A1_doi": {
+      "field": "doi",
+      "supported": true,
+      "validation": "resolvable_doi",
+      "notes": "DataCite DOI assigned to each package"
+    },
+    "A2_license": {
+      "field": "intellectual_rights",
+      "supported": true,
+      "validation": "not_empty",
+      "notes": "EML intellectualRights element"
+    },
+    "A3_access_conditions": {
+      "field": null,
+      "supported": true,
+      "validation": "always_open",
+      "notes": "EDI data is open by default"
+    },
+    "A4_embargo_date": {
+      "field": null,
+      "supported": false,
+      "notes": "No embargo system"
+    },
+    "A5_download_url": {
+      "field": "entities",
+      "supported": true,
+      "validation": "has_downloadable_entities",
+      "notes": "PASTA API provides direct download URLs for data entities"
+    },
+    "R1_citations": {
+      "field": null,
+      "supported": false,
+      "notes": "No citation tracking in EDI metadata"
+    },
+    "R2_downloads": {
+      "field": null,
+      "supported": false
+    },
+    "R3_views": {
+      "field": null,
+      "supported": false
+    },
+    "R4_derivatives": {
+      "field": null,
+      "supported": false
+    },
+    "E1_orcid": {
+      "field": "parties.party_xml",
+      "supported": true,
+      "validation": "contains_orcid",
+      "notes": "ORCID embedded in EML creator XML"
+    },
+    "E2_ror": {
+      "field": null,
+      "supported": false,
+      "notes": "No ROR identifiers in EDI metadata"
+    },
+    "E3_funding": {
+      "field": null,
+      "supported": false,
+      "notes": "NSF-funded by default but no per-dataset grant tracking in EML"
+    },
+    "E4_related_publication": {
+      "field": "revision",
+      "supported": true,
+      "validation": "integer_gt_1",
+      "notes": "Revision number > 1 indicates active version management"
+    },
+    "E5_keywords": {
+      "field": "keywords",
+      "supported": true,
+      "validation": "table_has_rows",
+      "notes": "EML keyword elements from controlled vocabularies (LTER, NBII)"
+    }
+  },
+  "signal_summary": {
+    "total_signals": 25,
+    "supported": 15,
+    "unsupported": 10,
+    "coverage_percent": 60
+  },
+  "validation_notes": {
+    "mean_share": 56.2,
+    "strength": "Rich EML metadata standard — geographic, temporal, methods, and attribute metadata are well-structured",
+    "weakness": "No citation/download/view tracking, no ROR, no funding per-dataset",
+    "metadata_standard": "Ecological Metadata Language (EML) — highly structured XML schema"
+  },
+  "api": {
+    "base_url": "https://pasta.lternet.edu/package",
+    "datasets_endpoint": "/eml",
+    "rate_limit": "unknown",
+    "authentication": "none",
+    "notes": "PASTA API for programmatic access; EML XML for metadata"
+  }
+}

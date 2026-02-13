@@ -1,0 +1,169 @@
+{
+  "$schema": "https://sharescore.org/schemas/pledge-v1.json",
+  "pledge_version": "1.0",
+  "repository": {
+    "id": "clinicaltrials",
+    "name": "ClinicalTrials.gov",
+    "url": "https://clinicaltrials.gov",
+    "type": "domain",
+    "domain": "clinical-trials",
+    "operator": "NLM/NIH",
+    "geography": "international"
+  },
+  "metadata": {
+    "created": "2026-02-12",
+    "last_updated": "2026-02-12",
+    "status": "validated",
+    "records_count": 570636
+  },
+  "signals": {
+    "S1_consent": {
+      "field": null,
+      "supported": false,
+      "notes": "Not a direct metadata field; consent is managed via IRB protocols"
+    },
+    "S2_deidentification": {
+      "field": null,
+      "supported": false
+    },
+    "S3_geographic": {
+      "field": "description",
+      "supported": true,
+      "validation": "parse_countries_from_description",
+      "notes": "Parsed from 'Countries: N' in description text"
+    },
+    "S4_temporal": {
+      "field": null,
+      "supported": false,
+      "notes": "Study dates exist but mapped to E4_related_publication"
+    },
+    "S5_contributors": {
+      "field": "authors",
+      "supported": true,
+      "validation": "array_not_empty_or_core_metadata",
+      "notes": "Responsible party or investigator list"
+    },
+    "H1_description": {
+      "field": "description",
+      "supported": true,
+      "validation": "length_gt_300",
+      "notes": "Brief summary + detailed description; threshold 300 chars"
+    },
+    "H2_methods": {
+      "field": "description",
+      "supported": true,
+      "validation": "contains_design_keywords",
+      "notes": "Study design parsed from description (randomized, allocation, masking, etc.)"
+    },
+    "H3_format": {
+      "field": null,
+      "supported": false,
+      "notes": "Structured registry, not file-based"
+    },
+    "H4_standard": {
+      "field": "complete_core_metadata",
+      "supported": true,
+      "validation": "boolean_true",
+      "notes": "Investigator affiliation completeness"
+    },
+    "H5_version": {
+      "field": null,
+      "supported": false
+    },
+    "A1_doi": {
+      "field": null,
+      "supported": false,
+      "notes": "Uses NCT identifiers, not DOIs"
+    },
+    "A2_license": {
+      "field": "license_tag",
+      "supported": true,
+      "validation": "contains_IPD-YES",
+      "notes": "Individual Patient Data sharing intent"
+    },
+    "A3_access_conditions": {
+      "field": "license_tag",
+      "supported": true,
+      "validation": "contains_IPD-YES",
+      "notes": "IPD access criteria derived from sharing statement"
+    },
+    "A4_embargo_date": {
+      "field": "license_tag",
+      "supported": true,
+      "validation": "contains_IPD-YES",
+      "notes": "IPD sharing timeframe"
+    },
+    "A5_download_url": {
+      "field": "license_tag",
+      "supported": true,
+      "validation": "contains_IPD-YES",
+      "notes": "IPD sharing info and access mechanism"
+    },
+    "R1_citations": {
+      "field": "citation_count",
+      "supported": true,
+      "validation": "integer_gt_0",
+      "notes": "PubMed-linked citations"
+    },
+    "R2_downloads": {
+      "field": null,
+      "supported": false
+    },
+    "R3_views": {
+      "field": null,
+      "supported": false
+    },
+    "R4_derivatives": {
+      "field": null,
+      "supported": false
+    },
+    "E1_orcid": {
+      "field": null,
+      "supported": false,
+      "notes": "ClinicalTrials.gov does not collect ORCID"
+    },
+    "E2_ror": {
+      "field": "complete_core_metadata",
+      "supported": true,
+      "validation": "boolean_true",
+      "notes": "Organization name from registry"
+    },
+    "E3_funding": {
+      "field": "funder_id",
+      "supported": true,
+      "validation": "not_empty",
+      "notes": "Lead sponsor identification"
+    },
+    "E4_related_publication": {
+      "field": null,
+      "supported": true,
+      "validation": "always_true",
+      "notes": "ClinicalTrials.gov always records study dates"
+    },
+    "E5_keywords": {
+      "field": "keywords",
+      "supported": true,
+      "validation": "array_not_empty_excluding_generic",
+      "notes": "Conditions and intervention keywords; excludes generic terms like 'clinical trial'"
+    }
+  },
+  "signal_summary": {
+    "total_signals": 25,
+    "supported": 19,
+    "unsupported": 6,
+    "coverage_percent": 76
+  },
+  "validation_notes": {
+    "mean_share": 50.3,
+    "ipd_bottleneck": "Only ~15% of trials declare IPD sharing intent (IPD-YES), limiting Access scores",
+    "strength": "Rich study design metadata, mandatory eligibility criteria, strong PubMed linkage",
+    "weakness": "No DOIs, no ORCID, IPD sharing voluntary"
+  },
+  "api": {
+    "base_url": "https://clinicaltrials.gov/api/v2",
+    "studies_endpoint": "/studies",
+    "rate_limit": "3/second",
+    "authentication": "none",
+    "notes": "New v2 API launched 2023; bulk download also available via https://aact.ctti-clinicaltrials.org"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "$schema": "https://sharescore.org/schemas/pledge-v1.json",
+  "pledge_version": "1.0",
+  "repository": {
+    "id": "geo",
+    "name": "Gene Expression Omnibus",
+    "url": "https://www.ncbi.nlm.nih.gov/geo",
+    "type": "domain",
+    "domain": "genomics",
+    "operator": "NCBI/NIH",
+    "geography": "international"
+  },
+  "metadata": {
+    "created": "2026-02-12",
+    "last_updated": "2026-02-12",
+    "status": "validated",
+    "records_count": 273676
+  },
+  "signals": {
+    "S1_consent": {
+      "field": null,
+      "supported": false,
+      "notes": "Not tracked in GEO metadata"
+    },
+    "S2_deidentification": {
+      "field": null,
+      "supported": false
+    },
+    "S3_geographic": {
+      "field": null,
+      "supported": false,
+      "notes": "No geographic metadata in GEO series records"
+    },
+    "S4_temporal": {
+      "field": null,
+      "supported": false
+    },
+    "S5_contributors": {
+      "field": "keywords[0]",
+      "supported": true,
+      "validation": "first_keyword_is_organism",
+      "notes": "Organism/species name conventionally stored as first keyword"
+    },
+    "H1_description": {
+      "field": "description",
+      "supported": true,
+      "validation": "length_gt_200",
+      "notes": "Series summary; threshold 200 chars for quality"
+    },
+    "H2_methods": {
+      "field": "description",
+      "supported": true,
+      "validation": "contains_GPL",
+      "notes": "Platform (GPL) identifier in description or keywords indicates standardized methodology"
+    },
+    "H3_format": {
+      "field": "keywords",
+      "supported": true,
+      "validation": "contains_profiling_type",
+      "notes": "Data type from keywords: Expression profiling, Genome binding, Methylation profiling, etc."
+    },
+    "H4_standard": {
+      "field": "download_available",
+      "supported": true,
+      "validation": "boolean_true",
+      "notes": "Supplementary files indicate standardized data format (CEL, FASTQ, etc.)"
+    },
+    "H5_version": {
+      "field": null,
+      "supported": false
+    },
+    "A1_doi": {
+      "field": null,
+      "supported": false,
+      "notes": "GEO uses GSE accession numbers, not DOIs"
+    },
+    "A2_license": {
+      "field": null,
+      "supported": false,
+      "notes": "No explicit license field; NCBI data sharing policy applies"
+    },
+    "A3_access_conditions": {
+      "field": "download_available",
+      "supported": true,
+      "validation": "boolean_true",
+      "notes": "FTP download availability"
+    },
+    "A4_embargo_date": {
+      "field": null,
+      "supported": false
+    },
+    "A5_download_url": {
+      "field": null,
+      "supported": true,
+      "validation": "geo2r_available",
+      "notes": "GEO2R interactive analysis tool; not reliably detectable from metadata alone"
+    },
+    "R1_citations": {
+      "field": "citation_count",
+      "supported": true,
+      "validation": "integer_gt_0",
+      "notes": "PubMed-linked citations"
+    },
+    "R2_downloads": {
+      "field": null,
+      "supported": false
+    },
+    "R3_views": {
+      "field": null,
+      "supported": false
+    },
+    "R4_derivatives": {
+      "field": null,
+      "supported": false
+    },
+    "E1_orcid": {
+      "field": null,
+      "supported": false,
+      "notes": "GEO does not collect ORCID"
+    },
+    "E2_ror": {
+      "field": null,
+      "supported": false
+    },
+    "E3_funding": {
+      "field": null,
+      "supported": false
+    },
+    "E4_related_publication": {
+      "field": "citation_count",
+      "supported": true,
+      "validation": "integer_gt_0",
+      "notes": "PubMed linkage indicates associated publication"
+    },
+    "E5_keywords": {
+      "field": "description",
+      "supported": true,
+      "validation": "contains_bioproject",
+      "notes": "BioProject linkage (PRJNA accession) in description indicates external relations"
+    }
+  },
+  "signal_summary": {
+    "total_signals": 25,
+    "supported": 12,
+    "unsupported": 13,
+    "coverage_percent": 48
+  },
+  "validation_notes": {
+    "mean_share": 73.5,
+    "scoring_note": "Scored from generic batch format; some signals approximated from text parsing",
+    "strength": "High fill rates for summary, platform, and PubMed linkage; strong community standards",
+    "weakness": "No DOIs, no ORCID/ROR, no explicit licensing, limited Access metadata"
+  },
+  "api": {
+    "base_url": "https://www.ncbi.nlm.nih.gov/geo",
+    "datasets_endpoint": "/geo/query/acc.cgi",
+    "bulk_access": "GEO MINiML XML format via FTP",
+    "bigquery": "Scored via BigQuery (s-index-486202.geo_data)",
+    "notes": "Bulk download via FTP; E-utilities for programmatic access"
+  }
+}

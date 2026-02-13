@@ -1,0 +1,160 @@
+{
+  "$schema": "https://sharescore.org/schemas/pledge-v1.json",
+  "pledge_version": "1.0",
+  "repository": {
+    "id": "nasa",
+    "name": "NASA Open Data Portal",
+    "url": "https://data.nasa.gov",
+    "type": "government",
+    "operator": "NASA",
+    "geography": "us"
+  },
+  "metadata": {
+    "created": "2026-02-06",
+    "last_updated": "2026-02-06",
+    "status": "provisional",
+    "records_count": 27051,
+    "notes": "CKAN-based portal. Provisional pledge — community-created, not yet attested by NASA."
+  },
+  "signals": {
+    "S1_consent": {
+      "field": null,
+      "supported": false,
+      "notes": "Not applicable for government open data"
+    },
+    "S2_deidentification": {
+      "field": null,
+      "supported": false,
+      "notes": "Not applicable for government open data"
+    },
+    "S3_geographic": {
+      "field": null,
+      "supported": false,
+      "notes": "May be in extras[] key-value pairs but not standardized"
+    },
+    "S4_temporal": {
+      "field": "metadata_created",
+      "supported": true,
+      "validation": "iso8601_date"
+    },
+    "S5_contributors": {
+      "field": "maintainer",
+      "supported": true,
+      "validation": "not_empty"
+    },
+    "H1_description": {
+      "field": "notes",
+      "supported": true,
+      "validation": "length_gt_100",
+      "notes": "91% fill rate"
+    },
+    "H2_methods": {
+      "field": null,
+      "supported": false
+    },
+    "H3_format": {
+      "field": "resources[].format",
+      "supported": true,
+      "validation": "mime_type",
+      "notes": "62% of datasets have resource format info"
+    },
+    "H4_standard": {
+      "field": null,
+      "supported": false
+    },
+    "H5_version": {
+      "field": null,
+      "supported": false
+    },
+    "A1_doi": {
+      "field": null,
+      "supported": false,
+      "notes": "Uses CKAN dataset names, not DOIs"
+    },
+    "A2_license": {
+      "field": "license_id",
+      "supported": true,
+      "validation": "not_empty"
+    },
+    "A3_access_conditions": {
+      "field": "isopen",
+      "supported": true,
+      "validation": "boolean_true",
+      "notes": "Only 1 of 27,051 datasets is marked open — most are restricted"
+    },
+    "A4_embargo_date": {
+      "field": null,
+      "supported": false,
+      "notes": "No embargo system"
+    },
+    "A5_download_url": {
+      "field": "resources[].url",
+      "supported": true,
+      "validation": "url_format",
+      "notes": "62% have downloadable resources"
+    },
+    "R1_citations": {
+      "field": null,
+      "supported": false
+    },
+    "R2_downloads": {
+      "field": null,
+      "supported": false
+    },
+    "R3_views": {
+      "field": "tracking_summary.total",
+      "supported": true,
+      "validation": "integer_gte_0",
+      "notes": "CKAN built-in page view tracking"
+    },
+    "R4_derivatives": {
+      "field": null,
+      "supported": false
+    },
+    "R5_altmetrics": {
+      "field": null,
+      "supported": false
+    },
+    "E1_orcid": {
+      "field": null,
+      "supported": false
+    },
+    "E2_ror": {
+      "field": null,
+      "supported": false
+    },
+    "E3_funding": {
+      "field": null,
+      "supported": false,
+      "notes": "NASA-funded by default but no per-dataset grant tracking"
+    },
+    "E4_related_publication": {
+      "field": null,
+      "supported": false
+    },
+    "E5_keywords": {
+      "field": "tags[].name",
+      "supported": true,
+      "validation": "array_not_empty",
+      "notes": "100% have tags"
+    }
+  },
+  "signal_summary": {
+    "total_signals": 25,
+    "supported": 9,
+    "unsupported": 16,
+    "coverage_percent": 36
+  },
+  "validation_notes": {
+    "mean_share": 28.6,
+    "access_issue": "Most datasets marked restricted despite being on open.nasa.gov — likely CKAN default",
+    "strength": "Good description quality (91%) and view tracking via CKAN",
+    "weakness": "No DOIs, no ORCID/ROR, no citation tracking, no version history"
+  },
+  "api": {
+    "base_url": "https://data.nasa.gov/api/3",
+    "datasets_endpoint": "/action/package_search",
+    "rate_limit": "unknown",
+    "authentication": "none"
+  }
+}

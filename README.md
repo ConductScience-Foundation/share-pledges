@@ -8,15 +8,19 @@ A **pledge** is a JSON file that maps a repository's native metadata fields to t
 
 ## Current Pledges
 
-| Repository | Records Scored | Avg SHARE | Max SHARE | Pledge |
-|-----------|---------------|-----------|-----------|--------|
-| [Zenodo](https://zenodo.org) | 1,328,100 | 33.7 | 92 | [zenodo.json](pledges/zenodo.json) |
-| [Dryad](https://datadryad.org) | 68,184 | 44.6 | 72 | [dryad.json](pledges/dryad.json) |
-| [OpenAIRE](https://explore.openaire.eu) | 73,443,566 | 53.8 | 80 | [openaire.json](pledges/openaire.json) |
-| [OpenNeuro](https://openneuro.org) | 375 | 56.3 | 80 | [openneuro.json](pledges/openneuro.json) |
-| [SRA](https://www.ncbi.nlm.nih.gov/sra) | 40,483,399 | 98.0 | 100 | [sra.json](pledges/sra.json) |
+| Repository | Records Scored | Avg SHARE | Signals | Pledge |
+|-----------|---------------|-----------|---------|--------|
+| [OpenAIRE](https://explore.openaire.eu) | 73,442,068 | 53.8 | 14/25 | [openaire.json](pledges/openaire.json) |
+| [Zenodo](https://zenodo.org) | 1,287,450 | 44.1 | 21/25 | [zenodo.json](pledges/zenodo.json) |
+| [SRA](https://www.ncbi.nlm.nih.gov/sra) | 644,492 | 84.7 | 11/25 | [sra.json](pledges/sra.json) |
+| [ClinicalTrials.gov](https://clinicaltrials.gov) | 570,636 | 50.3 | 19/25 | [clinicaltrials.json](pledges/clinicaltrials.json) |
+| [GEO](https://www.ncbi.nlm.nih.gov/geo) | 273,676 | 73.5 | 12/25 | [geo.json](pledges/geo.json) |
+| [Dryad](https://datadryad.org) | 108,768 | 45.2 | 13/25 | [dryad.json](pledges/dryad.json) |
+| [EDI](https://edirepository.org) | 46,710 | 56.2 | 15/25 | [edi.json](pledges/edi.json) |
+| [NASA](https://data.nasa.gov) | 27,051 | 28.6 | 9/25 | [nasa.json](pledges/nasa.json) |
+| [OpenNeuro](https://openneuro.org) | 1,873 | 49.5 | 14/25 | [openneuro.json](pledges/openneuro.json) |
 
-**Total: 115M+ datasets scored across 5 repositories**
+**Total: 76.4M+ datasets scored across 9 repositories**
 
 ## How to Add Your Repository
 
