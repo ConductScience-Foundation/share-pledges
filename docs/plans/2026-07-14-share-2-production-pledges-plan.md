@@ -1,7 +1,7 @@
 # SHARE 2 Snapshot-Bound Pledge Release Plan
 
-**Date:** 2026-07-14  
-**Registry release:** `0.3.0`  
+**Date:** 2026-07-14
+**Registry release:** `0.3.0`
 **Rubric target:** `2.0.0-beta.1` (`validated_candidate`, not adopted, not live)
 
 ## Audience and outcome
