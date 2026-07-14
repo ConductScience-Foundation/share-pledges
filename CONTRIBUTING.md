@@ -1,71 +1,89 @@
-# Contributing a Repository Pledge
+# Contributing a SHARE 2.0 Beta Pledge
 
-## Overview
+This registry currently accepts reviewable beta migration work for SHARE
+`2.0.0-beta.1`. The rubric is a validated candidate, not adopted or live, so a
+merged beta pledge is not a production-scoring promise.
 
-Adding your repository to the SHARE Score framework is a self-service process. You create a JSON file that maps your repository's metadata fields to universal SHARE signals, then submit a pull request.
+## Do not edit v1 in place
 
-**No approval committee. No fees. No schema changes required.**
+Files under `pledges/`, `schema/pledge-v1.json`, and `examples/template.json`
+are preserved SHARE 1.x history. Their short identifiers cannot be renamed into
+the v2 vocabulary because some meanings changed. Start a separate versioned
+beta pledge from [`examples/pledge-v2.0.0-beta.1.json`](examples/pledge-v2.0.0-beta.1.json).
 
-## Step-by-Step
+## Before mapping
 
-### 1. Understand the Signals
+Read:
 
-Read [docs/signals.md](docs/signals.md) to understand the 25 universal SHARE signals organized across 5 buckets (S, H, A, R, E).
+1. [`contracts/share-rubric-2.0.0-beta.1.json`](contracts/share-rubric-2.0.0-beta.1.json)
+2. [`docs/signals-2.0.0-beta.1.md`](docs/signals-2.0.0-beta.1.md)
+3. [`docs/migrations/share-2.0.0-beta.1.md`](docs/migrations/share-2.0.0-beta.1.md)
+4. [`schema/pledge-v2.0.0-beta.1.json`](schema/pledge-v2.0.0-beta.1.json)
 
-### 2. Map Your Fields
+The JSON contract is authoritative if prose and code ever disagree.
 
-For each SHARE signal, identify which field in your repository's API or metadata schema provides that information.
+## Mapping requirements
 
-- If your repository has a matching field: map it
-- If your repository doesn't have that field: set it to `null`
-- If a field partially matches: note the conditions
+For each of the 25 signal IDs:
 
-### 3. Create Your Pledge File
+- `supported` states whether this repository exposes enough public evidence to
+  make the exact contract decision.
+- `provenance` is `depositor`, `system`, `mixed`, or `unverified`.
+- `field` and `rule` identify how a supported decision is measured.
+- `evidence` contains at least one full HTTPS URL and a concise explanation.
+- `notes` records limitations, applicability, or the depositor/system boundary.
 
-Copy [examples/template.json](examples/template.json) and fill in:
+A supported signal must have a non-empty field and rule and must use depositor
+or isolatable mixed provenance. System-generated values do not earn points. If
+mixed provenance cannot be separated into a depositor-controlled stratum, mark
+the signal unsupported.
 
-```json
-{
-  "$schema": "https://sharescore.org/schemas/pledge-v1.json",
-  "repository": "your-repo-name",
-  "repository_url": "https://your-repo.org",
-  "api_endpoint": "https://api.your-repo.org/v1/",
-  "pledge_version": "1.0",
-  "vocabulary_version": "1.0",
-  "date_created": "2026-MM-DD",
-  "contact": "your-email@domain.org",
-  "signals": {
-    "S": { ... },
-    "H": { ... },
-    "A": { ... },
-    "R": { ... },
-    "E": { ... }
-  }
-}
+## Ceiling requirements
+
+The score denominator is fixed at 25. Unsupported and non-evaluable signals
+score zero. A repository's beta ceiling is:
+
+`supported_signal_count * 4`
+
+The `supported_signal_ids`, count, and score must agree with the mapping objects.
+Keep `verified` false until the ceiling has been independently checked.
+
+## Status and attestation
+
+Use the least-advanced state that the evidence supports:
+
+- `draft`
+- `community_assessed`
+- `repository_attested`
+- `verified`
+- `deprecated`
+
+Repository attestation is separate from community mapping. Do not set an
+attestation timestamp, method, or evidence URL until that action occurred.
+
+## Pull request contents
+
+Submit together:
+
+1. the new versioned beta pledge;
+2. its entry update in
+   `migration/share-2.0.0-beta.1-status.json`;
+3. tests or fixtures needed to verify repository-specific measurement rules;
+4. a short note describing evidence reviewed and unresolved limitations.
+
+Do not claim all-nine migration, cross-repository predictive validation,
+adoption, or live deployment unless separate authoritative evidence establishes
+it.
+
+## Validate locally
+
+```powershell
+python -m unittest discover -s tests -v
 ```
 
-### 4. Submit a Pull Request
+The validation suite uses only Python's standard library. A pull request is not
+ready while JSON, schema, semantic identity, provenance, ceiling, or migration
+inventory checks fail.
 
-1. Fork this repository
-2. Add your pledge file to `pledges/your-repo-name.json`
-3. Open a pull request with:
-   - Repository name and URL
-   - Number of signals mapped (e.g., "16/25 signals")
-   - Estimated max SHARE score
-   - Brief description of your repository
-
-### 5. Review
-
-We review pledges for:
-- Valid JSON format matching the schema
-- Accurate field-to-signal mappings
-- Correct API endpoint references
-
-We do **not** review for:
-- "Enough" signals mapped (any number is fine)
-- Repository quality or reputation
-- Approval of the repository's mission
-
-## Questions?
-
-Open an issue or email share@conductscience.org.
+Questions can be filed at:
+https://github.com/ConductScience-Foundation/share-pledges/issues

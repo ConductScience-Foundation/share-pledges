@@ -1,5 +1,12 @@
 # SHARE Universal Signal Vocabulary
 
+> **Historical SHARE 1.x document.** This vocabulary describes the existing v1
+> pledge artifacts and is preserved for provenance. It is not the SHARE 2.0
+> vocabulary. For the validated 2.0 beta candidate, use
+> [`signals-2.0.0-beta.1.md`](signals-2.0.0-beta.1.md) together with the exact
+> semantic contract. Never translate the reused `R1`-`R5` identifiers without
+> an explicit rubric version.
+
 ## Derived from FAIR Principles
 
 | FAIR Principle | Maps to SHARE Bucket |

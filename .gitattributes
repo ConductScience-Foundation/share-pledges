@@ -1,0 +1,4 @@
+contracts/share-rubric-2.0.0-beta.1.json text eol=lf
+examples/pledge-v2.0.0-beta.1.json text eol=lf
+migration/share-2.0.0-beta.1-status.json text eol=lf
+schema/pledge-v2.0.0-beta.1.json text eol=lf

@@ -1,0 +1,133 @@
+{
+  "registry_version": "0.2.0",
+  "rubric_version": "2.0.0-beta.1",
+  "rubric_status": "validated_candidate",
+  "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8",
+  "status": "not_complete",
+  "as_of": "2026-07-13",
+  "hash_basis": "SHA-256 over UTF-8 text with CRLF normalized to LF",
+  "legacy_policy": "Files under pledges/ remain immutable SHARE 1.x historical artifacts until a separately reviewed v2 pledge is added. Their identifiers must not be interpreted as SHARE 2.0 mappings.",
+  "legacy_artifacts": {
+    "schema": {
+      "path": "schema/pledge-v1.json",
+      "sha256": "ca4da3eedb83d83fdbe7ce350a8e705c4d21a7a7a60ffedc943bc6eb8a0625bf"
+    },
+    "template": {
+      "path": "examples/template.json",
+      "sha256": "05cfd81583f51f3bb9b26ae8c7391089da6f0b0d3fe8961e6d420f64fb1c2961"
+    }
+  },
+  "summary": {
+    "legacy_pledges": 9,
+    "beta_pledges": 0,
+    "fully_reconciled": 0,
+    "not_started": 9
+  },
+  "known_inconsistencies": [
+    "The v1 schema describes bucketed signal objects, while the committed v1 pledge files use a flat signal object.",
+    "Eight committed v1 pledges contain 24 signal keys; the NASA pledge contains 25. Their historical identifiers are not the SHARE 2.0 signal vocabulary.",
+    "The historical README counts and the supported counts embedded in several pledge files differ and have not been reconciled in this beta release.",
+    "The v1 artifacts do not carry the SHARE 2.0 semantic hash, per-signal provenance evidence, or a version-bound fixed-denominator ceiling."
+  ],
+  "repositories": [
+    {
+      "repository": "clinicaltrials",
+      "legacy_path": "pledges/clinicaltrials.json",
+      "legacy_sha256": "56bfbf0799857f16356fc31a6076c12c6cfbd147bc22047cca4d058cc8dcdb9d",
+      "legacy_pledge_version": "1.0",
+      "legacy_signal_count": 24,
+      "legacy_claimed_supported": 19,
+      "v2_status": "not_started",
+      "v2_pledge": null,
+      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+    },
+    {
+      "repository": "dryad",
+      "legacy_path": "pledges/dryad.json",
+      "legacy_sha256": "e0dcf8c1b76fd70c08d379db029d1d77f90ca732c1f1757a72696d103bd4fd51",
+      "legacy_pledge_version": "1.0",
+      "legacy_signal_count": 24,
+      "legacy_claimed_supported": 19,
+      "v2_status": "not_started",
+      "v2_pledge": null,
+      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+    },
+    {
+      "repository": "edi",
+      "legacy_path": "pledges/edi.json",
+      "legacy_sha256": "f89c11fe9f2179db332a48ef8b8c43b2779f3a226fb2662dda1ba06dd042814c",
+      "legacy_pledge_version": "1.0",
+      "legacy_signal_count": 24,
+      "legacy_claimed_supported": 15,
+      "v2_status": "not_started",
+      "v2_pledge": null,
+      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+    },
+    {
+      "repository": "geo",
+      "legacy_path": "pledges/geo.json",
+      "legacy_sha256": "e1b6589604386b7551d1565282c2198790ee5959adaa19eb8b690bd7799bbfbd",
+      "legacy_pledge_version": "1.0",
+      "legacy_signal_count": 24,
+      "legacy_claimed_supported": 12,
+      "v2_status": "not_started",
+      "v2_pledge": null,
+      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+    },
+    {
+      "repository": "nasa",
+      "legacy_path": "pledges/nasa.json",
+      "legacy_sha256": "5d0971f98627a496e0fd79be1146bd324c601383003efd4f9fe7913a71867610",
+      "legacy_pledge_version": "1.0",
+      "legacy_signal_count": 25,
+      "legacy_claimed_supported": 9,
+      "v2_status": "not_started",
+      "v2_pledge": null,
+      "notes": "The key count is 25, but the identifiers still belong to the legacy vocabulary; no SHARE 2.0 mapping is inferred."
+    },
+    {
+      "repository": "openaire",
+      "legacy_path": "pledges/openaire.json",
+      "legacy_sha256": "aeae9f3203da553882217669d4f105834c02e857c2c4de33c772ded31523c923",
+      "legacy_pledge_version": "1.0",
+      "legacy_signal_count": 24,
+      "legacy_claimed_supported": 18,
+      "v2_status": "not_started",
+      "v2_pledge": null,
+      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+    },
+    {
+      "repository": "openneuro",
+      "legacy_path": "pledges/openneuro.json",
+      "legacy_sha256": "781e90977208bdbb91f8023e1fc86981dbd05ec0adc5b63528d2bec98d7a4eed",
+      "legacy_pledge_version": "1.0",
+      "legacy_signal_count": 24,
+      "legacy_claimed_supported": 20,
+      "v2_status": "not_started",
+      "v2_pledge": null,
+      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+    },
+    {
+      "repository": "sra",
+      "legacy_path": "pledges/sra.json",
+      "legacy_sha256": "b0803ec28967610d22ee4bd431b5437a017b39cf4ad5e095844570c1f7a7e130",
+      "legacy_pledge_version": "1.0",
+      "legacy_signal_count": 24,
+      "legacy_claimed_supported": 17,
+      "v2_status": "not_started",
+      "v2_pledge": null,
+      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+    },
+    {
+      "repository": "zenodo",
+      "legacy_path": "pledges/zenodo.json",
+      "legacy_sha256": "364a7fd1baf8d83a182a2bab4596c5d74a060269b4c8ef4647ddb9bc822f9436",
+      "legacy_pledge_version": "1.0",
+      "legacy_signal_count": 24,
+      "legacy_claimed_supported": 19,
+      "v2_status": "not_started",
+      "v2_pledge": null,
+      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+    }
+  ]
+}

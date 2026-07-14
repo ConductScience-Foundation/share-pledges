@@ -1,0 +1,398 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/master/schema/pledge-v2.0.0-beta.1.json",
+  "pledge_version": "2.0.0-beta.1",
+  "status": "draft",
+  "contract": {
+    "rubric_version": "2.0.0-beta.1",
+    "rubric_status": "validated_candidate",
+    "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/contracts/share-rubric-2.0.0-beta.1.json",
+    "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8",
+    "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"
+  },
+  "repository": {
+    "id": "example-repository",
+    "name": "Example Repository (synthetic)",
+    "url": "https://example.org/repository",
+    "operator": "Example Organization",
+    "api": {
+      "base_url": "https://example.org/api",
+      "documentation_url": "https://example.org/api/docs"
+    }
+  },
+  "metadata": {
+    "created_on": "2026-07-13",
+    "updated_on": "2026-07-13",
+    "maintainer": "Registry documentation team",
+    "notes": [
+      "This file is synthetic and demonstrates the beta pledge shape only.",
+      "It is not a migrated, attested, verified, or production-scored repository pledge."
+    ]
+  },
+  "attestation": {
+    "status": "not_requested",
+    "method": null,
+    "evidence_url": null,
+    "attested_at": null
+  },
+  "signals": {
+    "S1": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "S2": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "S3": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "S4": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "S5": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "H1": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "H2": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "H3": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "H4": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "H5": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "A1": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "A2": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "A3": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "A4": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "A5": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "R1": {
+      "supported": true,
+      "provenance": "depositor",
+      "field": "files[].name",
+      "rule": "A visible filename matches README, codebook, data dictionary, user guide, or documentation naming rules.",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://example.org/api/docs",
+          "summary": "Synthetic example: the API exposes depositor-supplied filenames."
+        }
+      ],
+      "notes": "Synthetic mapping only; a real pledge must cite repository evidence."
+    },
+    "R2": {
+      "supported": true,
+      "provenance": "depositor",
+      "field": "files[].name",
+      "rule": "A visible file has a recognized source-code or executable-notebook extension.",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://example.org/api/docs",
+          "summary": "Synthetic example: the API exposes depositor-supplied filenames and extensions."
+        }
+      ],
+      "notes": "Synthetic mapping only; a real pledge must cite repository evidence."
+    },
+    "R3": {
+      "supported": true,
+      "provenance": "depositor",
+      "field": "files[].name",
+      "rule": "A visible filename matches a depositor-authored package inventory convention; repository-computed checksums do not count.",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://example.org/api/docs",
+          "summary": "Synthetic example: filenames can distinguish uploaded manifests from platform-generated metadata."
+        }
+      ],
+      "notes": "Synthetic mapping only; a real pledge must document the depositor/system boundary."
+    },
+    "R4": {
+      "supported": true,
+      "provenance": "depositor",
+      "field": "files[].name",
+      "rule": "At least one visible file is not an opaque container after stripping pure compression.",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://example.org/api/docs",
+          "summary": "Synthetic example: public filenames permit packaging classification."
+        }
+      ],
+      "notes": "Synthetic mapping only; this does not substitute for A5 format openness."
+    },
+    "R5": {
+      "supported": true,
+      "provenance": "depositor",
+      "field": "files[].name",
+      "rule": "At least one visible file has a non-generic basename of at least four characters.",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://example.org/api/docs",
+          "summary": "Synthetic example: public depositor-supplied filenames permit the decision."
+        }
+      ],
+      "notes": "Synthetic mapping only; a real pledge must test repository normalization behavior."
+    },
+    "E1": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "E2": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "E3": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "E4": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    },
+    "E5": {
+      "supported": false,
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "migration_note",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "summary": "The synthetic example makes no support claim for this signal."
+        }
+      ],
+      "notes": "Replace with repository-specific evidence before asserting support."
+    }
+  },
+  "ceiling": {
+    "denominator": 25,
+    "points_per_signal": 4,
+    "supported_signal_ids": ["R1", "R2", "R3", "R4", "R5"],
+    "supported_signal_count": 5,
+    "max_possible_score": 20,
+    "calculation": "supported_signal_count * 4",
+    "verified": false
+  }
+}

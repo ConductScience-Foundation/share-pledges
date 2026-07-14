@@ -1,63 +1,135 @@
-# SHARE Score Pledge Registry
+# SHARE Pledge Registry
 
-An open registry of repository pledge files for the [SHARE Score](https://sharescore.org) framework.
+Version `0.2.0` adds an evidence-bound pledge format for the SHARE
+`2.0.0-beta.1` rubric candidate while preserving every existing SHARE 1.x
+pledge as historical data.
 
-## What is a SHARE Pledge?
+> **Release status:** SHARE `2.0.0-beta.1` is a validated candidate. It is not
+> adopted, not live, and not yet represented by production pledges in this
+> registry. The nine files under `pledges/` remain legacy v1 artifacts and must
+> not be interpreted as SHARE 2.0 mappings.
 
-A **pledge** is a JSON file that maps a repository's native metadata fields to the [25 universal SHARE signals](docs/signals.md). Any data repository can create a pledge to enable SHARE scoring of its datasets — no approval, fees, or schema changes required.
+## Versioned artifacts
 
-## Current Pledges
+| Artifact | Version | Purpose |
+|---|---:|---|
+| Registry | `0.2.0` | Additive beta registry release |
+| SHARE rubric | `2.0.0-beta.1` | Fixed 25-signal semantic contract |
+| Beta pledge schema | `2.0.0-beta.1` | Strict repository mapping and evidence format |
+| Historical pledge schema | `v1` | Preserved legacy format; not a v2 input |
 
-| Repository | Records Scored | Avg SHARE | Signals | Pledge |
-|-----------|---------------|-----------|---------|--------|
-| [OpenAIRE](https://explore.openaire.eu) | 73,442,068 | 53.8 | 14/25 | [openaire.json](pledges/openaire.json) |
-| [Zenodo](https://zenodo.org) | 1,287,450 | 44.1 | 21/25 | [zenodo.json](pledges/zenodo.json) |
-| [SRA](https://www.ncbi.nlm.nih.gov/sra) | 644,492 | 84.7 | 11/25 | [sra.json](pledges/sra.json) |
-| [ClinicalTrials.gov](https://clinicaltrials.gov) | 570,636 | 50.3 | 19/25 | [clinicaltrials.json](pledges/clinicaltrials.json) |
-| [GEO](https://www.ncbi.nlm.nih.gov/geo) | 273,676 | 73.5 | 12/25 | [geo.json](pledges/geo.json) |
-| [Dryad](https://datadryad.org) | 108,768 | 45.2 | 13/25 | [dryad.json](pledges/dryad.json) |
-| [EDI](https://edirepository.org) | 46,710 | 56.2 | 15/25 | [edi.json](pledges/edi.json) |
-| [NASA](https://data.nasa.gov) | 27,051 | 28.6 | 9/25 | [nasa.json](pledges/nasa.json) |
-| [OpenNeuro](https://openneuro.org) | 1,873 | 49.5 | 14/25 | [openneuro.json](pledges/openneuro.json) |
+- Authoritative beta contract:
+  [`contracts/share-rubric-2.0.0-beta.1.json`](contracts/share-rubric-2.0.0-beta.1.json)
+- Human-readable beta signals:
+  [`docs/signals-2.0.0-beta.1.md`](docs/signals-2.0.0-beta.1.md)
+- Strict beta schema:
+  [`schema/pledge-v2.0.0-beta.1.json`](schema/pledge-v2.0.0-beta.1.json)
+- Synthetic example:
+  [`examples/pledge-v2.0.0-beta.1.json`](examples/pledge-v2.0.0-beta.1.json)
+- Migration status:
+  [`migration/share-2.0.0-beta.1-status.json`](migration/share-2.0.0-beta.1-status.json)
 
-**Total: 76.4M+ datasets scored across 9 repositories**
+The vendored contract file's SHA-256 is
+`18a10ca798eacf502519933a08c68ab35457e301580b855471862816c47f638b`.
+Its semantic contract SHA-256 is
+`f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8`.
 
-## How to Add Your Repository
+## SHARE 2.0 beta scoring contract
 
-1. **Download** the [pledge template](examples/template.json)
-2. **Map** your repository's metadata fields to SHARE signals
-3. **Submit** a pull request adding your pledge to `pledges/`
-4. **Done** — the scoring engine automatically includes your repository
+SHARE 2.0 has 25 signals: five each in Stewardship, Harmonization, Access,
+Reusability, and Engagement. Each signal is worth four points. Unsupported and
+non-evaluable signals score zero, and the denominator always remains 25.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed instructions.
+The Reusability bucket is:
 
-## SHARE Signal Framework
+| ID | Signal |
+|---|---|
+| R1 | Documentation Artifact |
+| R2 | Analysis Code Shipped |
+| R3 | Package Manifest |
+| R4 | Transparent Packaging |
+| R5 | Meaningful Filenames |
 
-The SHARE Score evaluates datasets across 5 dimensions (0-20 points each, total 0-100):
+Views, downloads, citations, derivatives, and mentions remain reportable
+outcomes but do not earn SHARE 2.0 score points.
 
-| Bucket | Name | What It Measures | Signals |
-|--------|------|-----------------|---------|
-| **S** | Stewardship | Ethical/contextual metadata (consent, geography, temporal) | 5 |
-| **H** | Harmonization | Standards compliance (ORCID, ROR, methods, description) | 5 |
-| **A** | Access | Licensing clarity (open access, license, embargo) | 4 (value-weighted) |
-| **R** | Reuse | Downstream impact (citations, downloads, derivatives) | 1 (log-scaled) |
-| **E** | Engagement | Ecosystem connections (publications, grants, related data) | 5 |
+## Migration status
 
-See [docs/signals.md](docs/signals.md) for the complete signal vocabulary.
+No production pledge has been migrated in this release.
 
-## Researcher Metrics
+| Repository | Legacy file | v2 beta status |
+|---|---|---|
+| ClinicalTrials.gov | [`pledges/clinicaltrials.json`](pledges/clinicaltrials.json) | Not started |
+| Dryad | [`pledges/dryad.json`](pledges/dryad.json) | Not started |
+| EDI | [`pledges/edi.json`](pledges/edi.json) | Not started |
+| GEO | [`pledges/geo.json`](pledges/geo.json) | Not started |
+| NASA | [`pledges/nasa.json`](pledges/nasa.json) | Not started |
+| OpenAIRE | [`pledges/openaire.json`](pledges/openaire.json) | Not started |
+| OpenNeuro | [`pledges/openneuro.json`](pledges/openneuro.json) | Not started |
+| SRA | [`pledges/sra.json`](pledges/sra.json) | Not started |
+| Zenodo | [`pledges/zenodo.json`](pledges/zenodo.json) | Not started |
 
-- **S-Index**: max(k) where a researcher has k datasets each scoring >= k (H-index analogy)
-- **S-Impact**: max(k) where a researcher has k datasets each with >= k citations
+The machine-readable migration inventory records line-ending-independent SHA-256
+hashes and the current structure of those files. Eight contain 24 legacy signal keys and NASA contains
+25; all use historical identifiers. The committed v1 schema describes bucketed
+signals while the pledge files use flat signal objects. Several historical
+README counts also differ from the counts stored inside pledge files. These are
+recorded inconsistencies, not values corrected by assumption.
 
-Look up any researcher at [sharescore.org](https://sharescore.org).
+## Why v1 is preserved separately
 
-## Links
+SHARE 1.x and 2.0 reuse short identifiers such as `R1`-`R5` for different
+concepts. A consumer must use `rubric_version` and
+`semantic_contract_sha256` before interpreting any mapping or score. Renaming a
+legacy key would destroy historical meaning and could turn a usage outcome into
+a deposit-time Reusability claim without evidence.
 
-- **Live Platform**: [sharescore.org](https://sharescore.org)
-- **Signal Framework**: [docs/signals.md](docs/signals.md)
-- **Schema**: [schema/pledge-v1.json](schema/pledge-v1.json)
-- **ConductScience Foundation**: [conductscience.org](https://conductscience.org)
+The beta schema therefore requires:
+
+- valid Semantic Versions for pledge and rubric identity;
+- explicit candidate/review status;
+- the exact rubric semantic hash and signal-set fingerprint;
+- all 25 signal objects, each with support, provenance, and evidence;
+- exact repository fields and measurement rules for supported signals;
+- a fixed-denominator ceiling with auditable arithmetic;
+- separate repository attestation state.
+
+## Drafting a beta pledge
+
+1. Read the [migration guide](docs/migrations/share-2.0.0-beta.1.md).
+2. Copy the [synthetic beta example](examples/pledge-v2.0.0-beta.1.json) to a
+   new, version-explicit path. Do not edit a v1 file in place.
+3. Verify all 25 mappings from current public repository documentation.
+4. Cite full HTTPS evidence for every supported, unsupported, or unverified
+   decision.
+5. Calculate the ceiling as `supported_signal_count * 4`.
+6. Run the dependency-free validation tests.
+7. Submit the pledge and migration-status change together for review.
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for review requirements.
+
+## Validation
+
+The registry tests use only the Python standard library:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+They validate the beta example against the committed schema subset, verify the
+contract and semantic hashes, cross-check the exact 25 signal IDs, check ceiling
+arithmetic and provenance rules, and protect the recorded legacy hashes.
+
+## Full URLs
+
+- Live ShareScore platform: https://sharescore.org/
+- SHARE 2.0 public status page: https://sharescore.org/framework/share-2
+- ShareScore source evidence: https://github.com/ShuhanCS/sharescore/tree/codex/share2-founding-validation
+- SHARE framework: https://github.com/ConductScience-Foundation/share-framework
+- SHARE implementation: https://github.com/ConductScience-Foundation/share-implementation
+- SHARE pledge registry: https://github.com/ConductScience-Foundation/share-pledges
+- Raw beta schema: https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/master/schema/pledge-v2.0.0-beta.1.json
+- ConductScience Foundation: https://conductscience.org/foundation
 
 ## License
 
