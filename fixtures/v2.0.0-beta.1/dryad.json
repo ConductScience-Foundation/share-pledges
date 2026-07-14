@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+  "repository": "dryad",
+  "id": "cml1et45ilpim12o3u0b6etsz",
+  "doi": "10.5061/dryad.t76hdr82c",
+  "access_right": "open",
+  "license_tag": "cc-zero",
+  "embargo_date": null,
+  "funder_id": false,
+  "has_readme": true,
+  "versioning_available": true
+}

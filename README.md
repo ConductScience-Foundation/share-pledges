@@ -1,19 +1,21 @@
 # SHARE Pledge Registry
 
-Version `0.2.0` adds an evidence-bound pledge format for the SHARE
-`2.0.0-beta.1` rubric candidate while preserving every existing SHARE 1.x
-pledge as historical data.
+Version `0.3.0` adds executable, evidence-bound mappings for every repository
+label in the exact `76,402,788`-record frozen ShareScore baseline while
+preserving every existing SHARE 1.x pledge as historical data.
 
 > **Release status:** SHARE `2.0.0-beta.1` is a validated candidate. It is not
-> adopted, not live, and not yet represented by production pledges in this
-> registry. The nine files under `pledges/` remain legacy v1 artifacts and must
-> not be interpreted as SHARE 2.0 mappings.
+> adopted and not live. The files under `pledges/v2.0.0-beta.1/` are
+> production-profile community assessments of a frozen normalized snapshot;
+> they are not repository attestations and do not claim that scoring has been
+> executed or deployed. The nine JSON files directly under `pledges/` remain
+> immutable legacy v1 artifacts.
 
 ## Versioned artifacts
 
 | Artifact | Version | Purpose |
 |---|---:|---|
-| Registry | `0.2.0` | Additive beta registry release |
+| Registry | `0.3.0` | Snapshot-bound adapter and pledge release |
 | SHARE rubric | `2.0.0-beta.1` | Fixed 25-signal semantic contract |
 | Beta pledge schema | `2.0.0-beta.1` | Strict repository mapping and evidence format |
 | Historical pledge schema | `v1` | Preserved legacy format; not a v2 input |
@@ -24,6 +26,14 @@ pledge as historical data.
   [`docs/signals-2.0.0-beta.1.md`](docs/signals-2.0.0-beta.1.md)
 - Strict beta schema:
   [`schema/pledge-v2.0.0-beta.1.json`](schema/pledge-v2.0.0-beta.1.json)
+- Frozen normalized source schema:
+  [`schema/normalized-record-v1.json`](schema/normalized-record-v1.json)
+- Executable adapter contract:
+  [`docs/adapter-contract-2.0.0-beta.1.md`](docs/adapter-contract-2.0.0-beta.1.md)
+- Version-bound repository pledges:
+  [`pledges/v2.0.0-beta.1/`](pledges/v2.0.0-beta.1/)
+- Audited record projections:
+  [`fixtures/v2.0.0-beta.1/`](fixtures/v2.0.0-beta.1/)
 - Synthetic example:
   [`examples/pledge-v2.0.0-beta.1.json`](examples/pledge-v2.0.0-beta.1.json)
 - Migration status:
@@ -53,21 +63,36 @@ The Reusability bucket is:
 Views, downloads, citations, derivatives, and mentions remain reportable
 outcomes but do not earn SHARE 2.0 score points.
 
-## Migration status
+## Snapshot mapping status
 
-No production pledge has been migrated in this release.
+All eleven repository labels in the exact frozen baseline have a terminal
+mapping for every signal. This means the scoring engine can return an explicit
+result for every record; it does not mean every record earns points.
 
-| Repository | Legacy file | v2 beta status |
-|---|---|---|
-| ClinicalTrials.gov | [`pledges/clinicaltrials.json`](pledges/clinicaltrials.json) | Not started |
-| Dryad | [`pledges/dryad.json`](pledges/dryad.json) | Not started |
-| EDI | [`pledges/edi.json`](pledges/edi.json) | Not started |
-| GEO | [`pledges/geo.json`](pledges/geo.json) | Not started |
-| NASA | [`pledges/nasa.json`](pledges/nasa.json) | Not started |
-| OpenAIRE | [`pledges/openaire.json`](pledges/openaire.json) | Not started |
-| OpenNeuro | [`pledges/openneuro.json`](pledges/openneuro.json) | Not started |
-| SRA | [`pledges/sra.json`](pledges/sra.json) | Not started |
-| Zenodo | [`pledges/zenodo.json`](pledges/zenodo.json) | Not started |
+| Repository | Version-bound pledge | Supported signals | Ceiling |
+|---|---|---|---:|
+| ClinicalTrials.gov | [`pledges/v2.0.0-beta.1/clinicaltrials.json`](pledges/v2.0.0-beta.1/clinicaltrials.json) | A1, E3 | 8 |
+| Dryad | [`pledges/v2.0.0-beta.1/dryad.json`](pledges/v2.0.0-beta.1/dryad.json) | H5, A1-A4, E3 | 24 |
+| EDI | [`pledges/v2.0.0-beta.1/edi.json`](pledges/v2.0.0-beta.1/edi.json) | H5, A1-A4 | 20 |
+| Figshare | [`pledges/v2.0.0-beta.1/figshare.json`](pledges/v2.0.0-beta.1/figshare.json) | None retained with verified provenance | 0 |
+| GEO | [`pledges/v2.0.0-beta.1/geo.json`](pledges/v2.0.0-beta.1/geo.json) | S4, H1, H5 | 12 |
+| NASA | [`pledges/v2.0.0-beta.1/nasa.json`](pledges/v2.0.0-beta.1/nasa.json) | H5, A1-A4 | 20 |
+| OpenAIRE | [`pledges/v2.0.0-beta.1/openaire.json`](pledges/v2.0.0-beta.1/openaire.json) | A1-A4 | 16 |
+| OpenNeuro | [`pledges/v2.0.0-beta.1/openneuro.json`](pledges/v2.0.0-beta.1/openneuro.json) | A2, A3, R1, E4 | 16 |
+| OSF | [`pledges/v2.0.0-beta.1/osf.json`](pledges/v2.0.0-beta.1/osf.json) | None retained with verified provenance | 0 |
+| SRA | [`pledges/v2.0.0-beta.1/sra.json`](pledges/v2.0.0-beta.1/sra.json) | None retained | 0 |
+| Zenodo | [`pledges/v2.0.0-beta.1/zenodo.json`](pledges/v2.0.0-beta.1/zenodo.json) | H5, A1-A4, E3 | 24 |
+
+`supported` describes adapter capability, not an automatic positive result for
+every record. The record-level rule still decides presence or absence; a missing
+value remains non-evaluable. `unsupported` means the transform retained no
+capable field. `not_evaluable` means a related field was retained but cannot
+prove the exact signal.
+
+All eleven ceilings are verified against the standalone executable-policy
+receipt. The 45 mappings marked `not_evaluable` remain distinct from
+`unsupported`; neither group increases a ceiling, which counts only mappings
+with an executable versioned rule.
 
 The machine-readable migration inventory records line-ending-independent SHA-256
 hashes and the current structure of those files. Eight contain 24 legacy signal keys and NASA contains
@@ -84,27 +109,31 @@ concepts. A consumer must use `rubric_version` and
 legacy key would destroy historical meaning and could turn a usage outcome into
 a deposit-time Reusability claim without evidence.
 
-The beta schema therefore requires:
+The production profile therefore records:
 
 - valid Semantic Versions for pledge and rubric identity;
 - explicit candidate/review status;
 - the exact rubric semantic hash and signal-set fingerprint;
 - all 25 signal objects, each with support, provenance, and evidence;
+- an explicit terminal support status for all 25 signals;
 - exact repository fields and measurement rules for supported signals;
+- a stable adapter identity plus source-schema, fixture, and mapping digests;
 - a fixed-denominator ceiling with auditable arithmetic;
 - separate repository attestation state.
 
-## Drafting a beta pledge
+## Updating a snapshot-bound pledge
 
 1. Read the [migration guide](docs/migrations/share-2.0.0-beta.1.md).
-2. Copy the [synthetic beta example](examples/pledge-v2.0.0-beta.1.json) to a
-   new, version-explicit path. Do not edit a v1 file in place.
-3. Verify all 25 mappings from current public repository documentation.
-4. Cite full HTTPS evidence for every supported, unsupported, or unverified
-   decision.
-5. Calculate the ceiling as `supported_signal_count * 4`.
-6. Run the dependency-free validation tests.
-7. Submit the pledge and migration-status change together for review.
+2. Read the [adapter contract](docs/adapter-contract-2.0.0-beta.1.md).
+3. Add or update a version-explicit file under `pledges/v2.0.0-beta.1/`. Never
+   edit a v1 file in place.
+4. Verify all 25 mappings against both the retained normalized field and the
+   repository's official public documentation.
+5. Cite a full HTTPS evidence URL for every decision and update the audited
+   fixture when the source projection changes.
+6. Recompute canonical resource and mapping digests, then calculate the ceiling
+   as `supported_signal_count * 4`.
+7. Run the dependency-free validation tests and update the migration inventory.
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for review requirements.
 
@@ -116,9 +145,10 @@ The registry tests use only the Python standard library:
 python -m unittest discover -s tests -v
 ```
 
-They validate the beta example against the committed schema subset, verify the
-contract and semantic hashes, cross-check the exact 25 signal IDs, check ceiling
-arithmetic and provenance rules, and protect the recorded legacy hashes.
+They validate the beta example and all eleven production-profile pledges,
+verify the contract and semantic hashes, cross-check the exact 25 signal IDs,
+recompute resource and mapping digests, check terminal states and ceiling
+arithmetic, cover all exact corpus labels, and protect every recorded v1 hash.
 
 ## Full URLs
 
@@ -128,9 +158,12 @@ arithmetic and provenance rules, and protect the recorded legacy hashes.
 - SHARE framework: https://github.com/ConductScience-Foundation/share-framework
 - SHARE implementation: https://github.com/ConductScience-Foundation/share-implementation
 - SHARE pledge registry: https://github.com/ConductScience-Foundation/share-pledges
-- Raw beta schema: https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/master/schema/pledge-v2.0.0-beta.1.json
+- Raw beta schema: https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json
+- Frozen-record schema: https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json
+- Adapter contract: https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/adapter-contract-2.0.0-beta.1.md
 - ConductScience Foundation: https://conductscience.org/foundation
 
 ## License
 
-MIT License. Pledge files are public domain (CC0).
+The software is licensed under the [MIT License](LICENSE). Pledge files are
+public domain (CC0).

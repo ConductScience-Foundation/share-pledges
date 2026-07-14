@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+  "title": "ShareScore Frozen Normalized Record Evidence Projection",
+  "description": "Evidence-bearing fields retained by the audited frozen records snapshot. Fixture files may be projections: an absent property makes no positive or negative record-level claim.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["repository"],
+  "properties": {
+    "$schema": {
+      "const": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json"
+    },
+    "id": {
+      "type": ["string", "null"]
+    },
+    "doi": {
+      "type": ["string", "null"]
+    },
+    "repository": {
+      "enum": [
+        "clinicaltrials",
+        "dryad",
+        "edi",
+        "figshare",
+        "geo",
+        "nasa",
+        "openaire",
+        "openneuro",
+        "osf",
+        "sra",
+        "zenodo"
+      ]
+    },
+    "pub_date": {
+      "type": ["string", "null"]
+    },
+    "title": {
+      "type": ["string", "null"]
+    },
+    "citation_count": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "description": {
+      "type": ["string", "null"]
+    },
+    "access_right": {
+      "type": ["string", "null"]
+    },
+    "license_tag": {
+      "type": ["string", "null"]
+    },
+    "embargo_date": {
+      "type": ["string", "null"]
+    },
+    "funder_id": {
+      "type": ["boolean", "null"]
+    },
+    "keywords": {
+      "type": ["array", "string", "null"],
+      "items": {
+        "type": "string"
+      }
+    },
+    "has_readme": {
+      "type": ["boolean", "null"]
+    },
+    "data_dict": {
+      "type": ["boolean", "null"]
+    },
+    "version_ledger": {
+      "type": ["boolean", "null"]
+    },
+    "versioning_available": {
+      "type": ["boolean", "null"]
+    },
+    "download_available": {
+      "type": ["boolean", "null"]
+    },
+    "complete_core_metadata": {
+      "type": ["boolean", "null"]
+    },
+    "resource_type": {
+      "type": ["string", "null"]
+    }
+  }
+}

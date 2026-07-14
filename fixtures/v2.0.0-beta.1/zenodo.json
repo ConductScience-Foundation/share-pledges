@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+  "repository": "zenodo",
+  "id": "cml1eo16w02s412o34aslfv76",
+  "doi": "10.5281/zenodo.3576569",
+  "description": "<p>IO Islamic 2240. Rauḍat-alshuhadâ, History of ‘Ali</p>",
+  "access_right": "open",
+  "license_tag": "cc-by-4.0",
+  "embargo_date": null,
+  "funder_id": false,
+  "versioning_available": true
+}

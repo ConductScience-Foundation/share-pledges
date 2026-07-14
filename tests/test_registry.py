@@ -12,8 +12,16 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "contracts" / "share-rubric-2.0.0-beta.1.json"
 SCHEMA_PATH = ROOT / "schema" / "pledge-v2.0.0-beta.1.json"
+NORMALIZED_SCHEMA_PATH = ROOT / "schema" / "normalized-record-v1.json"
 EXAMPLE_PATH = ROOT / "examples" / "pledge-v2.0.0-beta.1.json"
 MIGRATION_PATH = ROOT / "migration" / "share-2.0.0-beta.1-status.json"
+PLEDGE_DIR = ROOT / "pledges" / "v2.0.0-beta.1"
+FIXTURE_DIR = ROOT / "fixtures" / "v2.0.0-beta.1"
+RELEASE_TAG = "v0.3.0"
+RELEASE_RAW_PREFIX = (
+    "https://raw.githubusercontent.com/ConductScience-Foundation/"
+    f"share-pledges/{RELEASE_TAG}/"
+)
 
 EXPECTED_MANIFEST_FILE_SHA256 = (
     "18a10ca798eacf502519933a08c68ab35457e301580b855471862816c47f638b"
@@ -24,6 +32,102 @@ EXPECTED_SEMANTIC_SHA256 = (
 EXPECTED_SIGNAL_FINGERPRINT = (
     "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"
 )
+EXPECTED_NORMALIZED_SCHEMA_SHA256 = (
+    "8c1f457edbb922b2660df46aeb277f4d14564820d7b1d50cc254f6b21b8787c8"
+)
+EXPECTED_CEILINGS = {
+    "clinicaltrials": 8,
+    "dryad": 24,
+    "edi": 20,
+    "figshare": 0,
+    "geo": 12,
+    "nasa": 20,
+    "openaire": 16,
+    "openneuro": 16,
+    "osf": 0,
+    "sra": 0,
+    "zenodo": 24,
+}
+EXPECTED_MAPPING_DIGESTS = {
+    "clinicaltrials": "308e1e58b7b27f0a6d6ccc00cb69d74afc218243c8cf0a5e4542f20582d1053d",
+    "dryad": "1c5eb40e3a0e530f84fdfa9f3c6a71e28b3a7f0309b9bbfde0999237dd8a0c71",
+    "edi": "8f4572c580bcbb9c74016ff9b1f6179802635ff1d78b140ac4692c1e34611b0b",
+    "figshare": "36d88ff64ebd8ef280633901002e14e0171bf05e605ecebb3c8d6f3d5ba3a5cf",
+    "geo": "d786a95f7407736c069b68d6e3b618fb7754fb6822edf81f0783be08c3924aec",
+    "nasa": "ccc26f8ef60c5b2a0798968b266d6b3ce0abc7127fdf81e12fede41454dce063",
+    "openaire": "6718437c297f67a23463ec7a5db45d9c30ed244ad8f7e144adc842c2f2171fe8",
+    "openneuro": "a5ed90ee60157be2c644d87b49aa747e805b4251225d066affa96849a6b9046b",
+    "osf": "399aa3117aa7800d9ad9bf757d035eee9c528cbd0617ee717e7b5d053c50322a",
+    "sra": "409564e691ec70cb189b8b1884fc996e76ba7560bff4e5fabd4c3a4c25ea9baf",
+    "zenodo": "b37143845cf8fd52d68182e3b64a9a443d1d3f073409e18a238c09cb93e6bc92",
+}
+EXPECTED_SUPPORTED_RULES = {
+    "clinicaltrials": {"A1": "access.declared.v1", "E3": "funding.present.v1"},
+    "dryad": {
+        "H5": "description.substantive.v1",
+        "A1": "access.declared.v1",
+        "A2": "license.recognized.v1",
+        "A3": "license.open-data.v1",
+        "A4": "embargo.inactive.v1",
+        "E3": "funding.present.v1",
+    },
+    "edi": {
+        "H5": "description.substantive.v1",
+        "A1": "access.declared.v1",
+        "A2": "license.recognized.v1",
+        "A3": "license.open-data.v1",
+        "A4": "embargo.inactive.v1",
+    },
+    "figshare": {},
+    "geo": {
+        "S4": "geo.subject-type.v1",
+        "H1": "geo.overall-design.v1",
+        "H5": "description.substantive.v1",
+    },
+    "nasa": {
+        "H5": "description.substantive.v1",
+        "A1": "access.declared.v1",
+        "A2": "license.recognized.v1",
+        "A3": "license.open-data.v1",
+        "A4": "embargo.inactive.v1",
+    },
+    "openaire": {
+        "A1": "access.declared.v1",
+        "A2": "license.recognized.v1",
+        "A3": "license.open-data.v1",
+        "A4": "embargo.inactive.v1",
+    },
+    "openneuro": {
+        "A2": "license.recognized.v1",
+        "A3": "license.open-data.v1",
+        "R1": "readme.present.v1",
+        "E4": "openneuro.version-doi.v1",
+    },
+    "osf": {},
+    "sra": {},
+    "zenodo": {
+        "H5": "description.substantive.v1",
+        "A1": "access.declared.v1",
+        "A2": "license.recognized.v1",
+        "A3": "license.open-data.v1",
+        "A4": "embargo.inactive.v1",
+        "E3": "funding.present.v1",
+    },
+}
+EXPECTED_NOT_EVALUABLE = {
+    "clinicaltrials": ["S1", "S2", "S4", "S5", "H1", "H5", "A2", "A3", "A4"],
+    "dryad": ["S1", "S2", "S4", "S5", "H1", "R1", "E4"],
+    "edi": ["S1", "S2", "S4", "S5", "H1", "R1", "E3"],
+    "figshare": [],
+    "geo": ["S1", "S2", "S5", "A1", "A2", "A3", "A4"],
+    "nasa": ["S1", "S2", "S5", "H1"],
+    "openaire": ["S2"],
+    "openneuro": ["S2", "S4", "A1", "A4", "E3"],
+    "osf": [],
+    "sra": [],
+    "zenodo": ["S1", "S2", "S4", "S5", "H1"],
+}
+EXECUTABLE_RULE = re.compile(r"^[a-z0-9]+(?:[._-][a-z0-9]+)*\.v[1-9]\d*$")
 
 
 def load_json(path: Path) -> Any:
@@ -42,6 +146,32 @@ def canonical_text_sha256(path: Path) -> str:
     """Hash tracked text independently of the checkout's line endings."""
     payload = path.read_bytes().replace(b"\r\n", b"\n")
     return hashlib.sha256(payload).hexdigest()
+
+
+def canonical_json_sha256(value: Any) -> str:
+    payload = json.dumps(
+        value,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def pledge_mapping_digest(pledge: dict[str, Any]) -> str:
+    projection = {
+        "adapter_id": pledge["adapter"]["id"],
+        "adapter_version": pledge["adapter"]["version"],
+        "repository_id": pledge["repository"]["id"],
+        "signals": {
+            signal_id: {
+                key: mapping[key]
+                for key in ("field", "provenance", "rule", "support_status")
+            }
+            for signal_id, mapping in pledge["signals"].items()
+        },
+    }
+    return canonical_json_sha256(projection)
 
 
 def signal_ids(manifest: dict[str, Any]) -> list[str]:
@@ -95,7 +225,9 @@ def schema_errors(
     """
 
     if "$ref" in schema:
-        return schema_errors(instance, _resolve_ref(root_schema, schema["$ref"]), root_schema, path)
+        return schema_errors(
+            instance, _resolve_ref(root_schema, schema["$ref"]), root_schema, path
+        )
 
     errors: list[str] = []
 
@@ -104,15 +236,23 @@ def schema_errors(
 
     conditional = schema.get("if")
     if conditional is not None:
-        branch = "then" if not schema_errors(instance, conditional, root_schema, path) else "else"
+        branch = (
+            "then"
+            if not schema_errors(instance, conditional, root_schema, path)
+            else "else"
+        )
         if branch in schema:
             errors.extend(schema_errors(instance, schema[branch], root_schema, path))
 
     expected_type = schema.get("type")
     if expected_type is not None:
-        expected_types = expected_type if isinstance(expected_type, list) else [expected_type]
+        expected_types = (
+            expected_type if isinstance(expected_type, list) else [expected_type]
+        )
         if not any(_matches_type(instance, item) for item in expected_types):
-            return [f"{path}: expected type {expected_types}, got {type(instance).__name__}"]
+            return [
+                f"{path}: expected type {expected_types}, got {type(instance).__name__}"
+            ]
 
     if "const" in schema and instance != schema["const"]:
         errors.append(f"{path}: expected constant {schema['const']!r}")
@@ -179,9 +319,16 @@ class RegistryTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.manifest = load_json(MANIFEST_PATH)
         cls.schema = load_json(SCHEMA_PATH)
+        cls.normalized_schema = load_json(NORMALIZED_SCHEMA_PATH)
         cls.example = load_json(EXAMPLE_PATH)
         cls.migration = load_json(MIGRATION_PATH)
         cls.signal_ids = signal_ids(cls.manifest)
+        cls.pledges = {
+            path.stem: load_json(path) for path in sorted(PLEDGE_DIR.glob("*.json"))
+        }
+        cls.fixtures = {
+            path.stem: load_json(path) for path in sorted(FIXTURE_DIR.glob("*.json"))
+        }
 
     def assert_schema_valid(self, instance: Any) -> None:
         errors = schema_errors(instance, self.schema, self.schema)
@@ -225,10 +372,23 @@ class RegistryTests(unittest.TestCase):
         self.assertFalse(self.schema["additionalProperties"])
         self.assertFalse(self.schema["$defs"]["signal_mapping"]["additionalProperties"])
 
+    def test_schema_adds_a_backward_compatible_production_profile(self) -> None:
+        self.assertIn("adapter", self.schema["properties"])
+        self.assertNotIn("adapter", self.schema["required"])
+        signal_schema = self.schema["$defs"]["signal_mapping"]
+        self.assertIn("support_status", signal_schema["properties"])
+        self.assertNotIn("support_status", signal_schema["required"])
+        self.assertEqual(
+            ["supported", "unsupported", "not_evaluable"],
+            signal_schema["properties"]["support_status"]["enum"],
+        )
+
     def test_beta_example_validates_against_schema(self) -> None:
         self.assert_schema_valid(self.example)
 
-    def test_schema_rejects_invalid_semver_missing_evidence_and_extra_fields(self) -> None:
+    def test_schema_rejects_invalid_semver_missing_evidence_and_extra_fields(
+        self,
+    ) -> None:
         invalid_semver = copy.deepcopy(self.example)
         invalid_semver["pledge_version"] = "2.0"
         self.assertTrue(schema_errors(invalid_semver, self.schema, self.schema))
@@ -243,9 +403,7 @@ class RegistryTests(unittest.TestCase):
 
         unsupported_provenance = copy.deepcopy(self.example)
         unsupported_provenance["signals"]["R1"]["provenance"] = "unverified"
-        self.assertTrue(
-            schema_errors(unsupported_provenance, self.schema, self.schema)
-        )
+        self.assertTrue(schema_errors(unsupported_provenance, self.schema, self.schema))
 
         empty_rule = copy.deepcopy(self.example)
         empty_rule["signals"]["R1"]["rule"] = ""
@@ -255,9 +413,176 @@ class RegistryTests(unittest.TestCase):
         system_generated["signals"]["R1"]["provenance"] = "system"
         self.assertTrue(schema_errors(system_generated, self.schema, self.schema))
 
+        inconsistent_status = copy.deepcopy(self.pledges["clinicaltrials"])
+        inconsistent_status["signals"]["A1"]["support_status"] = "unsupported"
+        self.assertTrue(schema_errors(inconsistent_status, self.schema, self.schema))
+
+    def test_all_production_pledges_validate_and_have_terminal_states(self) -> None:
+        self.assertEqual(set(EXPECTED_CEILINGS), set(self.pledges))
+        for repository_id, pledge in self.pledges.items():
+            with self.subTest(repository=repository_id):
+                self.assert_schema_valid(pledge)
+                self.assertEqual(repository_id, pledge["repository"]["id"])
+                self.assertEqual("community_assessed", pledge["status"])
+                self.assertEqual("not_requested", pledge["attestation"]["status"])
+                self.assertIsNone(pledge["attestation"]["method"])
+                self.assertIsNone(pledge["attestation"]["evidence_url"])
+                self.assertIsNone(pledge["attestation"]["attested_at"])
+                self.assertEqual(self.signal_ids, list(pledge["signals"]))
+
+                for signal_id, mapping in pledge["signals"].items():
+                    self.assertIn(
+                        mapping["support_status"],
+                        {"supported", "unsupported", "not_evaluable"},
+                        signal_id,
+                    )
+                    self.assertEqual(
+                        mapping["supported"],
+                        mapping["support_status"] == "supported",
+                        signal_id,
+                    )
+                    self.assertTrue(mapping["evidence"], signal_id)
+                    for evidence in mapping["evidence"]:
+                        self.assertTrue(evidence["url"].startswith("https://"))
+                        if evidence["kind"] == "source_fixture":
+                            self.assertTrue(
+                                evidence["url"].startswith(
+                                    f"{RELEASE_RAW_PREFIX}fixtures/"
+                                )
+                            )
+                    if mapping["supported"]:
+                        self.assertIn(mapping["provenance"], {"depositor", "mixed"})
+                        self.assertTrue(mapping["field"])
+                        self.assertRegex(mapping["rule"], EXECUTABLE_RULE)
+                        self.assertTrue(
+                            any(
+                                not evidence["url"].startswith(RELEASE_RAW_PREFIX)
+                                for evidence in mapping["evidence"]
+                            ),
+                            f"{repository_id} {signal_id} lacks official source evidence",
+                        )
+
+    def test_fixtures_and_adapter_digests_are_immutable_and_reproducible(self) -> None:
+        self.assertEqual(set(self.pledges), set(self.fixtures))
+        self.assertEqual(
+            EXPECTED_NORMALIZED_SCHEMA_SHA256,
+            canonical_json_sha256(self.normalized_schema),
+        )
+        self.assertEqual(
+            f"{RELEASE_RAW_PREFIX}schema/normalized-record-v1.json",
+            self.normalized_schema["$id"],
+        )
+
+        for repository_id, pledge in self.pledges.items():
+            with self.subTest(repository=repository_id):
+                fixture = self.fixtures[repository_id]
+                errors = schema_errors(
+                    fixture,
+                    self.normalized_schema,
+                    self.normalized_schema,
+                )
+                self.assertEqual([], errors, "\n".join(errors))
+                self.assertEqual(repository_id, fixture["repository"])
+
+                adapter = pledge["adapter"]
+                self.assertEqual(f"sharescore.records.{repository_id}", adapter["id"])
+                self.assertEqual("1.0.0", adapter["version"])
+                self.assertEqual("frozen-normalized-records", adapter["snapshot_scope"])
+                self.assertEqual(
+                    f"{RELEASE_RAW_PREFIX}schema/normalized-record-v1.json",
+                    adapter["source_schema"]["url"],
+                )
+                self.assertEqual(
+                    EXPECTED_NORMALIZED_SCHEMA_SHA256,
+                    adapter["source_schema"]["sha256"],
+                )
+                self.assertEqual(
+                    f"{RELEASE_RAW_PREFIX}fixtures/v2.0.0-beta.1/{repository_id}.json",
+                    adapter["fixture"]["url"],
+                )
+                self.assertEqual(
+                    canonical_json_sha256(fixture), adapter["fixture"]["sha256"]
+                )
+                self.assertEqual("sha256", adapter["mapping_digest"]["algorithm"])
+                self.assertEqual(
+                    "json-sort-keys-v1",
+                    adapter["mapping_digest"]["canonicalization"],
+                )
+                self.assertEqual(
+                    pledge_mapping_digest(pledge),
+                    adapter["mapping_digest"]["value"],
+                )
+                self.assertEqual(
+                    EXPECTED_MAPPING_DIGESTS[repository_id],
+                    adapter["mapping_digest"]["value"],
+                )
+
+    def test_frozen_mapping_partitions_and_rule_ids_are_exact(self) -> None:
+        not_evaluable_count = 0
+        for repository_id, pledge in self.pledges.items():
+            with self.subTest(repository=repository_id):
+                supported = {
+                    signal_id: mapping["rule"]
+                    for signal_id, mapping in pledge["signals"].items()
+                    if mapping["support_status"] == "supported"
+                }
+                not_evaluable = [
+                    signal_id
+                    for signal_id, mapping in pledge["signals"].items()
+                    if mapping["support_status"] == "not_evaluable"
+                ]
+                unsupported = [
+                    signal_id
+                    for signal_id, mapping in pledge["signals"].items()
+                    if mapping["support_status"] == "unsupported"
+                ]
+                self.assertEqual(EXPECTED_SUPPORTED_RULES[repository_id], supported)
+                self.assertEqual(EXPECTED_NOT_EVALUABLE[repository_id], not_evaluable)
+                self.assertEqual(
+                    [
+                        signal_id
+                        for signal_id in self.signal_ids
+                        if signal_id not in supported
+                        and signal_id not in set(not_evaluable)
+                    ],
+                    unsupported,
+                )
+                self.assertEqual(
+                    25, len(supported) + len(not_evaluable) + len(unsupported)
+                )
+                not_evaluable_count += len(not_evaluable)
+        self.assertEqual(45, not_evaluable_count)
+
+    def test_production_ceilings_match_supported_signal_capability(self) -> None:
+        for repository_id, pledge in self.pledges.items():
+            with self.subTest(repository=repository_id):
+                supported = [
+                    signal_id
+                    for signal_id, mapping in pledge["signals"].items()
+                    if mapping["support_status"] == "supported"
+                ]
+                ceiling = pledge["ceiling"]
+                self.assertEqual(supported, ceiling["supported_signal_ids"])
+                self.assertEqual(len(supported), ceiling["supported_signal_count"])
+                self.assertEqual(len(supported) * 4, ceiling["max_possible_score"])
+                self.assertEqual(
+                    EXPECTED_CEILINGS[repository_id],
+                    ceiling["max_possible_score"],
+                )
+                self.assertTrue(ceiling["verified"])
+
+        self.assertEqual(
+            "unsupported", self.pledges["geo"]["signals"]["E4"]["support_status"]
+        )
+        self.assertEqual(
+            "unsupported", self.pledges["zenodo"]["signals"]["E4"]["support_status"]
+        )
+
     def test_example_contract_identity_and_ceiling_are_consistent(self) -> None:
         contract = self.example["contract"]
-        self.assertEqual(self.manifest["contract"]["version"], contract["rubric_version"])
+        self.assertEqual(
+            self.manifest["contract"]["version"], contract["rubric_version"]
+        )
         self.assertEqual(self.manifest["contract"]["status"], contract["rubric_status"])
         self.assertEqual(EXPECTED_SEMANTIC_SHA256, contract["semantic_contract_sha256"])
         self.assertEqual(
@@ -289,14 +614,22 @@ class RegistryTests(unittest.TestCase):
                 if mapping["provenance"] == "system":
                     self.assertFalse(mapping["supported"])
 
-    def test_migration_inventory_preserves_legacy_files_and_claims_no_completion(self) -> None:
-        self.assertEqual("0.2.0", self.migration["registry_version"])
+    def test_migration_inventory_covers_the_exact_baseline_and_preserves_v1(
+        self,
+    ) -> None:
+        self.assertEqual("0.3.0", self.migration["registry_version"])
         self.assertEqual("2.0.0-beta.1", self.migration["rubric_version"])
         self.assertEqual("validated_candidate", self.migration["rubric_status"])
-        self.assertEqual(EXPECTED_SEMANTIC_SHA256, self.migration["semantic_contract_sha256"])
-        self.assertEqual("not_complete", self.migration["status"])
-        self.assertEqual(0, self.migration["summary"]["beta_pledges"])
-        self.assertEqual(0, self.migration["summary"]["fully_reconciled"])
+        self.assertEqual(
+            EXPECTED_SEMANTIC_SHA256, self.migration["semantic_contract_sha256"]
+        )
+        self.assertEqual("initial_snapshot_mapped", self.migration["status"])
+        self.assertEqual(76402788, self.migration["baseline"]["records"])
+        self.assertEqual(11, self.migration["baseline"]["repository_labels"])
+        self.assertEqual(9, self.migration["summary"]["legacy_pledges"])
+        self.assertEqual(11, self.migration["summary"]["beta_pledges"])
+        self.assertEqual(11, self.migration["summary"]["fully_reconciled"])
+        self.assertEqual(0, self.migration["summary"]["not_started"])
 
         artifacts = self.migration["legacy_artifacts"]
         for artifact in artifacts.values():
@@ -306,32 +639,91 @@ class RegistryTests(unittest.TestCase):
                     canonical_text_sha256(ROOT / artifact["path"]),
                 )
 
-        inventory_paths = set()
+        legacy_inventory_paths = set()
+        v2_inventory_paths = set()
+        inventory_repositories = set()
         for repository in self.migration["repositories"]:
-            path = ROOT / repository["legacy_path"]
-            inventory_paths.add(path)
+            repository_id = repository["repository"]
+            inventory_repositories.add(repository_id)
             with self.subTest(repository=repository["repository"]):
-                self.assertEqual(
-                    repository["legacy_sha256"], canonical_text_sha256(path)
-                )
-                pledge = load_json(path)
-                self.assertEqual(
-                    repository["legacy_signal_count"], len(pledge["signals"])
-                )
-                self.assertEqual(
-                    repository["legacy_claimed_supported"],
-                    pledge["signal_summary"]["supported"],
-                )
-                self.assertEqual("not_started", repository["v2_status"])
-                self.assertIsNone(repository["v2_pledge"])
+                legacy_path_value = repository["legacy_path"]
+                if legacy_path_value is None:
+                    self.assertIn(repository_id, {"figshare", "osf"})
+                    self.assertIsNone(repository["legacy_sha256"])
+                    self.assertIsNone(repository["legacy_pledge_version"])
+                    self.assertIsNone(repository["legacy_signal_count"])
+                    self.assertIsNone(repository["legacy_claimed_supported"])
+                else:
+                    legacy_path = ROOT / legacy_path_value
+                    legacy_inventory_paths.add(legacy_path)
+                    self.assertEqual(
+                        repository["legacy_sha256"],
+                        canonical_text_sha256(legacy_path),
+                    )
+                    legacy_pledge = load_json(legacy_path)
+                    self.assertEqual(
+                        repository["legacy_signal_count"],
+                        len(legacy_pledge["signals"]),
+                    )
+                    self.assertEqual(
+                        repository["legacy_claimed_supported"],
+                        legacy_pledge["signal_summary"]["supported"],
+                    )
 
-        self.assertEqual(set((ROOT / "pledges").glob("*.json")), inventory_paths)
+                self.assertEqual("community_assessed", repository["v2_status"])
+                v2_path = ROOT / repository["v2_pledge"]
+                v2_inventory_paths.add(v2_path)
+                self.assertTrue(v2_path.is_file())
+                self.assertEqual(
+                    repository_id,
+                    load_json(v2_path)["repository"]["id"],
+                )
+
+        self.assertEqual(set(EXPECTED_CEILINGS), inventory_repositories)
+        self.assertEqual(
+            set((ROOT / "pledges").glob("*.json")),
+            legacy_inventory_paths,
+        )
+        self.assertEqual(set(PLEDGE_DIR.glob("*.json")), v2_inventory_paths)
+
+    def test_release_self_references_are_tag_pinned(self) -> None:
+        for path in ROOT.rglob("*"):
+            if not path.is_file() or path.suffix not in {".json", ".md"}:
+                continue
+            with self.subTest(path=path.relative_to(ROOT)):
+                content = path.read_text(encoding="utf-8")
+                self.assertNotIn("/feat/share-2-sync/", content)
+                self.assertNotIn(
+                    "raw.githubusercontent.com/ConductScience-Foundation/"
+                    "share-pledges/master/",
+                    content,
+                )
+                self.assertNotIn(
+                    "github.com/ConductScience-Foundation/share-pledges/blob/master/",
+                    content,
+                )
+
+        expected_manifest_url = (
+            "https://github.com/ConductScience-Foundation/share-pledges/"
+            "blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json"
+        )
+        self.assertEqual(
+            expected_manifest_url,
+            self.schema["properties"]["contract"]["properties"]["manifest_url"][
+                "const"
+            ],
+        )
+        for pledge in self.pledges.values():
+            self.assertEqual(expected_manifest_url, pledge["contract"]["manifest_url"])
 
     def test_registry_version_has_changelog_entry(self) -> None:
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-        self.assertEqual("0.2.0", version)
-        self.assertIn("## [0.2.0] - 2026-07-13", changelog)
+        license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+        self.assertEqual("0.3.0", version)
+        self.assertIn("## [0.3.0] - 2026-07-14", changelog)
+        self.assertTrue(license_text.startswith("MIT License\n"))
+        self.assertIn("Copyright (c) 2026 ConductScience Foundation", license_text)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+  "repository": "edi",
+  "id": "edi-cos-spu.10.1",
+  "doi": "10.6073/pasta/9f0f6d9ac6d818e6774cbbad7964c1b7",
+  "access_right": "open",
+  "license_tag": "CC (other)",
+  "embargo_date": null,
+  "funder_id": false
+}

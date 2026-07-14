@@ -1,11 +1,11 @@
 {
-  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/master/schema/pledge-v2.0.0-beta.1.json",
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json",
   "pledge_version": "2.0.0-beta.1",
   "status": "draft",
   "contract": {
     "rubric_version": "2.0.0-beta.1",
     "rubric_status": "validated_candidate",
-    "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/contracts/share-rubric-2.0.0-beta.1.json",
+    "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json",
     "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8",
     "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"
   },
@@ -43,7 +43,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -57,7 +57,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -71,7 +71,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -85,7 +85,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -99,7 +99,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -113,7 +113,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -127,7 +127,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -141,7 +141,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -155,7 +155,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -169,7 +169,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -183,7 +183,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -197,7 +197,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -211,7 +211,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -225,7 +225,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -239,7 +239,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -323,7 +323,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -337,7 +337,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -351,7 +351,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -365,7 +365,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],
@@ -379,7 +379,7 @@
       "evidence": [
         {
           "kind": "migration_note",
-          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/docs/migrations/share-2.0.0-beta.1.md",
+          "url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/migrations/share-2.0.0-beta.1.md",
           "summary": "The synthetic example makes no support claim for this signal."
         }
       ],

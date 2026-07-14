@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+  "repository": "openneuro",
+  "doi": "10.18112/openneuro.ds000001.v1.0.0",
+  "pub_date": "2018-01-01",
+  "title": "Balloon Analog Risk-taking Task",
+  "citation_count": 0,
+  "description": null,
+  "access_right": "open",
+  "license_tag": "CC0",
+  "embargo_date": null,
+  "funder_id": false,
+  "keywords": ["mri"],
+  "has_readme": true,
+  "data_dict": true,
+  "version_ledger": true,
+  "versioning_available": true,
+  "download_available": true,
+  "complete_core_metadata": true,
+  "resource_type": "dataset"
+}

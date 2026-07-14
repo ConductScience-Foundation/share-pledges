@@ -1,0 +1,86 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json",
+  "pledge_version": "2.0.0-beta.1",
+  "status": "community_assessed",
+  "contract": {
+    "rubric_version": "2.0.0-beta.1",
+    "rubric_status": "validated_candidate",
+    "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json",
+    "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8",
+    "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"
+  },
+  "repository": {
+    "id": "clinicaltrials",
+    "name": "ClinicalTrials.gov",
+    "url": "https://clinicaltrials.gov/",
+    "operator": "U.S. National Library of Medicine",
+    "api": {
+      "base_url": "https://clinicaltrials.gov/api/v2/",
+      "documentation_url": "https://clinicaltrials.gov/data-api/about-api/study-data-structure"
+    }
+  },
+  "adapter": {
+    "id": "sharescore.records.clinicaltrials",
+    "version": "1.0.0",
+    "snapshot_scope": "frozen-normalized-records",
+    "source_schema": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+      "sha256": "8c1f457edbb922b2660df46aeb277f4d14564820d7b1d50cc254f6b21b8787c8"
+    },
+    "fixture": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json",
+      "sha256": "863b4fcbe62e85d33a383d9bb8895b67cbbdab79d54d15c1dd2e6484430e0324"
+    },
+    "mapping_digest": {
+      "algorithm": "sha256",
+      "canonicalization": "json-sort-keys-v1",
+      "value": "308e1e58b7b27f0a6d6ccc00cb69d74afc218243c8cf0a5e4542f20582d1053d"
+    }
+  },
+  "metadata": {
+    "created_on": "2026-07-14",
+    "updated_on": "2026-07-14",
+    "maintainer": "ConductScience Foundation SHARE registry maintainers",
+    "notes": [
+      "This community assessment is bound to the frozen normalized records snapshot and is not repository attestation.",
+      "ClinicalTrials.gov IPD sharing values were normalized into access_right; license_tag contains an IPD status sentinel and is not treated as a license."
+    ]
+  },
+  "attestation": {"status": "not_requested", "method": null, "evidence_url": null, "attested_at": null},
+  "signals": {
+    "S1": {"supported": false, "support_status": "not_evaluable", "provenance": "mixed", "field": "description", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "The retained description reports only a country count, not geographic or spatial coverage."}], "notes": "A count cannot identify covered geography."},
+    "S2": {"supported": false, "support_status": "not_evaluable", "provenance": "system", "field": "pub_date", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "The retained publication date is not a collection date or temporal-coverage range."}], "notes": "Native study dates were not retained in this projection."},
+    "S3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "No contributor-role field is retained."}], "notes": "Raw responsible-party roles would be required."},
+    "S4": {"supported": false, "support_status": "not_evaluable", "provenance": "system", "field": "keywords", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "The retained keywords are importer labels, not a depositor-controlled subject vocabulary."}], "notes": "Generic source labels do not satisfy controlled classification."},
+    "S5": {"supported": false, "support_status": "not_evaluable", "provenance": "mixed", "field": "description", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "The normalized summary retains IPD-sharing state but not ethics, consent, or sensitivity documentation."}], "notes": "IPD sharing status is not an ethics statement."},
+    "H1": {"supported": false, "support_status": "not_evaluable", "provenance": "system", "field": "description", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "The generated summary contains counts, not retained methods or protocol text."}], "notes": "Raw protocol modules are required."},
+    "H2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "No contributor persistent identifier is retained."}], "notes": null},
+    "H3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "No persistent organization identifier is retained."}], "notes": null},
+    "H4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "No structured bibliographic reference or method-link field is retained."}], "notes": "citation_count is an unscored outcome and is not a link."},
+    "H5": {"supported": false, "support_status": "not_evaluable", "provenance": "system", "field": "description", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "The description is an importer-generated count summary rather than a substantive depositor description."}], "notes": "Generated summaries do not earn the signal."},
+    "A1": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "access_right", "rule": "access.declared.v1", "evidence": [{"kind": "api_documentation", "url": "https://clinicaltrials.gov/data-api/about-api/study-data-structure", "summary": "The official study structure documents IPD-sharing fields used to derive the retained access state."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "The audited projection retains the normalized access_right value."}], "notes": "The adapter maps IPD YES to open, NO to restricted, and undecided or unavailable to controlled."},
+    "A2": {"supported": false, "support_status": "not_evaluable", "provenance": "system", "field": "license_tag", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "license_tag contains IPD-UNDECIDED, which is an access sentinel rather than a data license."}], "notes": "Nonempty does not mean licensed."},
+    "A3": {"supported": false, "support_status": "not_evaluable", "provenance": "system", "field": "license_tag", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "The retained IPD status sentinel cannot establish open-data reuse permission."}], "notes": null},
+    "A4": {"supported": false, "support_status": "not_evaluable", "provenance": "mixed", "field": "access_right", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "The IPD sharing state does not retain a distinct active-embargo decision."}], "notes": "Raw availability timing is required."},
+    "A5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "No depositor-supplied file format is retained."}], "notes": null},
+    "R1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "No depositor-visible filename evidence is retained."}], "notes": "A false default is not treated as a file audit."},
+    "R2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "No source-code or notebook filename evidence is retained."}], "notes": null},
+    "R3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "No depositor-authored package inventory evidence is retained."}], "notes": null},
+    "R4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "No depositor-visible file manifest is retained for packaging analysis."}], "notes": null},
+    "R5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "No depositor-visible filenames are retained."}], "notes": null},
+    "E1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "No related-publication link is retained."}], "notes": "citation_count remains an unscored outcome."},
+    "E2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "No related data, software, or code link is retained."}], "notes": null},
+    "E3": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "funder_id", "rule": "funding.present.v1", "evidence": [{"kind": "api_documentation", "url": "https://clinicaltrials.gov/data-api/about-api/study-data-structure", "summary": "The official study structure exposes sponsor and collaborator funding context."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "The audited projection retains the normalized funding-presence boolean."}], "notes": "The boolean supports presence or absence only; it does not expose a persistent funder identifier."},
+    "E4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "No version identifier or version-history relationship is retained."}], "notes": null},
+    "E5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/clinicaltrials.json", "summary": "No documented community-standard compliance field is retained."}], "notes": null}
+  },
+  "ceiling": {
+    "denominator": 25,
+    "points_per_signal": 4,
+    "supported_signal_ids": ["A1", "E3"],
+    "supported_signal_count": 2,
+    "max_possible_score": 8,
+    "calculation": "supported_signal_count * 4",
+    "verified": true
+  }
+}

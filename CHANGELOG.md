@@ -3,6 +3,42 @@
 All notable registry changes are documented here. Registry versions use
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-07-14
+
+### Added
+
+- Added snapshot-bound SHARE `2.0.0-beta.1` pledges and audited fixture
+  projections for all eleven repository labels in the exact `76,402,788`-record
+  baseline, including conservative zero-ceiling mappings for Figshare and OSF.
+- Added a normalized evidence schema, stable executable adapter identities,
+  canonical resource and mapping digests, and documented rule identities.
+- Added explicit `supported`, `unsupported`, and `not_evaluable` mapping states
+  while retaining the compatibility `supported` boolean.
+- Froze standalone expected mapping digests, executable rule IDs, and all 45
+  pledge-level `not_evaluable` decisions; verified all eleven support ceilings
+  against the matching implementation policy.
+- Added the full MIT License text.
+
+### Changed
+
+- Reconciled the migration inventory to eleven version-bound beta pledges and
+  computed fixed-denominator ceilings from the supported mappings.
+- Expanded validation to check every production-profile pledge, all 25 terminal
+  states, evidence URLs, canonical digests, fixture schemas, ceiling arithmetic,
+  corpus-label coverage, and continued v1 immutability.
+- Kept outcome counts, hardcoded defaults, and provenance-ambiguous legacy
+  booleans outside SHARE 2 scoring.
+- Reconciled executable semantics for access vocabulary, placeholder
+  descriptions, embargo state, GEO source-Type slots, NASA public-domain
+  licensing, and versioned OpenNeuro DOIs.
+
+### Preserved
+
+- All historical v1 pledges, `schema/pledge-v1.json`, and
+  `examples/template.json` remain byte-for-byte unchanged.
+- SHARE `2.0.0-beta.1` remains a validated candidate; this registry release
+  does not claim repository attestation, adoption, live scoring, or deployment.
+
 ## [0.2.0] - 2026-07-13
 
 ### Added

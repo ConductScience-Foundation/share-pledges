@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+  "repository": "nasa",
+  "id": "nasa-4c221ba2-c8ea-4faa-bad3-9807a9e042c2",
+  "doi": "omega-mars-global-maps",
+  "description": "N/A",
+  "access_right": "restricted",
+  "license_tag": "us-pd",
+  "embargo_date": null
+}

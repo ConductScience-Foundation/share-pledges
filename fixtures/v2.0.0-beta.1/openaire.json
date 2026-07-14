@@ -1,0 +1,9 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+  "repository": "openaire",
+  "id": "doi_dedup___::d87fe81956212b837e338fea4bf94adb",
+  "doi": "10.5281/zenodo.13208708",
+  "access_right": "CLOSED",
+  "license_tag": "CC BY SA",
+  "embargo_date": null
+}

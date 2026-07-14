@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+  "repository": "clinicaltrials",
+  "doi": "clinicaltrials.gov/NCT04109924",
+  "pub_date": "2026-02-10",
+  "title": "TAS-102, Irinotecan, and Bevacizumab for the Treatment of Pre-treated Metastatic",
+  "citation_count": 1,
+  "description": "ClinicalTrials.gov study NCT04109924. IPD Sharing: UNDECIDED. Countries: 1. Outcomes: 5. Interventions: 3.",
+  "access_right": "controlled",
+  "license_tag": "IPD-UNDECIDED",
+  "embargo_date": null,
+  "funder_id": true,
+  "keywords": ["clinical trial", "NIH", "ClinicalTrials.gov"],
+  "has_readme": false,
+  "data_dict": false,
+  "version_ledger": false,
+  "versioning_available": false,
+  "download_available": false,
+  "complete_core_metadata": true,
+  "resource_type": "clinical-trial"
+}

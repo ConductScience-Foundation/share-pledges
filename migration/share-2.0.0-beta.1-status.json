@@ -1,11 +1,17 @@
 {
-  "registry_version": "0.2.0",
+  "registry_version": "0.3.0",
   "rubric_version": "2.0.0-beta.1",
   "rubric_status": "validated_candidate",
   "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8",
-  "status": "not_complete",
-  "as_of": "2026-07-13",
+  "status": "initial_snapshot_mapped",
+  "as_of": "2026-07-14",
+  "baseline": {
+    "records": 76402788,
+    "repository_labels": 11,
+    "scope": "Exact frozen normalized records corpus; every label has a terminal SHARE 2 adapter mapping. This is not a claim that scoring has been executed or deployed."
+  },
   "hash_basis": "SHA-256 over UTF-8 text with CRLF normalized to LF",
+  "adapter_hash_basis": "json-sort-keys-v1 canonical JSON as defined in docs/adapter-contract-2.0.0-beta.1.md",
   "legacy_policy": "Files under pledges/ remain immutable SHARE 1.x historical artifacts until a separately reviewed v2 pledge is added. Their identifiers must not be interpreted as SHARE 2.0 mappings.",
   "legacy_artifacts": {
     "schema": {
@@ -19,9 +25,9 @@
   },
   "summary": {
     "legacy_pledges": 9,
-    "beta_pledges": 0,
-    "fully_reconciled": 0,
-    "not_started": 9
+    "beta_pledges": 11,
+    "fully_reconciled": 11,
+    "not_started": 0
   },
   "known_inconsistencies": [
     "The v1 schema describes bucketed signal objects, while the committed v1 pledge files use a flat signal object.",
@@ -37,9 +43,9 @@
       "legacy_pledge_version": "1.0",
       "legacy_signal_count": 24,
       "legacy_claimed_supported": 19,
-      "v2_status": "not_started",
-      "v2_pledge": null,
-      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+      "v2_status": "community_assessed",
+      "v2_pledge": "pledges/v2.0.0-beta.1/clinicaltrials.json",
+      "notes": "Frozen-record mapping supports A1 and E3; ceiling 8. No repository attestation is asserted."
     },
     {
       "repository": "dryad",
@@ -48,9 +54,9 @@
       "legacy_pledge_version": "1.0",
       "legacy_signal_count": 24,
       "legacy_claimed_supported": 19,
-      "v2_status": "not_started",
-      "v2_pledge": null,
-      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+      "v2_status": "community_assessed",
+      "v2_pledge": "pledges/v2.0.0-beta.1/dryad.json",
+      "notes": "Frozen-record mapping supports H5, A1-A4, and E3; ceiling 24. No repository attestation is asserted."
     },
     {
       "repository": "edi",
@@ -59,9 +65,20 @@
       "legacy_pledge_version": "1.0",
       "legacy_signal_count": 24,
       "legacy_claimed_supported": 15,
-      "v2_status": "not_started",
-      "v2_pledge": null,
-      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+      "v2_status": "community_assessed",
+      "v2_pledge": "pledges/v2.0.0-beta.1/edi.json",
+      "notes": "Frozen-record mapping supports H5 and A1-A4; ceiling 20. No repository attestation is asserted."
+    },
+    {
+      "repository": "figshare",
+      "legacy_path": null,
+      "legacy_sha256": null,
+      "legacy_pledge_version": null,
+      "legacy_signal_count": null,
+      "legacy_claimed_supported": null,
+      "v2_status": "community_assessed",
+      "v2_pledge": "pledges/v2.0.0-beta.1/figshare.json",
+      "notes": "The exact baseline has 63 Figshare-labeled rows. No provenance-bound scoring evidence was verified, so the ceiling is 0."
     },
     {
       "repository": "geo",
@@ -70,9 +87,9 @@
       "legacy_pledge_version": "1.0",
       "legacy_signal_count": 24,
       "legacy_claimed_supported": 12,
-      "v2_status": "not_started",
-      "v2_pledge": null,
-      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+      "v2_status": "community_assessed",
+      "v2_pledge": "pledges/v2.0.0-beta.1/geo.json",
+      "notes": "Frozen-record mapping supports S4, H1, and H5; ceiling 12. Outcome counts and update-derived legacy booleans remain unscored."
     },
     {
       "repository": "nasa",
@@ -81,9 +98,9 @@
       "legacy_pledge_version": "1.0",
       "legacy_signal_count": 25,
       "legacy_claimed_supported": 9,
-      "v2_status": "not_started",
-      "v2_pledge": null,
-      "notes": "The key count is 25, but the identifiers still belong to the legacy vocabulary; no SHARE 2.0 mapping is inferred."
+      "v2_status": "community_assessed",
+      "v2_pledge": "pledges/v2.0.0-beta.1/nasa.json",
+      "notes": "The legacy identifiers remain historical. The separate frozen-record v2 mapping supports H5 and A1-A4; ceiling 20."
     },
     {
       "repository": "openaire",
@@ -92,9 +109,9 @@
       "legacy_pledge_version": "1.0",
       "legacy_signal_count": 24,
       "legacy_claimed_supported": 18,
-      "v2_status": "not_started",
-      "v2_pledge": null,
-      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+      "v2_status": "community_assessed",
+      "v2_pledge": "pledges/v2.0.0-beta.1/openaire.json",
+      "notes": "Frozen-record mapping supports A1-A4; ceiling 16. Richer Graph relations were not retained and do not count."
     },
     {
       "repository": "openneuro",
@@ -103,9 +120,20 @@
       "legacy_pledge_version": "1.0",
       "legacy_signal_count": 24,
       "legacy_claimed_supported": 20,
-      "v2_status": "not_started",
-      "v2_pledge": null,
-      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+      "v2_status": "community_assessed",
+      "v2_pledge": "pledges/v2.0.0-beta.1/openneuro.json",
+      "notes": "Frozen-record mapping supports A2, A3, R1, and E4; ceiling 16. Hardcoded open access does not count."
+    },
+    {
+      "repository": "osf",
+      "legacy_path": null,
+      "legacy_sha256": null,
+      "legacy_pledge_version": null,
+      "legacy_signal_count": null,
+      "legacy_claimed_supported": null,
+      "v2_status": "community_assessed",
+      "v2_pledge": "pledges/v2.0.0-beta.1/osf.json",
+      "notes": "The exact baseline has one OSF-labeled row. No provenance-bound scoring evidence was verified, so the ceiling is 0."
     },
     {
       "repository": "sra",
@@ -114,9 +142,9 @@
       "legacy_pledge_version": "1.0",
       "legacy_signal_count": 24,
       "legacy_claimed_supported": 17,
-      "v2_status": "not_started",
-      "v2_pledge": null,
-      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+      "v2_status": "community_assessed",
+      "v2_pledge": "pledges/v2.0.0-beta.1/sra.json",
+      "notes": "Only source identity was retained; all 25 signals are unsupported and the ceiling is 0."
     },
     {
       "repository": "zenodo",
@@ -125,9 +153,9 @@
       "legacy_pledge_version": "1.0",
       "legacy_signal_count": 24,
       "legacy_claimed_supported": 19,
-      "v2_status": "not_started",
-      "v2_pledge": null,
-      "notes": "No SHARE 2.0 mapping or ceiling is asserted."
+      "v2_status": "community_assessed",
+      "v2_pledge": "pledges/v2.0.0-beta.1/zenodo.json",
+      "notes": "Frozen-record mapping supports H5, A1-A4, and E3; ceiling 24. Legacy version booleans do not count without native version identity."
     }
   ]
 }

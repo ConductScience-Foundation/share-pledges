@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+  "repository": "geo",
+  "id": "8f511d68-6661-5fad-838b-4da8b93337b4",
+  "doi": "geo/GSE237449",
+  "citation_count": 1,
+  "description": "GEO Series GSE237449. Homo sapiens. 4 samples. Type: Other.",
+  "keywords": ["Homo sapiens", "Other", "GEO", "gene expression"],
+  "version_ledger": false
+}

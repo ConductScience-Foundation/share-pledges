@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/master/schema/pledge-v2.0.0-beta.1.json",
+  "$id": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json",
   "title": "SHARE 2.0 Beta Repository Pledge",
   "description": "Strict beta schema for repository mappings to SHARE rubric 2.0.0-beta.1. This schema is not an adoption or production-scoring declaration.",
   "type": "object",
@@ -18,7 +18,7 @@
   ],
   "properties": {
     "$schema": {
-      "const": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/master/schema/pledge-v2.0.0-beta.1.json"
+      "const": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json"
     },
     "pledge_version": {
       "$ref": "#/$defs/semver"
@@ -50,7 +50,7 @@
           "const": "validated_candidate"
         },
         "manifest_url": {
-          "const": "https://github.com/ConductScience-Foundation/share-pledges/blob/master/contracts/share-rubric-2.0.0-beta.1.json"
+          "const": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json"
         },
         "semantic_contract_sha256": {
           "const": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8"
@@ -92,6 +92,52 @@
             "documentation_url": {
               "type": ["string", "null"],
               "pattern": "^https://"
+            }
+          }
+        }
+      }
+    },
+    "adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "snapshot_scope",
+        "source_schema",
+        "fixture",
+        "mapping_digest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^sharescore\\.records\\.[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "version": {
+          "$ref": "#/$defs/semver"
+        },
+        "snapshot_scope": {
+          "const": "frozen-normalized-records"
+        },
+        "source_schema": {
+          "$ref": "#/$defs/digest_bound_resource"
+        },
+        "fixture": {
+          "$ref": "#/$defs/digest_bound_resource"
+        },
+        "mapping_digest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["algorithm", "canonicalization", "value"],
+          "properties": {
+            "algorithm": {
+              "const": "sha256"
+            },
+            "canonicalization": {
+              "const": "json-sort-keys-v1"
+            },
+            "value": {
+              "$ref": "#/$defs/sha256"
             }
           }
         }
@@ -264,7 +310,9 @@
             "repository_policy",
             "repository_attestation",
             "sample_audit",
-            "migration_note"
+            "migration_note",
+            "source_fixture",
+            "adapter_contract"
           ]
         },
         "url": {
@@ -290,6 +338,9 @@
       "properties": {
         "supported": {
           "type": "boolean"
+        },
+        "support_status": {
+          "enum": ["supported", "unsupported", "not_evaluable"]
         },
         "provenance": {
           "enum": ["depositor", "system", "mixed", "unverified"]
@@ -334,6 +385,60 @@
               "rule": {
                 "type": "string",
                 "minLength": 1
+              },
+              "support_status": {
+                "const": "supported"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "supported": {
+                "const": false
+              }
+            },
+            "required": ["supported"]
+          },
+          "then": {
+            "properties": {
+              "support_status": {
+                "enum": ["unsupported", "not_evaluable"]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "support_status": {
+                "const": "unsupported"
+              }
+            },
+            "required": ["support_status"]
+          },
+          "then": {
+            "properties": {
+              "supported": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "support_status": {
+                "const": "not_evaluable"
+              }
+            },
+            "required": ["support_status"]
+          },
+          "then": {
+            "properties": {
+              "supported": {
+                "const": false
               }
             }
           }
@@ -373,6 +478,23 @@
           }
         }
       ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "digest_bound_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "sha256"],
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/https_uri"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
     }
   }
 }
