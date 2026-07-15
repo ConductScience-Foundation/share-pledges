@@ -3,6 +3,29 @@
 All notable registry changes are documented here. Registry versions use
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-07-15
+
+### Added
+
+- Added a machine-readable OpenAIRE adapter `1.1.0` receipt with 34 exact
+  formal-license alias strings, one exact access alias, production score-run
+  provenance, observed counts, A2/A3 decisions, and full reconciliation.
+- Added explicit exclusions for 61,105 governance-decision rights strings,
+  32,873 In Copyright values, and the 704-record unreviewed long tail.
+
+### Changed
+
+- Advanced the OpenAIRE pledge to `2.0.0-beta.2`, adapter `1.1.0`, and v2 rule
+  identities for A1-A4 without changing supported signals or its 16-point
+  ceiling.
+- Documented exact adapter receipts and their evidence boundary.
+
+### Preserved
+
+- SHARE `2.0.0-beta.1`, all other adapter versions and mappings, the frozen
+  source schema, and the immutable registry `v0.3.0` artifacts are unchanged.
+- Missing, unlisted, and governance-decision values remain not evaluable.
+
 ## [0.3.0] - 2026-07-14
 
 ### Added

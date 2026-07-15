@@ -69,6 +69,24 @@ This digest changes whenever executable support, provenance, field selection,
 or rule identity changes. Prose and evidence URLs do not change execution and
 are deliberately outside the digest.
 
+## Exact adapter receipts
+
+An adapter can publish a tag-pinned receipt when production evidence justifies
+an exact vocabulary correction without changing rubric semantics or repository
+capability. A receipt records the complete normalized source strings, canonical
+states, observed counts, exclusions, and score-run provenance. It is executable
+input, not a repository attestation or a license-policy inference.
+
+OpenAIRE adapter `1.1.0` is bound to:
+
+https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.4.0/receipts/v2.0.0-beta.1/openaire-adapter-1.1.0.json
+
+Its approved set contains `740,112` formal-license aliases and the exact access
+alias `embargo -> embargoed`. Together they make exactly `740,997` records from
+score release `0.1.0` evaluable. Public Domain Mark, copyright,
+all-rights-reserved, In Copyright, and the unreviewed long tail remain outside
+the approved mapping.
+
 ## Rule identities
 
 | Rule | Positive decision |
@@ -83,6 +101,16 @@ are deliberately outside the digest.
 | `license.open-data.v1` | The resolved license is in the adapter version's open-data/public-domain allowlist; unknown, custom, and noncommercial-only terms fail. |
 | `openneuro.version-doi.v1` | Case-insensitive DOI matches `10.18112/openneuro.ds<digits>.v<major>.<minor>.<patch>`, optionally followed by a query or fragment. A version-looking identifier outside that OpenNeuro pattern fails. |
 | `readme.present.v1` | `has_readme` is exactly `true` and the repository transform is documented as a depositor-visible native file-tree detector. |
+
+OpenAIRE adapter `1.1.0` advances only the affected rule identities. All other
+repositories remain on their v1 rules until their own adapter evidence changes.
+
+| Rule | Decision relative to v1 |
+|---|---|
+| `access.declared.v2` | Apply `access.declared.v1`, plus the receipt's exact `embargo -> embargoed` alias. |
+| `license.recognized.v2` | Apply `license.recognized.v1`, plus exact source-string-to-canonical-ID entries from the approved receipt. No unlisted URL or rights string is inferred. |
+| `license.open-data.v2` | Resolve through `license.recognized.v2`, then return the exact A3 state recorded for the approved alias. Unknown and excluded values remain not evaluable. |
+| `embargo.inactive.v2` | Apply `embargo.inactive.v1`, with exact `embargo` normalized to `embargoed`; the resulting A4 state is absent. |
 
 All comparisons are case-insensitive only where the rule explicitly normalizes
 a controlled token. A missing field never silently becomes a negative claim.

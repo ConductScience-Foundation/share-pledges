@@ -1,8 +1,9 @@
 # SHARE Pledge Registry
 
-Version `0.3.0` adds executable, evidence-bound mappings for every repository
-label in the exact `76,402,788`-record frozen ShareScore baseline while
-preserving every existing SHARE 1.x pledge as historical data.
+Version `0.4.0` adds an exact, production-audited mapping receipt for OpenAIRE
+adapter `1.1.0` while preserving the executable mappings for every repository
+label in the `76,402,788`-record frozen ShareScore baseline and every existing
+SHARE 1.x pledge as historical data.
 
 > **Release status:** SHARE `2.0.0-beta.1` is a validated candidate. It is not
 > adopted and not live. The files under `pledges/v2.0.0-beta.1/` are
@@ -15,7 +16,7 @@ preserving every existing SHARE 1.x pledge as historical data.
 
 | Artifact | Version | Purpose |
 |---|---:|---|
-| Registry | `0.3.0` | Snapshot-bound adapter and pledge release |
+| Registry | `0.4.0` | Snapshot-bound adapter, pledge, and mapping-receipt release |
 | SHARE rubric | `2.0.0-beta.1` | Fixed 25-signal semantic contract |
 | Beta pledge schema | `2.0.0-beta.1` | Strict repository mapping and evidence format |
 | Historical pledge schema | `v1` | Preserved legacy format; not a v2 input |
@@ -30,6 +31,8 @@ preserving every existing SHARE 1.x pledge as historical data.
   [`schema/normalized-record-v1.json`](schema/normalized-record-v1.json)
 - Executable adapter contract:
   [`docs/adapter-contract-2.0.0-beta.1.md`](docs/adapter-contract-2.0.0-beta.1.md)
+- OpenAIRE adapter 1.1.0 receipt:
+  [`receipts/v2.0.0-beta.1/openaire-adapter-1.1.0.json`](receipts/v2.0.0-beta.1/openaire-adapter-1.1.0.json)
 - Version-bound repository pledges:
   [`pledges/v2.0.0-beta.1/`](pledges/v2.0.0-beta.1/)
 - Audited record projections:
@@ -93,6 +96,12 @@ All eleven ceilings are verified against the standalone executable-policy
 receipt. The 45 mappings marked `not_evaluable` remain distinct from
 `unsupported`; neither group increases a ceiling, which counts only mappings
 with an executable versioned rule.
+
+OpenAIRE adapter `1.1.0` changes vocabulary coverage, not pledge semantics. Its
+exact receipt admits `740,112` formal-license aliases and the `embargo` access
+alias, making `740,997` currently not-evaluable records evaluable. OpenAIRE
+still supports only A1-A4 with the same 16-point ceiling; unlisted and
+governance-decision rights strings remain not evaluable.
 
 The machine-readable migration inventory records line-ending-independent SHA-256
 hashes and the current structure of those files. Eight contain 24 legacy signal keys and NASA contains
@@ -160,7 +169,8 @@ arithmetic, cover all exact corpus labels, and protect every recorded v1 hash.
 - SHARE pledge registry: https://github.com/ConductScience-Foundation/share-pledges
 - Raw beta schema: https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json
 - Frozen-record schema: https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json
-- Adapter contract: https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/docs/adapter-contract-2.0.0-beta.1.md
+- Adapter contract: https://github.com/ConductScience-Foundation/share-pledges/blob/v0.4.0/docs/adapter-contract-2.0.0-beta.1.md
+- OpenAIRE adapter 1.1.0 receipt: https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.4.0/receipts/v2.0.0-beta.1/openaire-adapter-1.1.0.json
 - ConductScience Foundation: https://conductscience.org/foundation
 
 ## License

@@ -17,10 +17,21 @@ EXAMPLE_PATH = ROOT / "examples" / "pledge-v2.0.0-beta.1.json"
 MIGRATION_PATH = ROOT / "migration" / "share-2.0.0-beta.1-status.json"
 PLEDGE_DIR = ROOT / "pledges" / "v2.0.0-beta.1"
 FIXTURE_DIR = ROOT / "fixtures" / "v2.0.0-beta.1"
+OPENAIRE_RECEIPT_PATH = (
+    ROOT
+    / "receipts"
+    / "v2.0.0-beta.1"
+    / "openaire-adapter-1.1.0.json"
+)
 RELEASE_TAG = "v0.3.0"
 RELEASE_RAW_PREFIX = (
     "https://raw.githubusercontent.com/ConductScience-Foundation/"
     f"share-pledges/{RELEASE_TAG}/"
+)
+OPENAIRE_RECEIPT_URL = (
+    "https://raw.githubusercontent.com/ConductScience-Foundation/"
+    "share-pledges/v0.4.0/receipts/v2.0.0-beta.1/"
+    "openaire-adapter-1.1.0.json"
 )
 
 EXPECTED_MANIFEST_FILE_SHA256 = (
@@ -34,6 +45,9 @@ EXPECTED_SIGNAL_FINGERPRINT = (
 )
 EXPECTED_NORMALIZED_SCHEMA_SHA256 = (
     "8c1f457edbb922b2660df46aeb277f4d14564820d7b1d50cc254f6b21b8787c8"
+)
+EXPECTED_OPENAIRE_RECEIPT_SHA256 = (
+    "9a8bdd76d24770d3ba5243492f344a12941f38977bc9b027035ec2f5d43997e1"
 )
 EXPECTED_CEILINGS = {
     "clinicaltrials": 8,
@@ -55,7 +69,7 @@ EXPECTED_MAPPING_DIGESTS = {
     "figshare": "36d88ff64ebd8ef280633901002e14e0171bf05e605ecebb3c8d6f3d5ba3a5cf",
     "geo": "d786a95f7407736c069b68d6e3b618fb7754fb6822edf81f0783be08c3924aec",
     "nasa": "ccc26f8ef60c5b2a0798968b266d6b3ce0abc7127fdf81e12fede41454dce063",
-    "openaire": "6718437c297f67a23463ec7a5db45d9c30ed244ad8f7e144adc842c2f2171fe8",
+    "openaire": "0b384224a5301a0d4ebe42d8adb329682e152991d95283988cd96058d8da95f6",
     "openneuro": "a5ed90ee60157be2c644d87b49aa747e805b4251225d066affa96849a6b9046b",
     "osf": "399aa3117aa7800d9ad9bf757d035eee9c528cbd0617ee717e7b5d053c50322a",
     "sra": "409564e691ec70cb189b8b1884fc996e76ba7560bff4e5fabd4c3a4c25ea9baf",
@@ -92,10 +106,10 @@ EXPECTED_SUPPORTED_RULES = {
         "A4": "embargo.inactive.v1",
     },
     "openaire": {
-        "A1": "access.declared.v1",
-        "A2": "license.recognized.v1",
-        "A3": "license.open-data.v1",
-        "A4": "embargo.inactive.v1",
+        "A1": "access.declared.v2",
+        "A2": "license.recognized.v2",
+        "A3": "license.open-data.v2",
+        "A4": "embargo.inactive.v2",
     },
     "openneuro": {
         "A2": "license.recognized.v1",
@@ -322,6 +336,7 @@ class RegistryTests(unittest.TestCase):
         cls.normalized_schema = load_json(NORMALIZED_SCHEMA_PATH)
         cls.example = load_json(EXAMPLE_PATH)
         cls.migration = load_json(MIGRATION_PATH)
+        cls.openaire_receipt = load_json(OPENAIRE_RECEIPT_PATH)
         cls.signal_ids = signal_ids(cls.manifest)
         cls.pledges = {
             path.stem: load_json(path) for path in sorted(PLEDGE_DIR.glob("*.json"))
@@ -486,7 +501,10 @@ class RegistryTests(unittest.TestCase):
 
                 adapter = pledge["adapter"]
                 self.assertEqual(f"sharescore.records.{repository_id}", adapter["id"])
-                self.assertEqual("1.0.0", adapter["version"])
+                expected_adapter_version = (
+                    "1.1.0" if repository_id == "openaire" else "1.0.0"
+                )
+                self.assertEqual(expected_adapter_version, adapter["version"])
                 self.assertEqual("frozen-normalized-records", adapter["snapshot_scope"])
                 self.assertEqual(
                     f"{RELEASE_RAW_PREFIX}schema/normalized-record-v1.json",
@@ -516,6 +534,142 @@ class RegistryTests(unittest.TestCase):
                     EXPECTED_MAPPING_DIGESTS[repository_id],
                     adapter["mapping_digest"]["value"],
                 )
+
+    def test_openaire_adapter_receipt_is_exact_and_conservative(self) -> None:
+        receipt = self.openaire_receipt
+        self.assertEqual(
+            EXPECTED_OPENAIRE_RECEIPT_SHA256,
+            canonical_json_sha256(receipt),
+        )
+        self.assertEqual("1.0.0", receipt["receipt_version"])
+        self.assertEqual("0.4.0", receipt["registry_version"])
+        self.assertEqual("2.0.0-beta.1", receipt["rubric_version"])
+        self.assertEqual("openaire", receipt["repository"])
+        self.assertEqual("sharescore.records.openaire", receipt["adapter"]["id"])
+        self.assertEqual("1.1.0", receipt["adapter"]["version"])
+        self.assertEqual("1.0.0", receipt["adapter"]["previous_version"])
+        self.assertEqual(
+            {
+                signal_id: self.pledges["openaire"]["signals"][signal_id]["rule"]
+                for signal_id in ("A1", "A2", "A3", "A4")
+            },
+            receipt["adapter"]["rules"],
+        )
+
+        audit = receipt["audit"]
+        self.assertEqual("0.1.0", audit["score_release"])
+        self.assertEqual(
+            "627be768-145b-4fe3-8e2c-0b653ea35462",
+            audit["score_release_id"],
+        )
+        self.assertEqual(
+            "6ee39649-fd01-4896-a759-e7a28779fdc9",
+            audit["openaire_run_id"],
+        )
+        self.assertEqual(73442068, audit["openaire_records"])
+        self.assertEqual(60045960, audit["not_evaluable_before"])
+
+        access_aliases = receipt["approved_access_aliases"]
+        self.assertEqual(
+            [
+                {
+                    "source_value": "embargo",
+                    "observed_records": 1855,
+                    "currently_not_evaluable_records_made_evaluable": 885,
+                    "canonical_state": "embargoed",
+                    "A1": "present",
+                    "A4": "absent",
+                }
+            ],
+            access_aliases,
+        )
+
+        license_aliases = receipt["approved_license_aliases"]
+        approved_sources = {item["source_value"] for item in license_aliases}
+        self.assertEqual(34, len(license_aliases))
+        self.assertEqual(34, len(approved_sources))
+        self.assertEqual(
+            740112,
+            sum(item["observed_records"] for item in license_aliases),
+        )
+        self.assertTrue(all(item["A2"] == "present" for item in license_aliases))
+        self.assertEqual(
+            {"https://spdx.org/licenses/cc-by-nc-sa-4.0"},
+            {
+                item["source_value"]
+                for item in license_aliases
+                if item["A3"] == "absent"
+            },
+        )
+        self.assertTrue(
+            all(item["A3"] in {"present", "absent"} for item in license_aliases)
+        )
+
+        excluded = receipt["excluded_from_approved_mapping"]
+        governance = excluded["governance_decision_rights_strings"]
+        expected_governance_sources = {
+            "pdm",
+            "https://creativecommons.org/publicdomain/mark/1.0/deed.en",
+            "http://creativecommons.org/choose/mark/",
+            "https://creativecommons.org/publicdomain/mark/1.0",
+            "http://hal.archives-ouvertes.fr/licences/publicdomain/",
+            "https://www.usa.gov/publicdomain/label/1.0/",
+            "http://hal.archives-ouvertes.fr/licences/copyright/",
+            "https://www.rioxx.net/licenses/all-rights-reserved/",
+            "rioxx all rights reserved",
+            "http://www.rioxx.net/licenses/all-rights-reserved/",
+        }
+        self.assertEqual(
+            expected_governance_sources,
+            {item["source_value"] for item in governance},
+        )
+        self.assertEqual(61105, sum(item["observed_records"] for item in governance))
+        self.assertEqual(
+            ["http://rightsstatements.org/vocab/inc/1.0/"],
+            [item["source_value"] for item in excluded["not_a_license"]],
+        )
+        self.assertEqual(
+            32873,
+            sum(item["observed_records"] for item in excluded["not_a_license"]),
+        )
+        self.assertEqual(704, excluded["unreviewed_long_tail_records"])
+        excluded_sources = expected_governance_sources | {
+            item["source_value"] for item in excluded["not_a_license"]
+        }
+        self.assertTrue(approved_sources.isdisjoint(excluded_sources))
+
+        reconciliation = receipt["reconciliation"]
+        self.assertEqual(
+            reconciliation["unknown_license_records"],
+            reconciliation["approved_license_alias_records"]
+            + reconciliation["governance_decision_rights_records"]
+            + reconciliation["not_a_license_records"]
+            + reconciliation["unreviewed_long_tail_records"],
+        )
+        self.assertEqual(834794, reconciliation["unknown_license_records"])
+        self.assertEqual(
+            740997,
+            reconciliation["approved_license_alias_records"]
+            + reconciliation[
+                "access_alias_currently_not_evaluable_records_made_evaluable"
+            ],
+        )
+        self.assertEqual(
+            audit["not_evaluable_before"]
+            - reconciliation["total_currently_not_evaluable_records_made_evaluable"],
+            reconciliation["not_evaluable_after"],
+        )
+
+        openaire = self.pledges["openaire"]
+        self.assertEqual("2.0.0-beta.2", openaire["pledge_version"])
+        for signal_id in ("A1", "A2", "A3", "A4"):
+            self.assertIn(
+                OPENAIRE_RECEIPT_URL,
+                [item["url"] for item in openaire["signals"][signal_id]["evidence"]],
+            )
+        self.assertTrue(
+            all(url.startswith("https://") for url in receipt["evidence"])
+        )
 
     def test_frozen_mapping_partitions_and_rule_ids_are_exact(self) -> None:
         not_evaluable_count = 0
@@ -617,7 +771,7 @@ class RegistryTests(unittest.TestCase):
     def test_migration_inventory_covers_the_exact_baseline_and_preserves_v1(
         self,
     ) -> None:
-        self.assertEqual("0.3.0", self.migration["registry_version"])
+        self.assertEqual("0.4.0", self.migration["registry_version"])
         self.assertEqual("2.0.0-beta.1", self.migration["rubric_version"])
         self.assertEqual("validated_candidate", self.migration["rubric_status"])
         self.assertEqual(
@@ -720,8 +874,8 @@ class RegistryTests(unittest.TestCase):
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
-        self.assertEqual("0.3.0", version)
-        self.assertIn("## [0.3.0] - 2026-07-14", changelog)
+        self.assertEqual("0.4.0", version)
+        self.assertIn("## [0.4.0] - 2026-07-15", changelog)
         self.assertTrue(license_text.startswith("MIT License\n"))
         self.assertIn("Copyright (c) 2026 ConductScience Foundation", license_text)
 

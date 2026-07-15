@@ -1,0 +1,117 @@
+{
+  "receipt_version": "1.0.0",
+  "registry_version": "0.4.0",
+  "rubric_version": "2.0.0-beta.1",
+  "repository": "openaire",
+  "adapter": {
+    "id": "sharescore.records.openaire",
+    "version": "1.1.0",
+    "previous_version": "1.0.0",
+    "snapshot_scope": "frozen-normalized-records",
+    "source_schema": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+      "sha256": "8c1f457edbb922b2660df46aeb277f4d14564820d7b1d50cc254f6b21b8787c8"
+    },
+    "rules": {
+      "A1": "access.declared.v2",
+      "A2": "license.recognized.v2",
+      "A3": "license.open-data.v2",
+      "A4": "embargo.inactive.v2"
+    }
+  },
+  "audit": {
+    "date": "2026-07-15",
+    "mode": "read-only production audit",
+    "score_release": "0.1.0",
+    "score_release_id": "627be768-145b-4fe3-8e2c-0b653ea35462",
+    "openaire_run_id": "6ee39649-fd01-4896-a759-e7a28779fdc9",
+    "openaire_records": 73442068,
+    "not_evaluable_before": 60045960
+  },
+  "matching": {
+    "normalization": "Unicode case-fold, trim leading and trailing whitespace, and collapse internal whitespace; then match the complete normalized source string exactly",
+    "url_policy": "Only the exact URL strings listed below are approved; host, path, or substring similarity alone is not a match",
+    "missing_policy": "A missing access or license value remains source_missing and is never mapped to an absent or present state"
+  },
+  "approved_access_aliases": [
+    {
+      "source_value": "embargo",
+      "observed_records": 1855,
+      "currently_not_evaluable_records_made_evaluable": 885,
+      "canonical_state": "embargoed",
+      "A1": "present",
+      "A4": "absent"
+    }
+  ],
+  "approved_license_aliases": [
+    {"source_value": "cc 0", "observed_records": 713304, "canonical_id": "cc-zero", "A2": "present", "A3": "present"},
+    {"source_value": "http://spdx.org/licenses/etalab-2.0.html#licensetext", "observed_records": 18419, "canonical_id": "etalab-2.0", "A2": "present", "A3": "present"},
+    {"source_value": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/", "observed_records": 2276, "canonical_id": "ogl-uk-3.0", "A2": "present", "A3": "present"},
+    {"source_value": "http://hal.archives-ouvertes.fr/licences/etalab/", "observed_records": 1614, "canonical_id": "etalab-2.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://opensource.org/licenses/mit", "observed_records": 806, "canonical_id": "mit", "A2": "present", "A3": "present"},
+    {"source_value": "https://spdx.org/licenses/cc-by-sa-4.0", "observed_records": 503, "canonical_id": "cc-by-sa-4.0", "A2": "present", "A3": "present"},
+    {"source_value": "http://www.opendatacommons.org/licenses/odbl/1.0/", "observed_records": 424, "canonical_id": "odbl-1.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://spdx.org/licenses/cc-by-4.0.json", "observed_records": 343, "canonical_id": "cc-by-4.0", "A2": "present", "A3": "present"},
+    {"source_value": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3", "observed_records": 335, "canonical_id": "ogl-uk-3.0", "A2": "present", "A3": "present"},
+    {"source_value": "http://www.apache.org/licenses/license-2.0", "observed_records": 258, "canonical_id": "apache-2.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://www.gnu.org/licenses/gpl-3.0-standalone.html", "observed_records": 241, "canonical_id": "gpl-3.0", "A2": "present", "A3": "present"},
+    {"source_value": "http://opensource.org/licenses/mit", "observed_records": 179, "canonical_id": "mit", "A2": "present", "A3": "present"},
+    {"source_value": "http://opendatacommons.org/licenses/by/1-0", "observed_records": 125, "canonical_id": "odc-by-1.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://opendatacommons.org/licenses/by/1-0/", "observed_records": 104, "canonical_id": "odc-by-1.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://opendatacommons.org/licenses/pddl/1-0/", "observed_records": 103, "canonical_id": "pddl-1.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://www.gnu.org/licenses/gpl-3.0.html", "observed_records": 91, "canonical_id": "gpl-3.0", "A2": "present", "A3": "present"},
+    {"source_value": "http://opendatacommons.org/licenses/by/1-0/", "observed_records": 89, "canonical_id": "odc-by-1.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://open.canada.ca/en/open-government-licence-canada", "observed_records": 83, "canonical_id": "ogl-canada", "A2": "present", "A3": "present"},
+    {"source_value": "https://www.apache.org/licenses/license-2.0.html", "observed_records": 80, "canonical_id": "apache-2.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://opendatacommons.org/licenses/odbl/1-0/", "observed_records": 77, "canonical_id": "odbl-1.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://opensource.org/licenses/bsd-3-clause", "observed_records": 76, "canonical_id": "bsd-3-clause", "A2": "present", "A3": "present"},
+    {"source_value": "https://opendatacommons.org/licenses/by/1.0", "observed_records": 74, "canonical_id": "odc-by-1.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://spdx.org/licenses/cc-by-4.0", "observed_records": 64, "canonical_id": "cc-by-4.0", "A2": "present", "A3": "present"},
+    {"source_value": "http:/creativecommons.org/licenses/by/2.0/", "observed_records": 57, "canonical_id": "cc-by-2.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://www.gnu.org/licenses/gpl-3.0.en.html", "observed_records": 57, "canonical_id": "gpl-3.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://opendatacommons.org/licenses/by/1.0/", "observed_records": 56, "canonical_id": "odc-by-1.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://opendatacommons.org/licenses/by/1.0/index.html", "observed_records": 46, "canonical_id": "odc-by-1.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://api.github.com/licenses/cc0-1.0", "observed_records": 42, "canonical_id": "cc0-1.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://spdx.org/licenses/cc-by-nc-sa-4.0", "observed_records": 36, "canonical_id": "cc-by-nc-sa-4.0", "A2": "present", "A3": "absent"},
+    {"source_value": "https://api.github.com/licenses/unlicense", "observed_records": 34, "canonical_id": "unlicense", "A2": "present", "A3": "present"},
+    {"source_value": "https://opendatacommons.org/licenses/by/", "observed_records": 34, "canonical_id": "odc-by", "A2": "present", "A3": "present"},
+    {"source_value": "http://opendatacommons.org/licenses/by/1.0", "observed_records": 31, "canonical_id": "odc-by-1.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/", "observed_records": 26, "canonical_id": "ogl-uk-3.0", "A2": "present", "A3": "present"},
+    {"source_value": "https://api.github.com/licenses/agpl-3.0", "observed_records": 25, "canonical_id": "agpl-3.0", "A2": "present", "A3": "present"}
+  ],
+  "excluded_from_approved_mapping": {
+    "governance_decision_rights_strings": [
+      {"source_value": "pdm", "observed_records": 56989, "reason": "Public Domain Mark is a rights status rather than a data license"},
+      {"source_value": "https://creativecommons.org/publicdomain/mark/1.0/deed.en", "observed_records": 889, "reason": "Public Domain Mark is a rights status rather than a data license"},
+      {"source_value": "http://creativecommons.org/choose/mark/", "observed_records": 292, "reason": "Public Domain Mark is a rights status rather than a data license"},
+      {"source_value": "https://creativecommons.org/publicdomain/mark/1.0", "observed_records": 170, "reason": "Public Domain Mark is a rights status rather than a data license"},
+      {"source_value": "http://hal.archives-ouvertes.fr/licences/publicdomain/", "observed_records": 67, "reason": "Public-domain status requires an explicit A2 governance decision"},
+      {"source_value": "https://www.usa.gov/publicdomain/label/1.0/", "observed_records": 45, "reason": "Public-domain status requires an explicit A2 governance decision"},
+      {"source_value": "http://hal.archives-ouvertes.fr/licences/copyright/", "observed_records": 2359, "reason": "Copyright is a rights status rather than a data license"},
+      {"source_value": "https://www.rioxx.net/licenses/all-rights-reserved/", "observed_records": 224, "reason": "All rights reserved is a rights status rather than a data license"},
+      {"source_value": "rioxx all rights reserved", "observed_records": 38, "reason": "All rights reserved is a rights status rather than a data license"},
+      {"source_value": "http://www.rioxx.net/licenses/all-rights-reserved/", "observed_records": 32, "reason": "All rights reserved is a rights status rather than a data license"}
+    ],
+    "not_a_license": [
+      {"source_value": "http://rightsstatements.org/vocab/inc/1.0/", "observed_records": 32873, "reason": "In Copyright is a machine-readable copyright status, not a data license"}
+    ],
+    "unreviewed_long_tail_records": 704
+  },
+  "reconciliation": {
+    "unknown_license_records": 834794,
+    "approved_license_alias_records": 740112,
+    "governance_decision_rights_records": 61105,
+    "not_a_license_records": 32873,
+    "unreviewed_long_tail_records": 704,
+    "access_alias_currently_not_evaluable_records_made_evaluable": 885,
+    "total_currently_not_evaluable_records_made_evaluable": 740997,
+    "not_evaluable_after": 59304963
+  },
+  "evidence": [
+    "https://api.sharescore.org/metrics/live?rubric=2.0.0-beta.1",
+    "https://sharescore.org/?rubric=2.0.0-beta.1",
+    "https://github.com/ConductScience-Foundation/share-implementation/blob/e246f266a7e148673fe457b26c6e1d33b4a8abae/contracts/normalized-production-policies-1.0.0.json#L268-L285",
+    "https://github.com/ConductScience-Foundation/share-implementation/blob/e246f266a7e148673fe457b26c6e1d33b4a8abae/scoring/normalized_production_snapshot.py#L754-L888",
+    "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/pledges/v2.0.0-beta.1/openaire.json"
+  ]
+}
