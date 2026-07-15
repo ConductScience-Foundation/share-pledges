@@ -26,7 +26,8 @@
     "score_release_id": "627be768-145b-4fe3-8e2c-0b653ea35462",
     "openaire_run_id": "6ee39649-fd01-4896-a759-e7a28779fdc9",
     "openaire_records": 73442068,
-    "not_evaluable_before": 60045960
+    "not_evaluable_before": 60045960,
+    "projection_authority": "Alias totals are pre-run projections; the published production score run is the final authority"
   },
   "matching": {
     "normalization": "Unicode case-fold, trim leading and trailing whitespace, and collapse internal whitespace; then match the complete normalized source string exactly",
@@ -67,7 +68,7 @@
     {"source_value": "https://opensource.org/licenses/bsd-3-clause", "observed_records": 76, "canonical_id": "bsd-3-clause", "A2": "present", "A3": "present"},
     {"source_value": "https://opendatacommons.org/licenses/by/1.0", "observed_records": 74, "canonical_id": "odc-by-1.0", "A2": "present", "A3": "present"},
     {"source_value": "https://spdx.org/licenses/cc-by-4.0", "observed_records": 64, "canonical_id": "cc-by-4.0", "A2": "present", "A3": "present"},
-    {"source_value": "http:/creativecommons.org/licenses/by/2.0/", "observed_records": 57, "canonical_id": "cc-by-2.0", "A2": "present", "A3": "present"},
+    {"source_value": "http:/creativecommons.org/licenses/by/2.0/", "observed_records": 57, "canonical_id": "cc-by-2.0", "A2": "present", "A3": "present", "legacy_adapter_1.0.0_result": "cc-by-2.0", "net_new_evaluable_records": 0},
     {"source_value": "https://www.gnu.org/licenses/gpl-3.0.en.html", "observed_records": 57, "canonical_id": "gpl-3.0", "A2": "present", "A3": "present"},
     {"source_value": "https://opendatacommons.org/licenses/by/1.0/", "observed_records": 56, "canonical_id": "odc-by-1.0", "A2": "present", "A3": "present"},
     {"source_value": "https://opendatacommons.org/licenses/by/1.0/index.html", "observed_records": 46, "canonical_id": "odc-by-1.0", "A2": "present", "A3": "present"},
@@ -99,13 +100,15 @@
   },
   "reconciliation": {
     "unknown_license_records": 834794,
-    "approved_license_alias_records": 740112,
+    "approved_license_alias_observed_records": 740112,
+    "approved_license_alias_records_already_recognized_by_adapter_1.0.0": 57,
+    "approved_license_alias_net_new_evaluable_records": 740055,
     "governance_decision_rights_records": 61105,
     "not_a_license_records": 32873,
     "unreviewed_long_tail_records": 704,
     "access_alias_currently_not_evaluable_records_made_evaluable": 885,
-    "total_currently_not_evaluable_records_made_evaluable": 740997,
-    "not_evaluable_after": 59304963
+    "projected_total_net_new_currently_not_evaluable_records_made_evaluable": 740940,
+    "projected_not_evaluable_after": 59305020
   },
   "evidence": [
     "https://api.sharescore.org/metrics/live?rubric=2.0.0-beta.1",

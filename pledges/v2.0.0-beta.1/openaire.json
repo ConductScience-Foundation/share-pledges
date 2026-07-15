@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json",
-  "pledge_version": "2.0.0-beta.2",
+  "pledge_version": "2.0.0-beta.1",
   "status": "community_assessed",
   "contract": {"rubric_version": "2.0.0-beta.1", "rubric_status": "validated_candidate", "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json", "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8", "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"},
   "repository": {"id": "openaire", "name": "OpenAIRE Research Graph", "url": "https://graph.openaire.eu/", "operator": "OpenAIRE", "api": {"base_url": "https://api.openaire.eu/search/datasets", "documentation_url": "https://graph.openaire.eu/docs/7.0.0/apis/search-api/research-products/"}},
@@ -10,7 +10,7 @@
     "fixture": {"url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "sha256": "3fe4ae8cb21066e120b8c9a50575142fb893cf14f8adcd48a090369eb6c08613"},
     "mapping_digest": {"algorithm": "sha256", "canonicalization": "json-sort-keys-v1", "value": "0b384224a5301a0d4ebe42d8adb329682e152991d95283988cd96058d8da95f6"}
   },
-  "metadata": {"created_on": "2026-07-14", "updated_on": "2026-07-15", "maintainer": "ConductScience Foundation SHARE registry maintainers", "notes": ["This community assessment is bound to the frozen normalized records snapshot and is not repository attestation.", "The OpenAIRE importer retained identifier, DOI, publication type/date, access-right label, license, and outcomes; richer Graph relations were dropped.", "Adapter 1.1.0 adds only the exact formal-license and embargo aliases in the v0.4.0 mapping receipt; governance-decision rights strings remain not evaluable."]},
+  "metadata": {"created_on": "2026-07-14", "updated_on": "2026-07-15", "maintainer": "ConductScience Foundation SHARE registry maintainers", "notes": ["This community assessment is bound to the frozen normalized records snapshot and is not repository attestation.", "The OpenAIRE importer retained identifier, DOI, publication type/date, access-right label, license, and outcomes; richer Graph relations were dropped.", "Adapter 1.1.0 adds only the exact formal-license and embargo aliases in the v0.4.0 mapping receipt; governance-decision rights strings remain not evaluable.", "Pledge version remains rubric-bound at 2.0.0-beta.1 because this adapter provenance update does not change pledge semantics."]},
   "attestation": {"status": "not_requested", "method": null, "evidence_url": null, "attested_at": null},
   "signals": {
     "S1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Geographic or spatial coverage is not retained."}], "notes": null},

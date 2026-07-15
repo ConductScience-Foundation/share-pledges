@@ -81,11 +81,14 @@ OpenAIRE adapter `1.1.0` is bound to:
 
 https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.4.0/receipts/v2.0.0-beta.1/openaire-adapter-1.1.0.json
 
-Its approved set contains `740,112` formal-license aliases and the exact access
-alias `embargo -> embargoed`. Together they make exactly `740,997` records from
-score release `0.1.0` evaluable. Public Domain Mark, copyright,
-all-rights-reserved, In Copyright, and the unreviewed long tail remain outside
-the approved mapping.
+Its approved set contains 34 formal-license strings observed across `740,112`
+rows and the exact access alias `embargo -> embargoed`. The legacy parser
+already recognizes one 57-row Creative Commons fixture, so the projected net
+license delta is `740,055`. Adding the access alias's 885-row net delta produces
+a projected `740,940` newly evaluable records and `59,305,020` remaining
+not-evaluable records. The published production run is the final authority for
+release counts. Public Domain Mark, copyright, all-rights-reserved, In
+Copyright, and the unreviewed long tail remain outside the approved mapping.
 
 ## Rule identities
 

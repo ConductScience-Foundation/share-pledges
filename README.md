@@ -98,10 +98,12 @@ receipt. The 45 mappings marked `not_evaluable` remain distinct from
 with an executable versioned rule.
 
 OpenAIRE adapter `1.1.0` changes vocabulary coverage, not pledge semantics. Its
-exact receipt admits `740,112` formal-license aliases and the `embargo` access
-alias, making `740,997` currently not-evaluable records evaluable. OpenAIRE
-still supports only A1-A4 with the same 16-point ceiling; unlisted and
-governance-decision rights strings remain not evaluable.
+exact receipt records 34 formal-license strings across `740,112` observed rows;
+57 rows were already recognized by adapter `1.0.0`, leaving a projected net-new
+license delta of `740,055`. With the `embargo` access alias, the projected net
+not-evaluable-to-scored delta is `740,940`. The production run remains the final
+authority. OpenAIRE still supports only A1-A4 with the same 16-point ceiling;
+unlisted and governance-decision rights strings remain not evaluable.
 
 The machine-readable migration inventory records line-ending-independent SHA-256
 hashes and the current structure of those files. Eight contain 24 legacy signal keys and NASA contains

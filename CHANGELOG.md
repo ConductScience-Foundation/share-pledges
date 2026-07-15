@@ -8,16 +8,19 @@ All notable registry changes are documented here. Registry versions use
 ### Added
 
 - Added a machine-readable OpenAIRE adapter `1.1.0` receipt with 34 exact
-  formal-license alias strings, one exact access alias, production score-run
-  provenance, observed counts, A2/A3 decisions, and full reconciliation.
+  formal-license alias strings across 740,112 observed rows, one exact access
+  alias, production score-run provenance, A2/A3 decisions, and full
+  reconciliation. One 57-row fixture was already recognized by adapter
+  `1.0.0`, so the projected net-new license delta is 740,055 and the combined
+  projected net delta is 740,940.
 - Added explicit exclusions for 61,105 governance-decision rights strings,
   32,873 In Copyright values, and the 704-record unreviewed long tail.
 
 ### Changed
 
-- Advanced the OpenAIRE pledge to `2.0.0-beta.2`, adapter `1.1.0`, and v2 rule
-  identities for A1-A4 without changing supported signals or its 16-point
-  ceiling.
+- Advanced the OpenAIRE adapter to `1.1.0` and the affected A1-A4 rule
+  identities to v2 without changing pledge/rubric version `2.0.0-beta.1`,
+  supported signals, or its 16-point ceiling.
 - Documented exact adapter receipts and their evidence boundary.
 
 ### Preserved

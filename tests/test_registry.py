@@ -47,7 +47,7 @@ EXPECTED_NORMALIZED_SCHEMA_SHA256 = (
     "8c1f457edbb922b2660df46aeb277f4d14564820d7b1d50cc254f6b21b8787c8"
 )
 EXPECTED_OPENAIRE_RECEIPT_SHA256 = (
-    "9a8bdd76d24770d3ba5243492f344a12941f38977bc9b027035ec2f5d43997e1"
+    "2acb754b9386c3d17f662d18266f780b048283910c0e87a9870653f24b76ce0b"
 )
 EXPECTED_CEILINGS = {
     "clinicaltrials": 8,
@@ -568,6 +568,7 @@ class RegistryTests(unittest.TestCase):
         )
         self.assertEqual(73442068, audit["openaire_records"])
         self.assertEqual(60045960, audit["not_evaluable_before"])
+        self.assertIn("final authority", audit["projection_authority"])
 
         access_aliases = receipt["approved_access_aliases"]
         self.assertEqual(
@@ -591,6 +592,21 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(
             740112,
             sum(item["observed_records"] for item in license_aliases),
+        )
+        legacy_match = next(
+            item
+            for item in license_aliases
+            if item["source_value"]
+            == "http:/creativecommons.org/licenses/by/2.0/"
+        )
+        self.assertEqual("cc-by-2.0", legacy_match["legacy_adapter_1.0.0_result"])
+        self.assertEqual(0, legacy_match["net_new_evaluable_records"])
+        self.assertEqual(
+            740055,
+            sum(
+                item.get("net_new_evaluable_records", item["observed_records"])
+                for item in license_aliases
+            ),
         )
         self.assertTrue(all(item["A2"] == "present" for item in license_aliases))
         self.assertEqual(
@@ -641,27 +657,47 @@ class RegistryTests(unittest.TestCase):
         reconciliation = receipt["reconciliation"]
         self.assertEqual(
             reconciliation["unknown_license_records"],
-            reconciliation["approved_license_alias_records"]
+            reconciliation["approved_license_alias_observed_records"]
             + reconciliation["governance_decision_rights_records"]
             + reconciliation["not_a_license_records"]
             + reconciliation["unreviewed_long_tail_records"],
         )
         self.assertEqual(834794, reconciliation["unknown_license_records"])
         self.assertEqual(
-            740997,
-            reconciliation["approved_license_alias_records"]
+            reconciliation["approved_license_alias_net_new_evaluable_records"],
+            reconciliation["approved_license_alias_observed_records"]
+            - reconciliation[
+                "approved_license_alias_records_already_recognized_by_adapter_1.0.0"
+            ],
+        )
+        self.assertEqual(
+            740940,
+            reconciliation["approved_license_alias_net_new_evaluable_records"]
             + reconciliation[
                 "access_alias_currently_not_evaluable_records_made_evaluable"
             ],
         )
         self.assertEqual(
-            audit["not_evaluable_before"]
-            - reconciliation["total_currently_not_evaluable_records_made_evaluable"],
-            reconciliation["not_evaluable_after"],
+            740940,
+            reconciliation[
+                "projected_total_net_new_currently_not_evaluable_records_made_evaluable"
+            ],
         )
+        self.assertEqual(
+            audit["not_evaluable_before"]
+            - reconciliation[
+                "projected_total_net_new_currently_not_evaluable_records_made_evaluable"
+            ],
+            reconciliation["projected_not_evaluable_after"],
+        )
+        self.assertEqual(59305020, reconciliation["projected_not_evaluable_after"])
 
         openaire = self.pledges["openaire"]
-        self.assertEqual("2.0.0-beta.2", openaire["pledge_version"])
+        self.assertEqual("2.0.0-beta.1", openaire["pledge_version"])
+        self.assertEqual(
+            openaire["contract"]["rubric_version"],
+            openaire["pledge_version"],
+        )
         for signal_id in ("A1", "A2", "A3", "A4"):
             self.assertIn(
                 OPENAIRE_RECEIPT_URL,
