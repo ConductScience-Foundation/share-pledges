@@ -1,9 +1,10 @@
 # Migrating a Pledge to SHARE 2.0.0-beta.1
 
-SHARE `2.0.0-beta.1` is a validated candidate. It is not adopted and not live.
-The registry now has snapshot-bound community mappings for all eleven labels in
-the exact `76,402,788`-record baseline. That establishes adapter coverage, not a
-claim that scoring has been executed or deployed.
+SHARE `2.0.0-beta.1` is a validated candidate. Registry `0.5.0` has
+production-keyed native rich re-harvest mappings for all eleven labels in the
+exact `76,402,788`-record baseline and score release `0.3.0`. That establishes
+the executable mapping identity; repository attestation and deployment remain
+separate claims.
 
 ## Start from evidence, not identifier similarity
 
@@ -31,6 +32,9 @@ For all 25 signals:
 7. Bind the adapter to the immutable source schema, audited fixture, and
    canonical mapping digest defined in
    [`docs/adapter-contract-2.0.0-beta.1.md`](../adapter-contract-2.0.0-beta.1.md).
+8. Record native membership misses separately from repository capability. An
+   unmatched frozen ID receives an all-zero unsupported result and cannot be
+   used to infer signal presence, absence, or repository incapability.
 
 System-generated work does not earn points. Repository-computed checksums, MIME
 types, file sizes, views, downloads, citations, derivatives, and mentions do
@@ -57,9 +61,11 @@ agree with the 25 mapping objects. The offline validator checks this arithmetic.
 The current migration inventory is
 [`migration/share-2.0.0-beta.1-status.json`](../../migration/share-2.0.0-beta.1-status.json).
 It records eleven community-assessed mappings: nine alongside immutable legacy
-pledges, plus conservative zero-ceiling mappings for the 63 Figshare rows and
-one OSF row discovered in the exact baseline. Repository attestation remains
-`not_requested` for every mapping.
+pledges, plus zero-ceiling mappings for the 63 Figshare rows and one OSF row
+whose native snapshots are unavailable. It also records the exact `1,378`
+frozen IDs without native membership across six partial joins. Repository
+attestation remains `not_requested` for every mapping. R1-R5 remain unsupported
+until the separately versioned file-evidence score release `0.4.0`.
 
 ## Validation
 
@@ -70,5 +76,6 @@ python -m unittest discover -s tests -v
 ```
 
 The tests require no third-party Python packages. They verify all eleven
-pledges, 275 terminal signal states, immutable tag-pinned references, canonical
-digests, ceilings, exact corpus-label inventory, and v1 hashes.
+pledges, 275 terminal signal states, rich-fixture semantics, exact membership
+misses, immutable tag-pinned references, canonical digests, ceilings, corpus
+inventory, and v1 hashes.

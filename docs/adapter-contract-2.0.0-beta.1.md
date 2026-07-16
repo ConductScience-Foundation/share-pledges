@@ -1,53 +1,107 @@
-# Frozen-Record Adapter Contract for SHARE 2.0.0-beta.1
+# Native Rich Re-harvest Adapter Contract for SHARE 2.0.0-beta.1
 
-This document defines the production profile used by the version-bound pledge
-files under `pledges/v2.0.0-beta.1/`. It is for scoring-engine implementers and
-registry reviewers. The profile covers the exact `76,402,788`-record frozen
-baseline across eleven repository labels. It does not claim repository
-attestation, rubric adoption, or live deployment.
+This document defines registry `0.5.0`'s production profile for the eleven
+version-bound pledges under `pledges/v2.0.0-beta.1/`. It covers the frozen
+`76,402,788` production `records.id` universe scored by the native rich
+re-harvest in score release `0.3.0`. It does not claim repository attestation
+or change the frozen SHARE `2.0.0-beta.1` rubric.
 
-## Production profile
+## Production identity
 
-The beta JSON Schema remains backward-compatible with the earlier synthetic
-example. Every production-profile pledge additionally includes:
+Every production pledge binds these executable resources:
 
-- `adapter.id`: the stable executable dispatch identity;
-- `adapter.version`: the adapter contract version;
-- `adapter.snapshot_scope`: always `frozen-normalized-records` for this release;
-- `adapter.source_schema`: the normalized evidence projection and its digest;
-- `adapter.fixture`: one audited record projection and its digest;
-- `adapter.mapping_digest`: a digest over the executable signal mapping;
-- `signals.<ID>.support_status`: one of `supported`, `unsupported`, or
-  `not_evaluable` for every one of the 25 signals.
+- `adapter.id`: stable repository dispatch identity;
+- `adapter.version`: `2.0.0`, reflecting the normalized-to-native input
+  boundary change;
+- `adapter.snapshot_scope`: `rich-reharvest-2026-07-15`;
+- `adapter.source_schema`: the versioned rich capability schema and canonical
+  digest;
+- `adapter.fixture`: the repository capability projection and canonical digest;
+- `adapter.mapping_digest`: the canonical executable signal mapping;
+- `signals.<ID>.support_status`: `supported`, `unsupported`, or
+  `not_evaluable` for each of the 25 signals.
 
-The shared normalized schema is
-https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json.
-An absent fixture property makes no positive or negative record-level claim;
-fixtures are compact, audited projections rather than invented complete rows.
+The capability schema is
+https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/rich-reharvest-mapping-fixture-v1.json.
 
-## Support states
+The executable source is pinned to share-implementation commit
+`6d34d989ea34904ee23c2c244342f2350e6e5d69`:
 
-- `supported`: the frozen schema retains enough depositor or isolatable mixed
-  evidence to execute the named rule. A record can still fail the rule or be
-  non-evaluable when its value is missing.
-- `unsupported`: the repository transform retains no field capable of deciding
-  the exact signal. Every record receives a terminal zero-point unsupported
-  result for that signal.
-- `not_evaluable`: a related field is present, but its meaning, granularity, or
-  provenance cannot decide the exact signal. Every record receives a terminal
-  zero-point not-evaluable result until the adapter is enriched.
+- https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py
+- https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json
+- https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/agent-3-missing-repos.md
+- https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/agent-4-partial-repos.md
 
-The compatibility boolean must agree: `supported` is `true` only when
-`support_status` is `supported`.
+## Capability versus record state
+
+The registry separates repository capability from record-level evidence:
+
+- `supported`: the native source can evaluate the signal with the named
+  commit-pinned rule. A particular record may still produce present, absent,
+  or source-missing according to that rule.
+- `unsupported`: the audited native source cannot evaluate the signal. The
+  terminal score contribution is zero.
+- `not_evaluable`: a related source field exists, but provenance or semantics
+  prevent it from deciding the exact SHARE signal. The terminal score
+  contribution is zero.
+
+OpenAIRE S1, S3, and E4 are the only repository-level `not_evaluable`
+mappings. The corresponding importer-derived fields cannot establish native
+geographic coverage, contributor-role evidence, or version identity.
+
+The compatibility `supported` boolean is true only when `support_status` is
+`supported`.
+
+## Native membership boundary
+
+The exact frozen universe has `1,378` IDs without a native membership match:
+
+| Repository | Missing IDs |
+|---|---:|
+| ClinicalTrials.gov | 8 |
+| Dryad | 60 |
+| GEO | 43 |
+| NASA | 186 |
+| OpenNeuro | 299 |
+| SRA | 782 |
+
+Each unmatched record receives an all-zero record-level `unsupported` result.
+This is a membership tombstone, not evidence that the repository lacks the
+capabilities listed in its pledge. It never fabricates positive, negative, or
+not-evaluable signal evidence and does not lower a repository ceiling.
+
+Figshare and OSF have no native snapshot in score release `0.3.0`; their
+repository capability sets and ceilings are explicitly zero.
+
+## Field evaluation semantics
+
+The fixtures declare the scorer boundary for every captured field:
+
+- `canonical-present-or-source-missing`: the scorer's `_present` predicate
+  classifies nonempty or true native evidence as present; null, false, empty
+  collections, and empty/sentinel text are source-missing.
+- `observed-presence-or-absence`: an explicit observed boolean or collection
+  state establishes presence or absence.
+- `audited-binary-presence-or-absence`: EDI's audited signal flag establishes
+  the binary decision.
+- `provenance-rejected-not-evaluable`: the field exists, but cannot establish
+  the signal because its provenance or meaning is invalid for that purpose.
+
+OpenAIRE S4 and H5 use observed presence-or-absence. Its A1, A2, A3, and A5
+use the canonical present/source-missing predicate. Zenodo uses observed
+presence-or-absence for its audited native fields. EDI uses audited binary
+flags.
+
+R1-R5 are deliberately unsupported in score release `0.3.0`. They are reserved
+for the separately versioned file-evidence score release `0.4.0`.
 
 ## Canonical hashes
 
-`source_schema.sha256` and `fixture.sha256` use `json-sort-keys-v1`: parse the
-JSON, serialize UTF-8 with object keys sorted, no insignificant whitespace,
-commas as `,`, colons as `:`, and Unicode characters unescaped, then compute
-SHA-256.
+`source_schema.sha256` and `fixture.sha256` use `json-sort-keys-v1`: parse JSON,
+serialize UTF-8 with keys sorted, no insignificant whitespace, commas as `,`,
+colons as `:`, and Unicode unescaped, then compute SHA-256.
 
-`mapping_digest.value` uses the same canonicalization over exactly this object:
+`mapping_digest.value` uses the same canonicalization over exactly:
 
 ```json
 {
@@ -65,68 +119,20 @@ SHA-256.
 }
 ```
 
-This digest changes whenever executable support, provenance, field selection,
-or rule identity changes. Prose and evidence URLs do not change execution and
-are deliberately outside the digest.
+This digest changes when executable support, provenance, field selection, or
+rule identity changes. Evidence prose is deliberately outside the digest.
 
-## Exact adapter receipts
+## Historical receipt boundary
 
-An adapter can publish a tag-pinned receipt when production evidence justifies
-an exact vocabulary correction without changing rubric semantics or repository
-capability. A receipt records the complete normalized source strings, canonical
-states, observed counts, exclusions, and score-run provenance. It is executable
-input, not a repository attestation or a license-policy inference.
+The OpenAIRE adapter `1.1.0` receipt remains immutable at
+https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.4.0/receipts/v2.0.0-beta.1/openaire-adapter-1.1.0.json.
+It documents normalized-snapshot vocabulary work and is retained as historical
+audit evidence. Native adapter `2.0.0` does not load it and does not inherit its
+old A1-A4 capability set.
 
-OpenAIRE adapter `1.1.0` is bound to:
+## Deterministic maintenance
 
-https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.4.0/receipts/v2.0.0-beta.1/openaire-adapter-1.1.0.json
-
-Its approved set contains 34 formal-license strings observed across `740,112`
-rows and the exact access alias `embargo -> embargoed`. The legacy parser
-already recognizes one 57-row Creative Commons fixture, so the projected net
-license delta is `740,055`. Adding the access alias's 885-row net delta produces
-a projected `740,940` newly evaluable records and `59,305,020` remaining
-not-evaluable records. The published production run is the final authority for
-release counts. Public Domain Mark, copyright, all-rights-reserved, In
-Copyright, and the unreviewed long tail remain outside the approved mapping.
-
-## Rule identities
-
-| Rule | Positive decision |
-|---|---|
-| `access.declared.v1` | Case-fold and normalize whitespace. Accept `open`, `public`, `embargoed`, `restricted`, `closed`, and `controlled`; normalize `open access`/`open_access` to `open` and `public access`/`publicly available` to `public`. |
-| `description.substantive.v1` | Strip HTML and normalize whitespace; reject text consisting only of one or more `n/a`, `na`, `none`, `unknown`, or `no description` placeholder tokens; otherwise require at least 100 Unicode characters. |
-| `embargo.inactive.v1` | Access must normalize to `open` or `public`, and `embargo_date` must be explicitly null or blank. `embargoed`, `restricted`, `closed`, and `controlled` fail. A non-empty embargo date is not evaluable because this snapshot-bound adapter has no evaluation date in its identity. |
-| `funding.present.v1` | `funder_id` is exactly `true`. The historical field name denotes normalized funding presence, not necessarily a persistent identifier. |
-| `geo.overall-design.v1` | HTML-stripped, whitespace-normalized text following the stable `Overall Design:` marker contains at least 20 characters. |
-| `geo.subject-type.v1` | Only index 1 of the ordered keyword projection is the GEO source-Type slot. It must case-insensitively start with one of the frozen profiling families; identical text in any other keyword never qualifies. A missing slot is not evaluable. |
-| `license.recognized.v1` | The normalized value resolves exactly to the frozen SPDX, Creative Commons, Open Data Commons, or public-domain vocabulary; generic text and access sentinels fail. `us-pd` is the NASA public-domain identifier. |
-| `license.open-data.v1` | The resolved license is in the adapter version's open-data/public-domain allowlist; unknown, custom, and noncommercial-only terms fail. |
-| `openneuro.version-doi.v1` | Case-insensitive DOI matches `10.18112/openneuro.ds<digits>.v<major>.<minor>.<patch>`, optionally followed by a query or fragment. A version-looking identifier outside that OpenNeuro pattern fails. |
-| `readme.present.v1` | `has_readme` is exactly `true` and the repository transform is documented as a depositor-visible native file-tree detector. |
-
-OpenAIRE adapter `1.1.0` advances only the affected rule identities. All other
-repositories remain on their v1 rules until their own adapter evidence changes.
-
-| Rule | Decision relative to v1 |
-|---|---|
-| `access.declared.v2` | Apply `access.declared.v1`, plus the receipt's exact `embargo -> embargoed` alias. |
-| `license.recognized.v2` | Apply `license.recognized.v1`, plus exact source-string-to-canonical-ID entries from the approved receipt. No unlisted URL or rights string is inferred. |
-| `license.open-data.v2` | Resolve through `license.recognized.v2`, then return the exact A3 state recorded for the approved alias. Unknown and excluded values remain not evaluable. |
-| `embargo.inactive.v2` | Apply `embargo.inactive.v1`, with exact `embargo` normalized to `embargoed`; the resulting A4 state is absent. |
-
-All comparisons are case-insensitive only where the rule explicitly normalizes
-a controlled token. A missing field never silently becomes a negative claim.
-
-## Evidence boundary and later enrichment
-
-Repository documentation establishes the meaning of native source fields. The
-committed fixture and adapter audit establish what the frozen ShareScore record
-actually retained. Both are required for a supported mapping.
-
-Views, downloads, citations, derivatives, and mentions are outcomes and never
-become scoring evidence. Legacy `version_ledger` and `versioning_available`
-booleans do not prove E4 unless a retained source-native version identifier or
-history relationship independently establishes the decision. Raw API or file
-enrichment can raise a later adapter's ceiling without changing the frozen
-`2.0.0-beta.1` rubric meaning.
+Run `python scripts/build_native_pledges.py` after changing the reviewed
+constants. The builder emits all eleven capability projections and pledges,
+recomputes canonical hashes and ceilings, and updates the migration inventory.
+It deliberately has no local-harvest or absolute-path input.

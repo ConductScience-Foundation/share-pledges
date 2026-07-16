@@ -1,43 +1,612 @@
 {
-  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json",
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/pledge-v2.0.0-beta.1.json",
   "pledge_version": "2.0.0-beta.1",
   "status": "community_assessed",
-  "contract": {"rubric_version": "2.0.0-beta.1", "rubric_status": "validated_candidate", "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json", "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8", "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"},
-  "repository": {"id": "sra", "name": "NCBI Sequence Read Archive", "url": "https://www.ncbi.nlm.nih.gov/sra/", "operator": "National Center for Biotechnology Information", "api": {"base_url": null, "documentation_url": "https://www.ncbi.nlm.nih.gov/sra/docs/sra-bigquery-examples"}},
+  "contract": {
+    "rubric_version": "2.0.0-beta.1",
+    "rubric_status": "validated_candidate",
+    "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json",
+    "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8",
+    "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"
+  },
+  "repository": {
+    "id": "sra",
+    "name": "NCBI Sequence Read Archive",
+    "url": "https://www.ncbi.nlm.nih.gov/sra/",
+    "operator": "National Center for Biotechnology Information",
+    "api": {
+      "base_url": null,
+      "documentation_url": "https://www.ncbi.nlm.nih.gov/sra/docs/sra-bigquery-examples"
+    }
+  },
   "adapter": {
-    "id": "sharescore.records.sra", "version": "1.0.0", "snapshot_scope": "frozen-normalized-records",
-    "source_schema": {"url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json", "sha256": "8c1f457edbb922b2660df46aeb277f4d14564820d7b1d50cc254f6b21b8787c8"},
-    "fixture": {"url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "sha256": "e385fe6268316af71ba17201f89e4c92b4f7022cc17adb52abd44984a11ddd12"},
-    "mapping_digest": {"algorithm": "sha256", "canonicalization": "json-sort-keys-v1", "value": "409564e691ec70cb189b8b1884fc996e76ba7560bff4e5fabd4c3a4c25ea9baf"}
+    "id": "sharescore.records.sra",
+    "version": "2.0.0",
+    "snapshot_scope": "rich-reharvest-2026-07-15",
+    "source_schema": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/rich-reharvest-mapping-fixture-v1.json",
+      "sha256": "1154432fc57edf9da8705cdf79bf5f549105d3fd7a0399e526f4ed1f461fc03e"
+    },
+    "fixture": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+      "sha256": "7f5acdbd82cf7ea697803b732c69059d0e5877b180f240aa085cfdf495fcc108"
+    },
+    "mapping_digest": {
+      "algorithm": "sha256",
+      "canonicalization": "json-sort-keys-v1",
+      "value": "742d0f7367bf2c93d3ae56a3c96add7774f23352768be829aa130131a29361c7"
+    }
   },
-  "metadata": {"created_on": "2026-07-14", "updated_on": "2026-07-14", "maintainer": "ConductScience Foundation SHARE registry maintainers", "notes": ["This community assessment is bound to the frozen normalized records snapshot and is not repository attestation.", "The SRA transform retained only the BioProject-derived record identity and legacy score outputs; no SHARE 2 evidence field is provenance-bound in this release."]},
-  "attestation": {"status": "not_requested", "method": null, "evidence_url": null, "attested_at": null},
+  "metadata": {
+    "created_on": "2026-07-14",
+    "updated_on": "2026-07-16",
+    "maintainer": "ConductScience Foundation SHARE registry maintainers",
+    "notes": [
+      "This community assessment is bound to the production-keyed rich re-harvest for ShareScore score release 0.3.0; it is not repository attestation.",
+      "The executable mapping is pinned to share-implementation commit 6d34d989ea34904ee23c2c244342f2350e6e5d69.",
+      "Exactly 782 frozen production record IDs are absent from the current rich harvest membership and receive an all-zero record-level unsupported result.",
+      "Repository capability and per-record terminal state are separate: a missing native membership never fabricates evidence or lowers the audited capability ceiling.",
+      "R1-R5 remain unsupported in 0.3.0 and are reserved for the separately versioned 0.4.0 file-evidence release."
+    ]
+  },
+  "attestation": {
+    "status": "not_requested",
+    "method": null,
+    "evidence_url": null,
+    "attested_at": null
+  },
   "signals": {
-    "S1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Geographic or spatial coverage is not retained."}], "notes": null},
-    "S2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Collection dates and temporal coverage are not retained."}], "notes": null},
-    "S3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Contributor roles are not retained."}], "notes": null},
-    "S4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Controlled subject classification is not retained."}], "notes": null},
-    "S5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Ethics, consent, and sensitivity information is not retained."}], "notes": null},
-    "H1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Methods, protocols, and procedures are not retained."}], "notes": null},
-    "H2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Contributor persistent identifiers are not retained."}], "notes": null},
-    "H3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Persistent organization identifiers are not retained."}], "notes": null},
-    "H4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Structured references and method links are not retained."}], "notes": null},
-    "H5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "A substantive dataset description is not retained."}], "notes": null},
-    "A1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "A record-level access declaration is not retained."}], "notes": null},
-    "A2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "A machine-readable data license is not retained."}], "notes": null},
-    "A3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Open-data reuse permission is not retained."}], "notes": null},
-    "A4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Embargo state is not retained."}], "notes": null},
-    "A5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Depositor-supplied file formats are not retained."}], "notes": null},
-    "R1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Documentation filenames are not retained."}], "notes": null},
-    "R2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Source-code and notebook filenames are not retained."}], "notes": null},
-    "R3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Depositor-authored package inventories are not retained."}], "notes": null},
-    "R4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "A depositor-visible file manifest is not retained."}], "notes": null},
-    "R5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Depositor-visible filenames are not retained."}], "notes": null},
-    "E1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Related-publication links are not retained."}], "notes": null},
-    "E2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Related data, software, and code links are not retained."}], "notes": null},
-    "E3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Funding or grant metadata is not retained."}], "notes": null},
-    "E4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Version identity or history relationships are not retained."}], "notes": null},
-    "E5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/sra.json", "summary": "Documented community-standard compliance is not retained."}], "notes": null}
+    "S1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves S1 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns S1 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "S2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves S2 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns S2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "S3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves S3 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns S3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "S4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "subjects",
+      "rule": "rich.subjects.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://www.ncbi.nlm.nih.gov/sra/docs/sra-bigquery-examples",
+          "summary": "The official repository interface documents the native metadata harvested into subjects."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps subjects to S4 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The registry capability projection binds S4 to subjects for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "S5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves S5 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns S5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "methods",
+      "rule": "rich.methods.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://www.ncbi.nlm.nih.gov/sra/docs/sra-bigquery-examples",
+          "summary": "The official repository interface documents the native metadata harvested into methods."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps methods to H1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The registry capability projection binds H1 to methods for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "H2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves H2 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns H2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves H3 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns H3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves H4 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns H4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "description",
+      "rule": "rich.description.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://www.ncbi.nlm.nih.gov/sra/docs/sra-bigquery-examples",
+          "summary": "The official repository interface documents the native metadata harvested into description."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps description to H5 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The registry capability projection binds H5 to description for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "A1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "access_status",
+      "rule": "rich.access-status.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://www.ncbi.nlm.nih.gov/sra/docs/sra-bigquery-examples",
+          "summary": "The official repository interface documents the native metadata harvested into access_status."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps access_status to A1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The registry capability projection binds A1 to access_status for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "A2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves A2 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns A2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "A3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves A3 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns A3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "A4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves A4 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns A4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "A5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves A5 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns A5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "R1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves R1 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns R1 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves R2 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns R2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves R3 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns R3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves R4 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns R4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves R5 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns R5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "E1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "related_publication",
+      "rule": "rich.related-publication.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://www.ncbi.nlm.nih.gov/sra/docs/sra-bigquery-examples",
+          "summary": "The official repository interface documents the native metadata harvested into related_publication."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps related_publication to E1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The registry capability projection binds E1 to related_publication for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "E2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "related_data",
+      "rule": "rich.related-data.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://www.ncbi.nlm.nih.gov/sra/docs/sra-bigquery-examples",
+          "summary": "The official repository interface documents the native metadata harvested into related_data."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps related_data to E2 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The registry capability projection binds E2 to related_data for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "E3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "funding",
+      "rule": "rich.funding.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://www.ncbi.nlm.nih.gov/sra/docs/sra-bigquery-examples",
+          "summary": "The official repository interface documents the native metadata harvested into funding."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps funding to E3 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The registry capability projection binds E3 to funding for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "E4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves E4 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns E4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "E5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production mapping leaves E5 unsupported under the audited sra captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/sra.json",
+          "summary": "The frozen capability projection assigns E5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    }
   },
-  "ceiling": {"denominator": 25, "points_per_signal": 4, "supported_signal_ids": [], "supported_signal_count": 0, "max_possible_score": 0, "calculation": "supported_signal_count * 4", "verified": true}
+  "ceiling": {
+    "denominator": 25,
+    "points_per_signal": 4,
+    "supported_signal_ids": [
+      "S4",
+      "H1",
+      "H5",
+      "A1",
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "supported_signal_count": 7,
+    "max_possible_score": 28,
+    "calculation": "supported_signal_count * 4",
+    "verified": true
+  }
 }

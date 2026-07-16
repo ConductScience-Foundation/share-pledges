@@ -3,6 +3,38 @@
 All notable registry changes are documented here. Registry versions use
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-07-16
+
+### Added
+
+- Added a strict rich re-harvest capability schema and deterministic builder
+  for all eleven production repository labels.
+- Recorded the exact `76,402,788` production-record universe, all native field
+  bindings, per-field evaluation semantics, and the `1,378` frozen IDs without
+  native membership.
+- Added commit-pinned scorer and supported-set provenance from
+  share-implementation commit
+  `6d34d989ea34904ee23c2c244342f2350e6e5d69`.
+
+### Changed
+
+- Replaced registry `0.4.0`'s normalized-snapshot production mappings with
+  native rich re-harvest mappings for score release `0.3.0`.
+- Advanced every production adapter to `2.0.0`, changed the snapshot scope to
+  `rich-reharvest-2026-07-15`, recomputed all fixture and mapping digests, and
+  reconciled ceilings to the production scorer.
+- Reduced repository-level `not_evaluable` mappings to OpenAIRE S1, S3, and E4;
+  all other non-supported signals are explicit `unsupported` mappings.
+- Kept exact membership misses as record-level all-zero unsupported tombstones
+  without changing repository capability ceilings.
+
+### Preserved
+
+- SHARE rubric `2.0.0-beta.1`, its semantic hashes, every historical SHARE 1.x
+  artifact, and the OpenAIRE adapter `1.1.0` historical receipt are unchanged.
+- R1-R5 remain unsupported pending the separately versioned `0.4.0`
+  file-evidence score release.
+
 ## [0.4.0] - 2026-07-15
 
 ### Added

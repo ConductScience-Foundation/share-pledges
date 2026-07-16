@@ -1,14 +1,14 @@
 {
-  "registry_version": "0.4.0",
+  "registry_version": "0.5.0",
   "rubric_version": "2.0.0-beta.1",
   "rubric_status": "validated_candidate",
   "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8",
-  "status": "initial_snapshot_mapped",
-  "as_of": "2026-07-15",
+  "status": "native_rich_reharvest_mapped",
+  "as_of": "2026-07-16",
   "baseline": {
     "records": 76402788,
     "repository_labels": 11,
-    "scope": "Exact frozen normalized records corpus; every label has a terminal SHARE 2 adapter mapping. This is not a claim that scoring has been executed or deployed."
+    "scope": "Exact frozen production records.id universe mapped against the audited rich re-harvest for score release 0.3.0. Repository capability ceilings are distinct from record-level membership misses."
   },
   "hash_basis": "SHA-256 over UTF-8 text with CRLF normalized to LF",
   "adapter_hash_basis": "json-sort-keys-v1 canonical JSON as defined in docs/adapter-contract-2.0.0-beta.1.md",
@@ -27,7 +27,9 @@
     "legacy_pledges": 9,
     "beta_pledges": 11,
     "fully_reconciled": 11,
-    "not_started": 0
+    "not_started": 0,
+    "membership_missing_records": 1378,
+    "membership_missing_terminal_state": "unsupported"
   },
   "known_inconsistencies": [
     "The v1 schema describes bucketed signal objects, while the committed v1 pledge files use a flat signal object.",
@@ -45,7 +47,7 @@
       "legacy_claimed_supported": 19,
       "v2_status": "community_assessed",
       "v2_pledge": "pledges/v2.0.0-beta.1/clinicaltrials.json",
-      "notes": "Frozen-record mapping supports A1 and E3; ceiling 8. No repository attestation is asserted."
+      "notes": "Rich re-harvest mapping supports S1, S2, S4, S5, H1, H4, H5, A1, E1, E3; ceiling 40. Native-membership misses: 8; those records are all-zero unsupported. No repository attestation is asserted."
     },
     {
       "repository": "dryad",
@@ -56,7 +58,7 @@
       "legacy_claimed_supported": 19,
       "v2_status": "community_assessed",
       "v2_pledge": "pledges/v2.0.0-beta.1/dryad.json",
-      "notes": "Frozen-record mapping supports H5, A1-A4, and E3; ceiling 24. No repository attestation is asserted."
+      "notes": "Rich re-harvest mapping supports S1, S3, S4, H2, H3, H4, H5, A1, A2, A3, E1, E2, E3; ceiling 52. Native-membership misses: 60; those records are all-zero unsupported. No repository attestation is asserted."
     },
     {
       "repository": "edi",
@@ -67,7 +69,7 @@
       "legacy_claimed_supported": 15,
       "v2_status": "community_assessed",
       "v2_pledge": "pledges/v2.0.0-beta.1/edi.json",
-      "notes": "Frozen-record mapping supports H5 and A1-A4; ceiling 20. No repository attestation is asserted."
+      "notes": "Rich re-harvest mapping supports S1, S2, S3, S4, S5, H1, H2, H3, H4, H5, A1, A2, A3, A5, E2, E3, E4; ceiling 68. All frozen production record IDs matched native membership. No repository attestation is asserted."
     },
     {
       "repository": "figshare",
@@ -78,7 +80,7 @@
       "legacy_claimed_supported": null,
       "v2_status": "community_assessed",
       "v2_pledge": "pledges/v2.0.0-beta.1/figshare.json",
-      "notes": "The exact baseline has 63 Figshare-labeled rows. No provenance-bound scoring evidence was verified, so the ceiling is 0."
+      "notes": "Rich re-harvest mapping supports none; ceiling 0. No native snapshot was available; records are unsupported. No repository attestation is asserted."
     },
     {
       "repository": "geo",
@@ -89,7 +91,7 @@
       "legacy_claimed_supported": 12,
       "v2_status": "community_assessed",
       "v2_pledge": "pledges/v2.0.0-beta.1/geo.json",
-      "notes": "Frozen-record mapping supports S4, H1, and H5; ceiling 12. Outcome counts and update-derived legacy booleans remain unscored."
+      "notes": "Rich re-harvest mapping supports S2, S4, H4, H5, A5, E1, E2; ceiling 28. Native-membership misses: 43; those records are all-zero unsupported. No repository attestation is asserted."
     },
     {
       "repository": "nasa",
@@ -100,7 +102,7 @@
       "legacy_claimed_supported": 9,
       "v2_status": "community_assessed",
       "v2_pledge": "pledges/v2.0.0-beta.1/nasa.json",
-      "notes": "The legacy identifiers remain historical. The separate frozen-record v2 mapping supports H5 and A1-A4; ceiling 20."
+      "notes": "Rich re-harvest mapping supports S1, S4, H5, A1, A2, A3, A5; ceiling 28. Native-membership misses: 186; those records are all-zero unsupported. No repository attestation is asserted."
     },
     {
       "repository": "openaire",
@@ -111,7 +113,7 @@
       "legacy_claimed_supported": 18,
       "v2_status": "community_assessed",
       "v2_pledge": "pledges/v2.0.0-beta.1/openaire.json",
-      "notes": "Frozen-record mapping supports A1-A4; ceiling 16. Richer Graph relations were not retained and do not count."
+      "notes": "Rich re-harvest mapping supports S4, H5, A1, A2, A3, A5; ceiling 24. All frozen production record IDs matched native membership. No repository attestation is asserted."
     },
     {
       "repository": "openneuro",
@@ -122,7 +124,7 @@
       "legacy_claimed_supported": 20,
       "v2_status": "community_assessed",
       "v2_pledge": "pledges/v2.0.0-beta.1/openneuro.json",
-      "notes": "Frozen-record mapping supports A2, A3, R1, and E4; ceiling 16. Hardcoded open access does not count."
+      "notes": "Rich re-harvest mapping supports S3, S4, S5, H1, H5, A1, A2, A3, E1, E3, E5; ceiling 44. Native-membership misses: 299; those records are all-zero unsupported. No repository attestation is asserted."
     },
     {
       "repository": "osf",
@@ -133,7 +135,7 @@
       "legacy_claimed_supported": null,
       "v2_status": "community_assessed",
       "v2_pledge": "pledges/v2.0.0-beta.1/osf.json",
-      "notes": "The exact baseline has one OSF-labeled row. No provenance-bound scoring evidence was verified, so the ceiling is 0."
+      "notes": "Rich re-harvest mapping supports none; ceiling 0. No native snapshot was available; records are unsupported. No repository attestation is asserted."
     },
     {
       "repository": "sra",
@@ -144,7 +146,7 @@
       "legacy_claimed_supported": 17,
       "v2_status": "community_assessed",
       "v2_pledge": "pledges/v2.0.0-beta.1/sra.json",
-      "notes": "Only source identity was retained; all 25 signals are unsupported and the ceiling is 0."
+      "notes": "Rich re-harvest mapping supports S4, H1, H5, A1, E1, E2, E3; ceiling 28. Native-membership misses: 782; those records are all-zero unsupported. No repository attestation is asserted."
     },
     {
       "repository": "zenodo",
@@ -155,7 +157,9 @@
       "legacy_claimed_supported": 19,
       "v2_status": "community_assessed",
       "v2_pledge": "pledges/v2.0.0-beta.1/zenodo.json",
-      "notes": "Frozen-record mapping supports H5, A1-A4, and E3; ceiling 24. Legacy version booleans do not count without native version identity."
+      "notes": "Rich re-harvest mapping supports S1, S2, S3, S4, H1, H4, H5, A1, A2, A3, E1, E2, E3, E4; ceiling 56. All frozen production record IDs matched native membership. No repository attestation is asserted."
     }
-  ]
+  ],
+  "score_release": "0.3.0",
+  "source_kind": "rich re-harvest"
 }

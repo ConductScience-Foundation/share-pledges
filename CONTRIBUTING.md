@@ -1,8 +1,8 @@
 # Contributing a SHARE 2.0 Beta Pledge
 
-This registry accepts reviewable, snapshot-bound adapter work for SHARE
-`2.0.0-beta.1`. The rubric is a validated candidate, not adopted or live, so a
-merged pledge is not a claim that scoring has been executed or deployed.
+This registry accepts reviewable, production-keyed native adapter work for
+SHARE `2.0.0-beta.1`. The rubric remains a validated candidate; a merged pledge
+does not by itself claim repository attestation or production deployment.
 
 ## Do not edit v1 in place
 
@@ -41,11 +41,13 @@ or isolatable mixed provenance. System-generated values do not earn points. If
 mixed provenance cannot be separated into a depositor-controlled stratum, mark
 the signal unsupported.
 
-Production-profile pledges also bind a stable adapter identity to the immutable
-source schema and audited fixture at
-https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json.
-Recompute the canonical resource and mapping digests whenever executable input
-or mapping fields change.
+Production-profile pledges bind a stable adapter identity to the immutable rich
+capability schema at
+https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/rich-reharvest-mapping-fixture-v1.json
+and to one audited repository projection. Recompute canonical resource and
+mapping digests whenever executable input or mapping fields change. Treat a
+missing native membership as a record-level all-zero unsupported result; it
+must not silently change the repository capability set.
 
 ## Ceiling requirements
 
@@ -79,6 +81,10 @@ Submit together:
    `migration/share-2.0.0-beta.1-status.json`;
 3. tests or fixtures needed to verify repository-specific measurement rules;
 4. a short note describing evidence reviewed and unresolved limitations.
+
+For the production inventory, update the reviewed constants in
+`scripts/build_native_pledges.py` and regenerate all derived files. Do not add
+machine-local paths, mutable branch URLs, or unpinned implementation evidence.
 
 Do not claim repository attestation, executed full-corpus scoring,
 cross-repository predictive validation, adoption, or live deployment unless

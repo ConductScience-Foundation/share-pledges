@@ -1,43 +1,672 @@
 {
-  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json",
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/pledge-v2.0.0-beta.1.json",
   "pledge_version": "2.0.0-beta.1",
   "status": "community_assessed",
-  "contract": {"rubric_version": "2.0.0-beta.1", "rubric_status": "validated_candidate", "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json", "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8", "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"},
-  "repository": {"id": "edi", "name": "Environmental Data Initiative", "url": "https://edirepository.org/", "operator": "Environmental Data Initiative", "api": {"base_url": "https://pasta.lternet.edu/package/", "documentation_url": "https://edirepository.org/resources/resources-for-developers"}},
+  "contract": {
+    "rubric_version": "2.0.0-beta.1",
+    "rubric_status": "validated_candidate",
+    "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json",
+    "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8",
+    "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"
+  },
+  "repository": {
+    "id": "edi",
+    "name": "Environmental Data Initiative",
+    "url": "https://edirepository.org/",
+    "operator": "Environmental Data Initiative",
+    "api": {
+      "base_url": "https://pasta.lternet.edu/package/",
+      "documentation_url": "https://edirepository.org/resources/resources-for-developers"
+    }
+  },
   "adapter": {
-    "id": "sharescore.records.edi", "version": "1.0.0", "snapshot_scope": "frozen-normalized-records",
-    "source_schema": {"url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json", "sha256": "8c1f457edbb922b2660df46aeb277f4d14564820d7b1d50cc254f6b21b8787c8"},
-    "fixture": {"url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "sha256": "e68b751a29c4d88ec1c066eb0ae376bc13f0defa4e21e577e59ad0e8290d5f77"},
-    "mapping_digest": {"algorithm": "sha256", "canonicalization": "json-sort-keys-v1", "value": "8f4572c580bcbb9c74016ff9b1f6179802635ff1d78b140ac4692c1e34611b0b"}
+    "id": "sharescore.records.edi",
+    "version": "2.0.0",
+    "snapshot_scope": "rich-reharvest-2026-07-15",
+    "source_schema": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/rich-reharvest-mapping-fixture-v1.json",
+      "sha256": "1154432fc57edf9da8705cdf79bf5f549105d3fd7a0399e526f4ed1f461fc03e"
+    },
+    "fixture": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+      "sha256": "8662b247c99ab09bdfe52ee6de41e9d7bec2bf01d77e8e88fb99def26921a8c3"
+    },
+    "mapping_digest": {
+      "algorithm": "sha256",
+      "canonicalization": "json-sort-keys-v1",
+      "value": "afdde9c462b26a9dee0740691a8f864182d6c7bd7c1f59bcceba5f7c1ccdc2ef"
+    }
   },
-  "metadata": {"created_on": "2026-07-14", "updated_on": "2026-07-14", "maintainer": "ConductScience Foundation SHARE registry maintainers", "notes": ["This community assessment is bound to the frozen normalized records snapshot and is not repository attestation.", "The EDI source exposes rich EML, but this release counts only fields retained by the frozen normalized record."]},
-  "attestation": {"status": "not_requested", "method": null, "evidence_url": null, "attested_at": null},
+  "metadata": {
+    "created_on": "2026-07-14",
+    "updated_on": "2026-07-16",
+    "maintainer": "ConductScience Foundation SHARE registry maintainers",
+    "notes": [
+      "This community assessment is bound to the production-keyed rich re-harvest for ShareScore score release 0.3.0; it is not repository attestation.",
+      "The executable mapping is pinned to share-implementation commit 6d34d989ea34904ee23c2c244342f2350e6e5d69.",
+      "Every frozen production record ID has a native membership match.",
+      "Repository capability and per-record terminal state are separate: a missing native membership never fabricates evidence or lowers the audited capability ceiling.",
+      "R1-R5 remain unsupported in 0.3.0 and are reserved for the separately versioned 0.4.0 file-evidence release."
+    ]
+  },
+  "attestation": {
+    "status": "not_requested",
+    "method": null,
+    "evidence_url": null,
+    "attested_at": null
+  },
   "signals": {
-    "S1": {"supported": false, "support_status": "not_evaluable", "provenance": "depositor", "field": "description", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "The normalized record does not isolate EML geographic coverage from general description text."}], "notes": "Raw EML geographicCoverage is required."},
-    "S2": {"supported": false, "support_status": "not_evaluable", "provenance": "mixed", "field": "pub_date", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "Publication timing cannot establish temporal coverage."}], "notes": "Raw EML temporalCoverage is required."},
-    "S3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "Contributor-role metadata is not retained."}], "notes": null},
-    "S4": {"supported": false, "support_status": "not_evaluable", "provenance": "depositor", "field": "keywords", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "Vocabulary identity is not retained with normalized keywords."}], "notes": "Terms without their controlled-vocabulary scheme do not qualify."},
-    "S5": {"supported": false, "support_status": "not_evaluable", "provenance": "depositor", "field": "description", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "No dedicated ethics, consent, or sensitivity field is retained."}], "notes": null},
-    "H1": {"supported": false, "support_status": "not_evaluable", "provenance": "depositor", "field": "description", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "The normalized description does not isolate EML methods or protocol sections."}], "notes": "Raw EML methods are required."},
-    "H2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "Contributor persistent identifiers are not retained."}], "notes": null},
-    "H3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "Persistent organization identifiers are not retained."}], "notes": null},
-    "H4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "Structured references or method links are not retained."}], "notes": null},
-    "H5": {"supported": true, "support_status": "supported", "provenance": "depositor", "field": "description", "rule": "description.substantive.v1", "evidence": [{"kind": "repository_policy", "url": "https://edirepository.org/resources/publishing-a-data-package", "summary": "EDI's official publishing guidance documents descriptive metadata in a submitted data package."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "The audited normalized snapshot retains EDI package descriptions; this compact fixture projects selected fields."}], "notes": "Records pass only when the retained depositor description is substantive."},
-    "A1": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "access_right", "rule": "access.declared.v1", "evidence": [{"kind": "repository_policy", "url": "https://edirepository.org/resources/accessing-data", "summary": "EDI's official access guidance documents public package and data access."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "The frozen projection retains access_right."}], "notes": null},
-    "A2": {"supported": true, "support_status": "supported", "provenance": "depositor", "field": "license_tag", "rule": "license.recognized.v1", "evidence": [{"kind": "repository_policy", "url": "https://edirepository.org/resources/publishing-a-data-package", "summary": "EDI's official publishing guidance documents data-package licensing metadata."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "The frozen projection retains license_tag."}], "notes": "Generic or unrecognized values fail the record-level rule."},
-    "A3": {"supported": true, "support_status": "supported", "provenance": "depositor", "field": "license_tag", "rule": "license.open-data.v1", "evidence": [{"kind": "repository_policy", "url": "https://edirepository.org/resources/publishing-a-data-package", "summary": "EDI's official publishing guidance establishes the native license context used by the adapter."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "The retained license tag can be checked against the versioned open-license allowlist."}], "notes": "CC (other) does not pass unless it resolves to a recognized open license."},
-    "A4": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "access_right", "rule": "embargo.inactive.v1", "evidence": [{"kind": "repository_policy", "url": "https://edirepository.org/resources/accessing-data", "summary": "EDI's official access guidance documents availability of published data packages."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "The normalized projection retains open access and embargo_date."}], "notes": null},
-    "A5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "Depositor file formats are not retained."}], "notes": null},
-    "R1": {"supported": false, "support_status": "not_evaluable", "provenance": "unverified", "field": "data_dict", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "Some normalized rows carry data_dict, but the native filename and depositor provenance were not retained."}], "notes": "The boolean does not implement the exact filename detector."},
-    "R2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "Source-code and notebook filenames are not retained."}], "notes": null},
-    "R3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "Package inventory filenames and provenance are not retained."}], "notes": null},
-    "R4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "A depositor-visible file manifest is not retained."}], "notes": null},
-    "R5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "Depositor-visible filenames are not retained."}], "notes": null},
-    "E1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "A related-publication link is not retained."}], "notes": "Citation outcomes are not scored evidence."},
-    "E2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "Related data, software, or code links are not retained."}], "notes": null},
-    "E3": {"supported": false, "support_status": "not_evaluable", "provenance": "unverified", "field": "funder_id", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "The false/default funding boolean is not backed by retained native funding evidence."}], "notes": "Raw EML funding metadata is required."},
-    "E4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "A version identifier or history relationship is not retained."}], "notes": "EDI revisions exist natively but were dropped from the frozen normalized record."},
-    "E5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/edi.json", "summary": "Documented community-standard compliance is not retained."}], "notes": null}
+    "S1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "S1",
+      "rule": "rich.edi.flag-s1.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into S1."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps S1 to S1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds S1 to S1 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "S2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "S2",
+      "rule": "rich.edi.flag-s2.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into S2."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps S2 to S2 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds S2 to S2 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "S3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "S3",
+      "rule": "rich.edi.flag-s3.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into S3."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps S3 to S3 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds S3 to S3 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "S4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "S4",
+      "rule": "rich.edi.flag-s4.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into S4."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps S4 to S4 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds S4 to S4 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "S5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "S5",
+      "rule": "rich.edi.flag-s5.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into S5."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps S5 to S5 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds S5 to S5 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "H1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "H1",
+      "rule": "rich.edi.flag-h1.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into H1."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps H1 to H1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds H1 to H1 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "H2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "H2",
+      "rule": "rich.edi.flag-h2.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into H2."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps H2 to H2 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds H2 to H2 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "H3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "H3",
+      "rule": "rich.edi.flag-h3.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into H3."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps H3 to H3 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds H3 to H3 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "H4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "H4",
+      "rule": "rich.edi.flag-h4.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into H4."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps H4 to H4 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds H4 to H4 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "H5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "H5",
+      "rule": "rich.edi.flag-h5.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into H5."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps H5 to H5 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds H5 to H5 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "A1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "A1",
+      "rule": "rich.edi.flag-a1.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into A1."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps A1 to A1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds A1 to A1 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "A2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "A2",
+      "rule": "rich.edi.flag-a2.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into A2."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps A2 to A2 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds A2 to A2 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "A3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "A3",
+      "rule": "rich.edi.flag-a3.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into A3."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps A3 to A3 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds A3 to A3 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "A4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves A4 unsupported under the audited edi captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The frozen capability projection assigns A4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "A5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "A5",
+      "rule": "rich.edi.flag-a5.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into A5."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps A5 to A5 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds A5 to A5 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "R1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R1 unsupported under the audited edi captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The frozen capability projection assigns R1 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R2 unsupported under the audited edi captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The frozen capability projection assigns R2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R3 unsupported under the audited edi captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The frozen capability projection assigns R3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R4 unsupported under the audited edi captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The frozen capability projection assigns R4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R5 unsupported under the audited edi captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The frozen capability projection assigns R5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "E1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves E1 unsupported under the audited edi captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The frozen capability projection assigns E1 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "E2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "E2",
+      "rule": "rich.edi.flag-e2.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into E2."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps E2 to E2 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds E2 to E2 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "E3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "E3",
+      "rule": "rich.edi.flag-e3.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into E3."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps E3 to E3 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds E3 to E3 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "E4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "E4",
+      "rule": "rich.edi.flag-e4.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://edirepository.org/resources/resources-for-developers",
+          "summary": "The official repository interface documents the native metadata harvested into E4."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps E4 to E4 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The registry capability projection binds E4 to E4 for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "E5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves E5 unsupported under the audited edi captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/edi.json",
+          "summary": "The frozen capability projection assigns E5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    }
   },
-  "ceiling": {"denominator": 25, "points_per_signal": 4, "supported_signal_ids": ["H5", "A1", "A2", "A3", "A4"], "supported_signal_count": 5, "max_possible_score": 20, "calculation": "supported_signal_count * 4", "verified": true}
+  "ceiling": {
+    "denominator": 25,
+    "points_per_signal": 4,
+    "supported_signal_ids": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5",
+      "A1",
+      "A2",
+      "A3",
+      "A5",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "supported_signal_count": 17,
+    "max_possible_score": 68,
+    "calculation": "supported_signal_count * 4",
+    "verified": true
+  }
 }

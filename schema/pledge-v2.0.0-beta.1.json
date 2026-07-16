@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json",
+  "$id": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/pledge-v2.0.0-beta.1.json",
   "title": "SHARE 2.0 Beta Repository Pledge",
-  "description": "Strict beta schema for repository mappings to SHARE rubric 2.0.0-beta.1. This schema is not an adoption or production-scoring declaration.",
+  "description": "Strict beta schema for repository mappings to SHARE rubric 2.0.0-beta.1. Registry 0.5.0 binds production profiles to the audited rich re-harvest; this schema is not a repository attestation or rubric-adoption declaration.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -18,7 +18,7 @@
   ],
   "properties": {
     "$schema": {
-      "const": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json"
+      "const": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/pledge-v2.0.0-beta.1.json"
     },
     "pledge_version": {
       "$ref": "#/$defs/semver"
@@ -117,7 +117,7 @@
           "$ref": "#/$defs/semver"
         },
         "snapshot_scope": {
-          "const": "frozen-normalized-records"
+          "const": "rich-reharvest-2026-07-15"
         },
         "source_schema": {
           "$ref": "#/$defs/digest_bound_resource"

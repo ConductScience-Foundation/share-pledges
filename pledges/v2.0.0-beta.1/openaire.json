@@ -1,43 +1,621 @@
 {
-  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json",
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/pledge-v2.0.0-beta.1.json",
   "pledge_version": "2.0.0-beta.1",
   "status": "community_assessed",
-  "contract": {"rubric_version": "2.0.0-beta.1", "rubric_status": "validated_candidate", "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json", "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8", "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"},
-  "repository": {"id": "openaire", "name": "OpenAIRE Research Graph", "url": "https://graph.openaire.eu/", "operator": "OpenAIRE", "api": {"base_url": "https://api.openaire.eu/search/datasets", "documentation_url": "https://graph.openaire.eu/docs/7.0.0/apis/search-api/research-products/"}},
+  "contract": {
+    "rubric_version": "2.0.0-beta.1",
+    "rubric_status": "validated_candidate",
+    "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json",
+    "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8",
+    "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"
+  },
+  "repository": {
+    "id": "openaire",
+    "name": "OpenAIRE Research Graph",
+    "url": "https://graph.openaire.eu/",
+    "operator": "OpenAIRE",
+    "api": {
+      "base_url": "https://api.openaire.eu/search/datasets",
+      "documentation_url": "https://graph.openaire.eu/docs/7.0.0/apis/search-api/research-products/"
+    }
+  },
   "adapter": {
-    "id": "sharescore.records.openaire", "version": "1.1.0", "snapshot_scope": "frozen-normalized-records",
-    "source_schema": {"url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json", "sha256": "8c1f457edbb922b2660df46aeb277f4d14564820d7b1d50cc254f6b21b8787c8"},
-    "fixture": {"url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "sha256": "3fe4ae8cb21066e120b8c9a50575142fb893cf14f8adcd48a090369eb6c08613"},
-    "mapping_digest": {"algorithm": "sha256", "canonicalization": "json-sort-keys-v1", "value": "0b384224a5301a0d4ebe42d8adb329682e152991d95283988cd96058d8da95f6"}
+    "id": "sharescore.records.openaire",
+    "version": "2.0.0",
+    "snapshot_scope": "rich-reharvest-2026-07-15",
+    "source_schema": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/rich-reharvest-mapping-fixture-v1.json",
+      "sha256": "1154432fc57edf9da8705cdf79bf5f549105d3fd7a0399e526f4ed1f461fc03e"
+    },
+    "fixture": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+      "sha256": "63701506a80eef9563ab01de7f5ee8c3515b2c1b3c27c9d66cb7fd33188af7ec"
+    },
+    "mapping_digest": {
+      "algorithm": "sha256",
+      "canonicalization": "json-sort-keys-v1",
+      "value": "db9afa08d416362858a8b9b741af20dc16161a59a8c9c283e680c6e20fe64714"
+    }
   },
-  "metadata": {"created_on": "2026-07-14", "updated_on": "2026-07-15", "maintainer": "ConductScience Foundation SHARE registry maintainers", "notes": ["This community assessment is bound to the frozen normalized records snapshot and is not repository attestation.", "The OpenAIRE importer retained identifier, DOI, publication type/date, access-right label, license, and outcomes; richer Graph relations were dropped.", "Adapter 1.1.0 adds only the exact formal-license and embargo aliases in the v0.4.0 mapping receipt; governance-decision rights strings remain not evaluable.", "Pledge version remains rubric-bound at 2.0.0-beta.1 because this adapter provenance update does not change pledge semantics."]},
-  "attestation": {"status": "not_requested", "method": null, "evidence_url": null, "attested_at": null},
+  "metadata": {
+    "created_on": "2026-07-14",
+    "updated_on": "2026-07-16",
+    "maintainer": "ConductScience Foundation SHARE registry maintainers",
+    "notes": [
+      "This community assessment is bound to the production-keyed rich re-harvest for ShareScore score release 0.3.0; it is not repository attestation.",
+      "The executable mapping is pinned to share-implementation commit 6d34d989ea34904ee23c2c244342f2350e6e5d69.",
+      "Every frozen production record ID has a native membership match.",
+      "Repository capability and per-record terminal state are separate: a missing native membership never fabricates evidence or lowers the audited capability ceiling.",
+      "R1-R5 remain unsupported in 0.3.0 and are reserved for the separately versioned 0.4.0 file-evidence release."
+    ]
+  },
+  "attestation": {
+    "status": "not_requested",
+    "method": null,
+    "evidence_url": null,
+    "attested_at": null
+  },
   "signals": {
-    "S1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Geographic or spatial coverage is not retained."}], "notes": null},
-    "S2": {"supported": false, "support_status": "not_evaluable", "provenance": "system", "field": "pub_date", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Publication date does not establish collection dates or temporal coverage."}], "notes": null},
-    "S3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Contributor roles are not retained."}], "notes": null},
-    "S4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Subject classifications and vocabulary identity are not retained."}], "notes": null},
-    "S5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Ethics, consent, and sensitivity metadata are not retained."}], "notes": null},
-    "H1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Methods, protocols, and procedures are not retained."}], "notes": null},
-    "H2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Contributor persistent identifiers are not retained."}], "notes": null},
-    "H3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Persistent organization identifiers are not retained."}], "notes": null},
-    "H4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Structured references and method links were dropped from the normalized transform."}], "notes": null},
-    "H5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "A dataset description is not retained."}], "notes": null},
-    "A1": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "access_right", "rule": "access.declared.v2", "evidence": [{"kind": "api_documentation", "url": "https://graph.openaire.eu/docs/7.0.0/apis/search-api/research-products/", "summary": "OpenAIRE's official Search API documentation defines access-right fields for research products."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "The frozen transform retains best_access_right_label as access_right."}, {"kind": "adapter_contract", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.4.0/receipts/v2.0.0-beta.1/openaire-adapter-1.1.0.json", "summary": "The adapter receipt binds the exact embargo alias and audited record counts."}], "notes": null},
-    "A2": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "license_tag", "rule": "license.recognized.v2", "evidence": [{"kind": "api_documentation", "url": "https://graph.openaire.eu/docs/7.0.0/apis/search-api/research-products/", "summary": "OpenAIRE's official API documentation includes license metadata for research products."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "The frozen transform retains license as license_tag."}, {"kind": "adapter_contract", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.4.0/receipts/v2.0.0-beta.1/openaire-adapter-1.1.0.json", "summary": "The adapter receipt allowlists exact formal-license aliases and explicitly excludes unresolved rights statements."}], "notes": null},
-    "A3": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "license_tag", "rule": "license.open-data.v2", "evidence": [{"kind": "api_documentation", "url": "https://graph.openaire.eu/docs/7.0.0/apis/search-api/research-products/", "summary": "The official Search API provides the native license string needed for open-license classification."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "The retained CC BY SA value is machine-classifiable after normalization."}, {"kind": "adapter_contract", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.4.0/receipts/v2.0.0-beta.1/openaire-adapter-1.1.0.json", "summary": "The adapter receipt records the exact A3 result for every approved formal-license alias."}], "notes": null},
-    "A4": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "access_right", "rule": "embargo.inactive.v2", "evidence": [{"kind": "api_documentation", "url": "https://graph.openaire.eu/docs/7.0.0/apis/search-api/research-products/", "summary": "OpenAIRE's official Search API supplies the access-right state used by the adapter."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "The normalized record retains access_right and embargo_date."}, {"kind": "adapter_contract", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.4.0/receipts/v2.0.0-beta.1/openaire-adapter-1.1.0.json", "summary": "The adapter receipt classifies exact access value embargo as embargoed and therefore A4 absent."}], "notes": "Only open/public access with an explicitly null or blank embargo date passes."},
-    "A5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Depositor-supplied file formats are not retained."}], "notes": null},
-    "R1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Documentation filenames are not retained."}], "notes": null},
-    "R2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Source-code and notebook filenames are not retained."}], "notes": null},
-    "R3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Depositor-authored package inventories are not retained."}], "notes": null},
-    "R4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "A depositor-visible file manifest is not retained."}], "notes": null},
-    "R5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Depositor-visible filenames are not retained."}], "notes": null},
-    "E1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Related-publication relations were dropped from the normalized transform."}], "notes": "Citation counts remain unscored outcomes."},
-    "E2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Related data, software, and code relations were dropped."}], "notes": null},
-    "E3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Funding and grant metadata were dropped from the normalized transform."}], "notes": null},
-    "E4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Version identity and history relations were dropped from the normalized transform."}], "notes": null},
-    "E5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openaire.json", "summary": "Community-standard compliance is not retained."}], "notes": null}
+    "S1": {
+      "supported": false,
+      "support_status": "not_evaluable",
+      "provenance": "system",
+      "field": "has_geoLocations",
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "sample_audit",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/executor-build-log.md",
+          "summary": "The field was an importer default and does not establish geographic coverage."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The production scorer explicitly assigns S1 not_evaluable for OpenAIRE."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The capability projection records has_geoLocations as provenance-rejected evidence."
+        }
+      ],
+      "notes": "No score is inferred from an importer default or semantically mismatched field."
+    },
+    "S2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves S2 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns S2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "S3": {
+      "supported": false,
+      "support_status": "not_evaluable",
+      "provenance": "system",
+      "field": "has_contributors",
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "sample_audit",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/executor-build-log.md",
+          "summary": "The field tracks creator/author presence rather than the required contributor-role evidence."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The production scorer explicitly assigns S3 not_evaluable for OpenAIRE."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The capability projection records has_contributors as provenance-rejected evidence."
+        }
+      ],
+      "notes": "No score is inferred from an importer default or semantically mismatched field."
+    },
+    "S4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "has_subjects",
+      "rule": "rich.openaire.subjects-observed.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://graph.openaire.eu/docs/7.0.0/apis/search-api/research-products/",
+          "summary": "The official repository interface documents the native metadata harvested into has_subjects."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps has_subjects to S4 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The registry capability projection binds S4 to has_subjects for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "S5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves S5 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns S5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves H1 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns H1 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves H2 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns H2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves H3 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns H3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves H4 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns H4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "has_descriptions",
+      "rule": "rich.openaire.description-observed.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://graph.openaire.eu/docs/7.0.0/apis/search-api/research-products/",
+          "summary": "The official repository interface documents the native metadata harvested into has_descriptions."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps has_descriptions to H5 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The registry capability projection binds H5 to has_descriptions for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "A1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "best_access_right_label",
+      "rule": "rich.openaire.access-stated.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://graph.openaire.eu/docs/7.0.0/apis/search-api/research-products/",
+          "summary": "The official repository interface documents the native metadata harvested into best_access_right_label."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps best_access_right_label to A1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The registry capability projection binds A1 to best_access_right_label for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "A2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "license",
+      "rule": "rich.openaire.license-stated.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://graph.openaire.eu/docs/7.0.0/apis/search-api/research-products/",
+          "summary": "The official repository interface documents the native metadata harvested into license."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps license to A2 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The registry capability projection binds A2 to license for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "A3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "license",
+      "rule": "rich.openaire.license-stated.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://graph.openaire.eu/docs/7.0.0/apis/search-api/research-products/",
+          "summary": "The official repository interface documents the native metadata harvested into license."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps license to A3 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The registry capability projection binds A3 to license for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "A4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves A4 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns A4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "A5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "formats",
+      "rule": "rich.openaire.formats-stated.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://graph.openaire.eu/docs/7.0.0/apis/search-api/research-products/",
+          "summary": "The official repository interface documents the native metadata harvested into formats."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps formats to A5 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The registry capability projection binds A5 to formats for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "R1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R1 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns R1 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R2 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns R2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R3 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns R3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R4 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns R4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R5 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns R5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "E1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves E1 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns E1 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "E2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves E2 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns E2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "E3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves E3 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns E3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "E4": {
+      "supported": false,
+      "support_status": "not_evaluable",
+      "provenance": "system",
+      "field": "has_version",
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "sample_audit",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/executor-build-log.md",
+          "summary": "The field was an importer default and does not establish source-native version identity."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The production scorer explicitly assigns E4 not_evaluable for OpenAIRE."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The capability projection records has_version as provenance-rejected evidence."
+        }
+      ],
+      "notes": "No score is inferred from an importer default or semantically mismatched field."
+    },
+    "E5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves E5 unsupported under the audited openaire captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openaire.json",
+          "summary": "The frozen capability projection assigns E5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    }
   },
-  "ceiling": {"denominator": 25, "points_per_signal": 4, "supported_signal_ids": ["A1", "A2", "A3", "A4"], "supported_signal_count": 4, "max_possible_score": 16, "calculation": "supported_signal_count * 4", "verified": true}
+  "ceiling": {
+    "denominator": 25,
+    "points_per_signal": 4,
+    "supported_signal_ids": [
+      "S4",
+      "H5",
+      "A1",
+      "A2",
+      "A3",
+      "A5"
+    ],
+    "supported_signal_count": 6,
+    "max_possible_score": 24,
+    "calculation": "supported_signal_count * 4",
+    "verified": true
+  }
 }

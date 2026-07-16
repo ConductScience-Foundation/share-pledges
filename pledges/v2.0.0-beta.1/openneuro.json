@@ -1,43 +1,636 @@
 {
-  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json",
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/pledge-v2.0.0-beta.1.json",
   "pledge_version": "2.0.0-beta.1",
   "status": "community_assessed",
-  "contract": {"rubric_version": "2.0.0-beta.1", "rubric_status": "validated_candidate", "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json", "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8", "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"},
-  "repository": {"id": "openneuro", "name": "OpenNeuro", "url": "https://openneuro.org/", "operator": "OpenNeuro", "api": {"base_url": "https://openneuro.org/crn/graphql", "documentation_url": "https://docs.openneuro.org/api.html"}},
+  "contract": {
+    "rubric_version": "2.0.0-beta.1",
+    "rubric_status": "validated_candidate",
+    "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json",
+    "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8",
+    "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"
+  },
+  "repository": {
+    "id": "openneuro",
+    "name": "OpenNeuro",
+    "url": "https://openneuro.org/",
+    "operator": "OpenNeuro",
+    "api": {
+      "base_url": "https://openneuro.org/crn/graphql",
+      "documentation_url": "https://docs.openneuro.org/api.html"
+    }
+  },
   "adapter": {
-    "id": "sharescore.records.openneuro", "version": "1.0.0", "snapshot_scope": "frozen-normalized-records",
-    "source_schema": {"url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json", "sha256": "8c1f457edbb922b2660df46aeb277f4d14564820d7b1d50cc254f6b21b8787c8"},
-    "fixture": {"url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "sha256": "003552d146314c14e519a1bc2d0150b148ae30d0f432f12dc9b27bacafc692f5"},
-    "mapping_digest": {"algorithm": "sha256", "canonicalization": "json-sort-keys-v1", "value": "a5ed90ee60157be2c644d87b49aa747e805b4251225d066affa96849a6b9046b"}
+    "id": "sharescore.records.openneuro",
+    "version": "2.0.0",
+    "snapshot_scope": "rich-reharvest-2026-07-15",
+    "source_schema": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/rich-reharvest-mapping-fixture-v1.json",
+      "sha256": "1154432fc57edf9da8705cdf79bf5f549105d3fd7a0399e526f4ed1f461fc03e"
+    },
+    "fixture": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+      "sha256": "697ffa1978aedb56ab489a9c2adb9b4ccb4850706c5002458d46785ebdfe7ebe"
+    },
+    "mapping_digest": {
+      "algorithm": "sha256",
+      "canonicalization": "json-sort-keys-v1",
+      "value": "39f0d7330b5f653985e1dc1849743175036bc26d77677ce0f6a97f9c5eb631c6"
+    }
   },
-  "metadata": {"created_on": "2026-07-14", "updated_on": "2026-07-14", "maintainer": "ConductScience Foundation SHARE registry maintainers", "notes": ["This community assessment is bound to the frozen normalized records snapshot and is not repository attestation.", "The frozen projection retains native license, README detection, and a versioned OpenNeuro DOI; its open access value was importer-hardcoded and does not count."]},
-  "attestation": {"status": "not_requested", "method": null, "evidence_url": null, "attested_at": null},
+  "metadata": {
+    "created_on": "2026-07-14",
+    "updated_on": "2026-07-16",
+    "maintainer": "ConductScience Foundation SHARE registry maintainers",
+    "notes": [
+      "This community assessment is bound to the production-keyed rich re-harvest for ShareScore score release 0.3.0; it is not repository attestation.",
+      "The executable mapping is pinned to share-implementation commit 6d34d989ea34904ee23c2c244342f2350e6e5d69.",
+      "Exactly 299 frozen production record IDs are absent from the current rich harvest membership and receive an all-zero record-level unsupported result.",
+      "Repository capability and per-record terminal state are separate: a missing native membership never fabricates evidence or lowers the audited capability ceiling.",
+      "R1-R5 remain unsupported in 0.3.0 and are reserved for the separately versioned 0.4.0 file-evidence release."
+    ]
+  },
+  "attestation": {
+    "status": "not_requested",
+    "method": null,
+    "evidence_url": null,
+    "attested_at": null
+  },
   "signals": {
-    "S1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "Geographic or spatial coverage is not retained."}], "notes": null},
-    "S2": {"supported": false, "support_status": "not_evaluable", "provenance": "system", "field": "pub_date", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "Publication date is not collection date or temporal coverage."}], "notes": null},
-    "S3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "Contributor roles are not retained."}], "notes": null},
-    "S4": {"supported": false, "support_status": "not_evaluable", "provenance": "system", "field": "keywords", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "The generic mri keyword is an importer label without controlled-vocabulary identity."}], "notes": null},
-    "S5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "Ethics, consent, and sensitivity information is not retained."}], "notes": null},
-    "H1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "Methods or protocols are not retained."}], "notes": null},
-    "H2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "Contributor persistent identifiers are not retained."}], "notes": null},
-    "H3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "Persistent organization identifiers are not retained."}], "notes": null},
-    "H4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "Structured references and method links are not retained."}], "notes": "citation_count is an unscored outcome."},
-    "H5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "The frozen OpenNeuro description is null."}], "notes": null},
-    "A1": {"supported": false, "support_status": "not_evaluable", "provenance": "system", "field": "access_right", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "The importer hardcoded open rather than retaining a record-level access declaration."}], "notes": null},
-    "A2": {"supported": true, "support_status": "supported", "provenance": "depositor", "field": "license_tag", "rule": "license.recognized.v1", "evidence": [{"kind": "api_documentation", "url": "https://docs.openneuro.org/api.html", "summary": "OpenNeuro's official API documentation describes dataset metadata available through GraphQL."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "The frozen projection retains the dataset's native CC0 license."}], "notes": null},
-    "A3": {"supported": true, "support_status": "supported", "provenance": "depositor", "field": "license_tag", "rule": "license.open-data.v1", "evidence": [{"kind": "repository_policy", "url": "https://docs.openneuro.org/user_guide.html", "summary": "OpenNeuro's official user guide documents dataset metadata and publishing requirements."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "The retained CC0 identifier is in the open-license allowlist."}], "notes": null},
-    "A4": {"supported": false, "support_status": "not_evaluable", "provenance": "system", "field": "access_right", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "A hardcoded access value does not prove record-level embargo state."}], "notes": null},
-    "A5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "Depositor file extensions and formats are not retained."}], "notes": null},
-    "R1": {"supported": true, "support_status": "supported", "provenance": "depositor", "field": "has_readme", "rule": "readme.present.v1", "evidence": [{"kind": "repository_policy", "url": "https://docs.openneuro.org/user_guide.html", "summary": "OpenNeuro's official guide documents BIDS datasets and visible dataset files including README content."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "The frozen projection retains a positive README detector derived from the native file tree."}], "notes": null},
-    "R2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "Source-code and executable-notebook filenames are not retained."}], "notes": null},
-    "R3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "Depositor-authored package inventory filenames are not retained."}], "notes": null},
-    "R4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "The normalized record does not retain the complete depositor-visible file manifest."}], "notes": null},
-    "R5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "Depositor-visible filenames are not retained for meaningful-name analysis."}], "notes": null},
-    "E1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "Related-publication links are not retained."}], "notes": "citation_count is an unscored outcome."},
-    "E2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "Related data, software, or code links are not retained."}], "notes": null},
-    "E3": {"supported": false, "support_status": "not_evaluable", "provenance": "unverified", "field": "funder_id", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "The false/default funding boolean lacks retained native funding evidence."}], "notes": null},
-    "E4": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "doi", "rule": "openneuro.version-doi.v1", "evidence": [{"kind": "repository_policy", "url": "https://docs.openneuro.org/git.html", "summary": "OpenNeuro's official Git documentation explains immutable snapshots and dataset version history."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "The retained source-native DOI includes dataset and semantic version identity."}], "notes": "The DOI, not a legacy boolean default, proves version identity."},
-    "E5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/openneuro.json", "summary": "BIDSVersion and validation evidence were dropped from the frozen normalized record."}], "notes": "Native BIDS enrichment can add support later."}
+    "S1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves S1 unsupported under the audited openneuro captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The frozen capability projection assigns S1 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "S2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves S2 unsupported under the audited openneuro captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The frozen capability projection assigns S2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "S3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "contributors",
+      "rule": "rich.contributors.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://docs.openneuro.org/api.html",
+          "summary": "The official repository interface documents the native metadata harvested into contributors."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps contributors to S3 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The registry capability projection binds S3 to contributors for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "S4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "subjects",
+      "rule": "rich.subjects.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://docs.openneuro.org/api.html",
+          "summary": "The official repository interface documents the native metadata harvested into subjects."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps subjects to S4 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The registry capability projection binds S4 to subjects for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "S5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "ethics",
+      "rule": "rich.ethics.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://docs.openneuro.org/api.html",
+          "summary": "The official repository interface documents the native metadata harvested into ethics."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps ethics to S5 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The registry capability projection binds S5 to ethics for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "H1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "methods",
+      "rule": "rich.methods.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://docs.openneuro.org/api.html",
+          "summary": "The official repository interface documents the native metadata harvested into methods."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps methods to H1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The registry capability projection binds H1 to methods for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "H2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves H2 unsupported under the audited openneuro captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The frozen capability projection assigns H2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves H3 unsupported under the audited openneuro captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The frozen capability projection assigns H3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves H4 unsupported under the audited openneuro captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The frozen capability projection assigns H4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "description",
+      "rule": "rich.description.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://docs.openneuro.org/api.html",
+          "summary": "The official repository interface documents the native metadata harvested into description."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps description to H5 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The registry capability projection binds H5 to description for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "A1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "access_status",
+      "rule": "rich.access-status.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://docs.openneuro.org/api.html",
+          "summary": "The official repository interface documents the native metadata harvested into access_status."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps access_status to A1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The registry capability projection binds A1 to access_status for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "A2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "license",
+      "rule": "rich.license.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://docs.openneuro.org/api.html",
+          "summary": "The official repository interface documents the native metadata harvested into license."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps license to A2 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The registry capability projection binds A2 to license for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "A3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "license",
+      "rule": "rich.license.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://docs.openneuro.org/api.html",
+          "summary": "The official repository interface documents the native metadata harvested into license."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps license to A3 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The registry capability projection binds A3 to license for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "A4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves A4 unsupported under the audited openneuro captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The frozen capability projection assigns A4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "A5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves A5 unsupported under the audited openneuro captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The frozen capability projection assigns A5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "R1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R1 unsupported under the audited openneuro captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The frozen capability projection assigns R1 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R2 unsupported under the audited openneuro captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The frozen capability projection assigns R2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R3 unsupported under the audited openneuro captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The frozen capability projection assigns R3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R4 unsupported under the audited openneuro captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The frozen capability projection assigns R4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R5 unsupported under the audited openneuro captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The frozen capability projection assigns R5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "E1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "related_publication",
+      "rule": "rich.related-publication.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://docs.openneuro.org/api.html",
+          "summary": "The official repository interface documents the native metadata harvested into related_publication."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps related_publication to E1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The registry capability projection binds E1 to related_publication for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "E2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves E2 unsupported under the audited openneuro captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The frozen capability projection assigns E2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "E3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "funding",
+      "rule": "rich.funding.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://docs.openneuro.org/api.html",
+          "summary": "The official repository interface documents the native metadata harvested into funding."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps funding to E3 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The registry capability projection binds E3 to funding for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "E4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves E4 unsupported under the audited openneuro captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The frozen capability projection assigns E4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "E5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "community_standard",
+      "rule": "rich.community-standard.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://docs.openneuro.org/api.html",
+          "summary": "The official repository interface documents the native metadata harvested into community_standard."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps community_standard to E5 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/openneuro.json",
+          "summary": "The registry capability projection binds E5 to community_standard for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    }
   },
-  "ceiling": {"denominator": 25, "points_per_signal": 4, "supported_signal_ids": ["A2", "A3", "R1", "E4"], "supported_signal_count": 4, "max_possible_score": 16, "calculation": "supported_signal_count * 4", "verified": true}
+  "ceiling": {
+    "denominator": 25,
+    "points_per_signal": 4,
+    "supported_signal_ids": [
+      "S3",
+      "S4",
+      "S5",
+      "H1",
+      "H5",
+      "A1",
+      "A2",
+      "A3",
+      "E1",
+      "E3",
+      "E5"
+    ],
+    "supported_signal_count": 11,
+    "max_possible_score": 44,
+    "calculation": "supported_signal_count * 4",
+    "verified": true
+  }
 }

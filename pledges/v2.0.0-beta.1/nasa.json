@@ -1,43 +1,612 @@
 {
-  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json",
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/pledge-v2.0.0-beta.1.json",
   "pledge_version": "2.0.0-beta.1",
   "status": "community_assessed",
-  "contract": {"rubric_version": "2.0.0-beta.1", "rubric_status": "validated_candidate", "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json", "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8", "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"},
-  "repository": {"id": "nasa", "name": "NASA Data Catalog", "url": "https://data.nasa.gov/", "operator": "National Aeronautics and Space Administration", "api": {"base_url": "https://data.nasa.gov/api/3/action/", "documentation_url": "https://data.gov/developers/apis/"}},
+  "contract": {
+    "rubric_version": "2.0.0-beta.1",
+    "rubric_status": "validated_candidate",
+    "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json",
+    "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8",
+    "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"
+  },
+  "repository": {
+    "id": "nasa",
+    "name": "NASA Data Catalog",
+    "url": "https://data.nasa.gov/",
+    "operator": "National Aeronautics and Space Administration",
+    "api": {
+      "base_url": "https://data.nasa.gov/api/3/action/",
+      "documentation_url": "https://data.gov/developers/apis/"
+    }
+  },
   "adapter": {
-    "id": "sharescore.records.nasa", "version": "1.0.0", "snapshot_scope": "frozen-normalized-records",
-    "source_schema": {"url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json", "sha256": "8c1f457edbb922b2660df46aeb277f4d14564820d7b1d50cc254f6b21b8787c8"},
-    "fixture": {"url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "sha256": "39e3726dddbc98ca30950a60a92d38152d7c2dc27d99f2f646bc76610e1856f0"},
-    "mapping_digest": {"algorithm": "sha256", "canonicalization": "json-sort-keys-v1", "value": "ccc26f8ef60c5b2a0798968b266d6b3ce0abc7127fdf81e12fede41454dce063"}
+    "id": "sharescore.records.nasa",
+    "version": "2.0.0",
+    "snapshot_scope": "rich-reharvest-2026-07-15",
+    "source_schema": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/rich-reharvest-mapping-fixture-v1.json",
+      "sha256": "1154432fc57edf9da8705cdf79bf5f549105d3fd7a0399e526f4ed1f461fc03e"
+    },
+    "fixture": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+      "sha256": "2e913a6ce7429501e87544e93b74c541a39c9552eb4b67a70d41e88f00d65a48"
+    },
+    "mapping_digest": {
+      "algorithm": "sha256",
+      "canonicalization": "json-sort-keys-v1",
+      "value": "09a8ad6d369b7395a9d88998b067f7fd887a65dccf33559b448d78f039557af7"
+    }
   },
-  "metadata": {"created_on": "2026-07-14", "updated_on": "2026-07-14", "maintainer": "ConductScience Foundation SHARE registry maintainers", "notes": ["This community assessment is bound to the frozen normalized records snapshot and is not repository attestation.", "The frozen NASA CKAN transform retains notes, isopen, and license_id as description, access_right, and license_tag; resource formats and tags were dropped."]},
-  "attestation": {"status": "not_requested", "method": null, "evidence_url": null, "attested_at": null},
+  "metadata": {
+    "created_on": "2026-07-14",
+    "updated_on": "2026-07-16",
+    "maintainer": "ConductScience Foundation SHARE registry maintainers",
+    "notes": [
+      "This community assessment is bound to the production-keyed rich re-harvest for ShareScore score release 0.3.0; it is not repository attestation.",
+      "The executable mapping is pinned to share-implementation commit 6d34d989ea34904ee23c2c244342f2350e6e5d69.",
+      "Exactly 186 frozen production record IDs are absent from the current rich harvest membership and receive an all-zero record-level unsupported result.",
+      "Repository capability and per-record terminal state are separate: a missing native membership never fabricates evidence or lowers the audited capability ceiling.",
+      "R1-R5 remain unsupported in 0.3.0 and are reserved for the separately versioned 0.4.0 file-evidence release."
+    ]
+  },
+  "attestation": {
+    "status": "not_requested",
+    "method": null,
+    "evidence_url": null,
+    "attested_at": null
+  },
   "signals": {
-    "S1": {"supported": false, "support_status": "not_evaluable", "provenance": "mixed", "field": "description", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "No dedicated geographic or spatial-coverage field is retained."}], "notes": "Free notes are not deterministically interpreted as coverage."},
-    "S2": {"supported": false, "support_status": "not_evaluable", "provenance": "system", "field": "pub_date", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "Publication timing does not establish collection dates or temporal coverage."}], "notes": null},
-    "S3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "Contributor roles are not retained."}], "notes": null},
-    "S4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "CKAN tags and vocabulary identity were dropped from the frozen transform."}], "notes": null},
-    "S5": {"supported": false, "support_status": "not_evaluable", "provenance": "mixed", "field": "description", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "No dedicated ethics, consent, or sensitivity field is retained."}], "notes": null},
-    "H1": {"supported": false, "support_status": "not_evaluable", "provenance": "mixed", "field": "description", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "General catalog notes do not isolate methods or procedures."}], "notes": null},
-    "H2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "Contributor persistent identifiers are not retained."}], "notes": null},
-    "H3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "Persistent organization identifiers are not retained."}], "notes": null},
-    "H4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "Structured references or method links are not retained."}], "notes": null},
-    "H5": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "description", "rule": "description.substantive.v1", "evidence": [{"kind": "api_documentation", "url": "https://data.gov/developers/apis/", "summary": "Data.gov's official CKAN API guidance documents dataset metadata returned by package_search."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "The NASA transform retains CKAN notes as description; the fixture also demonstrates that placeholders such as N/A must fail."}], "notes": null},
-    "A1": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "access_right", "rule": "access.declared.v1", "evidence": [{"kind": "api_documentation", "url": "https://data.gov/developers/apis/", "summary": "The official CKAN API exposes dataset metadata including the native isopen state used by the transform."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "The frozen record retains the normalized access declaration."}], "notes": null},
-    "A2": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "license_tag", "rule": "license.recognized.v1", "evidence": [{"kind": "api_documentation", "url": "https://data.gov/developers/apis/", "summary": "The official CKAN API exposes license metadata used by the normalized transform."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "The frozen record retains license_id as license_tag."}], "notes": null},
-    "A3": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "license_tag", "rule": "license.open-data.v1", "evidence": [{"kind": "api_documentation", "url": "https://data.gov/developers/apis/", "summary": "The official catalog API supplies a machine-classifiable license identifier."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "The retained us-pd identifier can be tested against the open-license/public-domain allowlist."}], "notes": null},
-    "A4": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "access_right", "rule": "embargo.inactive.v1", "evidence": [{"kind": "api_documentation", "url": "https://data.gov/developers/apis/", "summary": "The official CKAN API exposes the availability state used by the adapter."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "The normalized record retains access_right and embargo_date."}], "notes": null},
-    "A5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "CKAN resource formats were dropped from the frozen transform."}], "notes": null},
-    "R1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "Depositor-visible documentation filenames are not retained."}], "notes": null},
-    "R2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "Source-code and notebook filenames are not retained."}], "notes": null},
-    "R3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "Depositor-authored package inventories are not retained."}], "notes": null},
-    "R4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "A depositor-visible file manifest is not retained."}], "notes": null},
-    "R5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "Depositor-visible filenames are not retained."}], "notes": null},
-    "E1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "Related-publication links are not retained."}], "notes": "citation_count is an unscored outcome."},
-    "E2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "Related data, software, or code links are not retained."}], "notes": null},
-    "E3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "Funding or grant metadata is not retained."}], "notes": null},
-    "E4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "Version identity or history relationships are not retained."}], "notes": null},
-    "E5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/nasa.json", "summary": "Documented community-standard compliance is not retained."}], "notes": null}
+    "S1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "geographic",
+      "rule": "rich.geographic.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://data.gov/developers/apis/",
+          "summary": "The official repository interface documents the native metadata harvested into geographic."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps geographic to S1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The registry capability projection binds S1 to geographic for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "S2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves S2 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns S2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "S3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves S3 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns S3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "S4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "subjects",
+      "rule": "rich.subjects.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://data.gov/developers/apis/",
+          "summary": "The official repository interface documents the native metadata harvested into subjects."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps subjects to S4 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The registry capability projection binds S4 to subjects for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "S5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves S5 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns S5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves H1 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns H1 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves H2 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns H2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves H3 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns H3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves H4 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns H4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "description",
+      "rule": "rich.description.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://data.gov/developers/apis/",
+          "summary": "The official repository interface documents the native metadata harvested into description."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps description to H5 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The registry capability projection binds H5 to description for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "A1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "access_status",
+      "rule": "rich.access-status.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://data.gov/developers/apis/",
+          "summary": "The official repository interface documents the native metadata harvested into access_status."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps access_status to A1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The registry capability projection binds A1 to access_status for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "A2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "license",
+      "rule": "rich.license.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://data.gov/developers/apis/",
+          "summary": "The official repository interface documents the native metadata harvested into license."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps license to A2 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The registry capability projection binds A2 to license for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "A3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "license",
+      "rule": "rich.license.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://data.gov/developers/apis/",
+          "summary": "The official repository interface documents the native metadata harvested into license."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps license to A3 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The registry capability projection binds A3 to license for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "A4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves A4 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns A4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "A5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "formats",
+      "rule": "rich.formats.present.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://data.gov/developers/apis/",
+          "summary": "The official repository interface documents the native metadata harvested into formats."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps formats to A5 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The registry capability projection binds A5 to formats for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Missing membership in the rich harvest is handled at the record boundary as all-zero unsupported; it does not change this repository capability."
+    },
+    "R1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R1 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns R1 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R2 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns R2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R3 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns R3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R4 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns R4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R5 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns R5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "E1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves E1 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns E1 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "E2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves E2 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns E2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "E3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves E3 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns E3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "E4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves E4 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns E4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "E5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves E5 unsupported under the audited nasa captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/nasa.json",
+          "summary": "The frozen capability projection assigns E5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    }
   },
-  "ceiling": {"denominator": 25, "points_per_signal": 4, "supported_signal_ids": ["H5", "A1", "A2", "A3", "A4"], "supported_signal_count": 5, "max_possible_score": 20, "calculation": "supported_signal_count * 4", "verified": true}
+  "ceiling": {
+    "denominator": 25,
+    "points_per_signal": 4,
+    "supported_signal_ids": [
+      "S1",
+      "S4",
+      "H5",
+      "A1",
+      "A2",
+      "A3",
+      "A5"
+    ],
+    "supported_signal_count": 7,
+    "max_possible_score": 28,
+    "calculation": "supported_signal_count * 4",
+    "verified": true
+  }
 }

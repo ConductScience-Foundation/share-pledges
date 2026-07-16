@@ -1,21 +1,114 @@
 {
-  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/rich-reharvest-mapping-fixture-v1.json",
+  "fixture_version": "1.0.0",
+  "fixture_kind": "audited-repository-capability-projection",
+  "source_kind": "rich re-harvest",
+  "source_snapshot_ref": "sharescore-rich-reharvest-20260715",
+  "score_release": "0.3.0",
+  "rubric_version": "2.0.0-beta.1",
   "repository": "clinicaltrials",
-  "doi": "clinicaltrials.gov/NCT04109924",
-  "pub_date": "2026-02-10",
-  "title": "TAS-102, Irinotecan, and Bevacizumab for the Treatment of Pre-treated Metastatic",
-  "citation_count": 1,
-  "description": "ClinicalTrials.gov study NCT04109924. IPD Sharing: UNDECIDED. Countries: 1. Outcomes: 5. Interventions: 3.",
-  "access_right": "controlled",
-  "license_tag": "IPD-UNDECIDED",
-  "embargo_date": null,
-  "funder_id": true,
-  "keywords": ["clinical trial", "NIH", "ClinicalTrials.gov"],
-  "has_readme": false,
-  "data_dict": false,
-  "version_ledger": false,
-  "versioning_available": false,
-  "download_available": false,
-  "complete_core_metadata": true,
-  "resource_type": "clinical-trial"
+  "database_label": "ClinicalTrials.gov",
+  "production_record_count": 570636,
+  "record_id_key": "production records.id",
+  "snapshot_present": true,
+  "captured_signal_ids": [
+    "S1",
+    "S2",
+    "S4",
+    "S5",
+    "H1",
+    "H4",
+    "H5",
+    "A1",
+    "E1",
+    "E3"
+  ],
+  "not_evaluable_signal_ids": [],
+  "unsupported_signal_ids": [
+    "S3",
+    "H2",
+    "H3",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "E2",
+    "E4",
+    "E5"
+  ],
+  "fields": {
+    "geographic": {
+      "signals": [
+        "S1"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    },
+    "temporal": {
+      "signals": [
+        "S2"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    },
+    "subjects": {
+      "signals": [
+        "S4"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    },
+    "ethics": {
+      "signals": [
+        "S5"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    },
+    "methods": {
+      "signals": [
+        "H1"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    },
+    "references": {
+      "signals": [
+        "H4"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    },
+    "description": {
+      "signals": [
+        "H5"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    },
+    "access_status": {
+      "signals": [
+        "A1"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    },
+    "related_publication": {
+      "signals": [
+        "E1"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    },
+    "funding": {
+      "signals": [
+        "E3"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    }
+  },
+  "membership_missing_record_count": 8,
+  "membership_missing_terminal_state": "unsupported",
+  "provenance": {
+    "implementation_commit": "6d34d989ea34904ee23c2c244342f2350e6e5d69",
+    "scorer_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+    "supported_sets_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+    "capability_evidence_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py"
+  }
 }

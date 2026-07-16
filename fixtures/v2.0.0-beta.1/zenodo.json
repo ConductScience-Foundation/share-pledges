@@ -1,12 +1,133 @@
 {
-  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/rich-reharvest-mapping-fixture-v1.json",
+  "fixture_version": "1.0.0",
+  "fixture_kind": "audited-repository-capability-projection",
+  "source_kind": "rich re-harvest",
+  "source_snapshot_ref": "sharescore-rich-reharvest-20260715",
+  "score_release": "0.3.0",
+  "rubric_version": "2.0.0-beta.1",
   "repository": "zenodo",
-  "id": "cml1eo16w02s412o34aslfv76",
-  "doi": "10.5281/zenodo.3576569",
-  "description": "<p>IO Islamic 2240. Rauḍat-alshuhadâ, History of ‘Ali</p>",
-  "access_right": "open",
-  "license_tag": "cc-by-4.0",
-  "embargo_date": null,
-  "funder_id": false,
-  "versioning_available": true
+  "database_label": "zenodo",
+  "production_record_count": 1287450,
+  "record_id_key": "production records.id",
+  "snapshot_present": true,
+  "captured_signal_ids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "H1",
+    "H4",
+    "H5",
+    "A1",
+    "A2",
+    "A3",
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+  ],
+  "not_evaluable_signal_ids": [],
+  "unsupported_signal_ids": [
+    "S5",
+    "H2",
+    "H3",
+    "A4",
+    "A5",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "E5"
+  ],
+  "fields": {
+    "locations": {
+      "signals": [
+        "S1"
+      ],
+      "evaluation_semantics": "observed-presence-or-absence"
+    },
+    "dates": {
+      "signals": [
+        "S2"
+      ],
+      "evaluation_semantics": "observed-presence-or-absence"
+    },
+    "authors": {
+      "signals": [
+        "S3"
+      ],
+      "evaluation_semantics": "observed-presence-or-absence"
+    },
+    "keywords": {
+      "signals": [
+        "S4"
+      ],
+      "evaluation_semantics": "observed-presence-or-absence"
+    },
+    "method": {
+      "signals": [
+        "H1"
+      ],
+      "evaluation_semantics": "observed-presence-or-absence"
+    },
+    "reference": {
+      "signals": [
+        "H4"
+      ],
+      "evaluation_semantics": "observed-presence-or-absence"
+    },
+    "description": {
+      "signals": [
+        "H5"
+      ],
+      "evaluation_semantics": "observed-presence-or-absence"
+    },
+    "access_right": {
+      "signals": [
+        "A1"
+      ],
+      "evaluation_semantics": "observed-presence-or-absence"
+    },
+    "license_id": {
+      "signals": [
+        "A2",
+        "A3"
+      ],
+      "evaluation_semantics": "observed-presence-or-absence"
+    },
+    "related_identifiers": {
+      "signals": [
+        "E1"
+      ],
+      "evaluation_semantics": "observed-presence-or-absence"
+    },
+    "related_identifiers|supplement_tie": {
+      "signals": [
+        "E2"
+      ],
+      "evaluation_semantics": "observed-presence-or-absence"
+    },
+    "grants": {
+      "signals": [
+        "E3"
+      ],
+      "evaluation_semantics": "observed-presence-or-absence"
+    },
+    "version": {
+      "signals": [
+        "E4"
+      ],
+      "evaluation_semantics": "observed-presence-or-absence"
+    }
+  },
+  "membership_missing_record_count": 0,
+  "membership_missing_terminal_state": "unsupported",
+  "provenance": {
+    "implementation_commit": "6d34d989ea34904ee23c2c244342f2350e6e5d69",
+    "scorer_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+    "supported_sets_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+    "capability_evidence_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json"
+  }
 }

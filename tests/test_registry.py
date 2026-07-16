@@ -12,7 +12,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "contracts" / "share-rubric-2.0.0-beta.1.json"
 SCHEMA_PATH = ROOT / "schema" / "pledge-v2.0.0-beta.1.json"
-NORMALIZED_SCHEMA_PATH = ROOT / "schema" / "normalized-record-v1.json"
+RICH_SCHEMA_PATH = ROOT / "schema" / "rich-reharvest-mapping-fixture-v1.json"
 EXAMPLE_PATH = ROOT / "examples" / "pledge-v2.0.0-beta.1.json"
 MIGRATION_PATH = ROOT / "migration" / "share-2.0.0-beta.1-status.json"
 PLEDGE_DIR = ROOT / "pledges" / "v2.0.0-beta.1"
@@ -23,7 +23,7 @@ OPENAIRE_RECEIPT_PATH = (
     / "v2.0.0-beta.1"
     / "openaire-adapter-1.1.0.json"
 )
-RELEASE_TAG = "v0.3.0"
+RELEASE_TAG = "v0.5.0"
 RELEASE_RAW_PREFIX = (
     "https://raw.githubusercontent.com/ConductScience-Foundation/"
     f"share-pledges/{RELEASE_TAG}/"
@@ -43,104 +43,169 @@ EXPECTED_SEMANTIC_SHA256 = (
 EXPECTED_SIGNAL_FINGERPRINT = (
     "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"
 )
-EXPECTED_NORMALIZED_SCHEMA_SHA256 = (
-    "8c1f457edbb922b2660df46aeb277f4d14564820d7b1d50cc254f6b21b8787c8"
+EXPECTED_RICH_SCHEMA_SHA256 = (
+    "1154432fc57edf9da8705cdf79bf5f549105d3fd7a0399e526f4ed1f461fc03e"
 )
 EXPECTED_OPENAIRE_RECEIPT_SHA256 = (
     "2acb754b9386c3d17f662d18266f780b048283910c0e87a9870653f24b76ce0b"
 )
 EXPECTED_CEILINGS = {
-    "clinicaltrials": 8,
-    "dryad": 24,
-    "edi": 20,
+    "clinicaltrials": 40,
+    "dryad": 52,
+    "edi": 68,
     "figshare": 0,
-    "geo": 12,
-    "nasa": 20,
-    "openaire": 16,
-    "openneuro": 16,
+    "geo": 28,
+    "nasa": 28,
+    "openaire": 24,
+    "openneuro": 44,
     "osf": 0,
-    "sra": 0,
-    "zenodo": 24,
+    "sra": 28,
+    "zenodo": 56,
 }
 EXPECTED_MAPPING_DIGESTS = {
-    "clinicaltrials": "308e1e58b7b27f0a6d6ccc00cb69d74afc218243c8cf0a5e4542f20582d1053d",
-    "dryad": "1c5eb40e3a0e530f84fdfa9f3c6a71e28b3a7f0309b9bbfde0999237dd8a0c71",
-    "edi": "8f4572c580bcbb9c74016ff9b1f6179802635ff1d78b140ac4692c1e34611b0b",
-    "figshare": "36d88ff64ebd8ef280633901002e14e0171bf05e605ecebb3c8d6f3d5ba3a5cf",
-    "geo": "d786a95f7407736c069b68d6e3b618fb7754fb6822edf81f0783be08c3924aec",
-    "nasa": "ccc26f8ef60c5b2a0798968b266d6b3ce0abc7127fdf81e12fede41454dce063",
-    "openaire": "0b384224a5301a0d4ebe42d8adb329682e152991d95283988cd96058d8da95f6",
-    "openneuro": "a5ed90ee60157be2c644d87b49aa747e805b4251225d066affa96849a6b9046b",
-    "osf": "399aa3117aa7800d9ad9bf757d035eee9c528cbd0617ee717e7b5d053c50322a",
-    "sra": "409564e691ec70cb189b8b1884fc996e76ba7560bff4e5fabd4c3a4c25ea9baf",
-    "zenodo": "b37143845cf8fd52d68182e3b64a9a443d1d3f073409e18a238c09cb93e6bc92",
+    "clinicaltrials": "e1125d4828ebf3528494b99c3a8ca022dc5a6a9edf28dfc6030285060eb4cd13",
+    "dryad": "bcae42a040293adc1ebe61379cfee0fc2a4d07d10dd88ac56060aca9fa29ccaa",
+    "edi": "afdde9c462b26a9dee0740691a8f864182d6c7bd7c1f59bcceba5f7c1ccdc2ef",
+    "figshare": "e9e20e27ebfef7946bb4cb8edd069502a6a3dbee4d0438f4d7f24feb4cdce7a6",
+    "geo": "25ddb897d412b9510aa8c35bf221466db23687888c33a2165a24166a44a16d98",
+    "nasa": "09a8ad6d369b7395a9d88998b067f7fd887a65dccf33559b448d78f039557af7",
+    "openaire": "db9afa08d416362858a8b9b741af20dc16161a59a8c9c283e680c6e20fe64714",
+    "openneuro": "39f0d7330b5f653985e1dc1849743175036bc26d77677ce0f6a97f9c5eb631c6",
+    "osf": "7b91ff04d7a0a2866e152a784926af2f807ac4f59be99f4add6379db8c1c1e25",
+    "sra": "742d0f7367bf2c93d3ae56a3c96add7774f23352768be829aa130131a29361c7",
+    "zenodo": "17bbc9b2deb94efe1f43af6215b7e277ad1651724ef42c9664a1b75607c2f669",
 }
-EXPECTED_SUPPORTED_RULES = {
-    "clinicaltrials": {"A1": "access.declared.v1", "E3": "funding.present.v1"},
+EXPECTED_SUPPORTED_MAPPINGS = {
+    "clinicaltrials": {
+        "S1": ("geographic", "rich.geographic.present.v1"),
+        "S2": ("temporal", "rich.temporal.present.v1"),
+        "S4": ("subjects", "rich.subjects.present.v1"),
+        "S5": ("ethics", "rich.ethics.present.v1"),
+        "H1": ("methods", "rich.methods.present.v1"),
+        "H4": ("references", "rich.references.present.v1"),
+        "H5": ("description", "rich.description.present.v1"),
+        "A1": ("access_status", "rich.access-status.present.v1"),
+        "E1": ("related_publication", "rich.related-publication.present.v1"),
+        "E3": ("funding", "rich.funding.present.v1"),
+    },
     "dryad": {
-        "H5": "description.substantive.v1",
-        "A1": "access.declared.v1",
-        "A2": "license.recognized.v1",
-        "A3": "license.open-data.v1",
-        "A4": "embargo.inactive.v1",
-        "E3": "funding.present.v1",
+        "S1": ("geographic", "rich.geographic.present.v1"),
+        "S3": ("contributors", "rich.contributors.present.v1"),
+        "S4": ("subjects", "rich.subjects.present.v1"),
+        "H2": ("contributor_orcid", "rich.contributor-orcid.present.v1"),
+        "H3": ("org_pid", "rich.organization-pid.present.v1"),
+        "H4": ("references", "rich.references.present.v1"),
+        "H5": ("description", "rich.description.present.v1"),
+        "A1": ("access_status", "rich.access-status.present.v1"),
+        "A2": ("license", "rich.license.present.v1"),
+        "A3": ("license", "rich.license.present.v1"),
+        "E1": ("related_publication", "rich.related-publication.present.v1"),
+        "E2": ("related_data", "rich.related-data.present.v1"),
+        "E3": ("funding", "rich.funding.present.v1"),
     },
     "edi": {
-        "H5": "description.substantive.v1",
-        "A1": "access.declared.v1",
-        "A2": "license.recognized.v1",
-        "A3": "license.open-data.v1",
-        "A4": "embargo.inactive.v1",
+        **{
+            signal_id: (signal_id, f"rich.edi.flag-{signal_id.lower()}.v1")
+            for signal_id in (
+                "S1", "S2", "S3", "S4", "S5", "H1", "H2", "H3",
+                "H4", "H5", "A1", "A2", "A3", "A5", "E2", "E3", "E4",
+            )
+        },
     },
     "figshare": {},
     "geo": {
-        "S4": "geo.subject-type.v1",
-        "H1": "geo.overall-design.v1",
-        "H5": "description.substantive.v1",
+        "S2": ("temporal", "rich.temporal.present.v1"),
+        "S4": ("subjects", "rich.subjects.present.v1"),
+        "H4": ("references", "rich.references.present.v1"),
+        "H5": ("description", "rich.description.present.v1"),
+        "A5": ("formats", "rich.formats.present.v1"),
+        "E1": ("related_publication", "rich.related-publication.present.v1"),
+        "E2": ("related_data", "rich.related-data.present.v1"),
     },
     "nasa": {
-        "H5": "description.substantive.v1",
-        "A1": "access.declared.v1",
-        "A2": "license.recognized.v1",
-        "A3": "license.open-data.v1",
-        "A4": "embargo.inactive.v1",
+        "S1": ("geographic", "rich.geographic.present.v1"),
+        "S4": ("subjects", "rich.subjects.present.v1"),
+        "H5": ("description", "rich.description.present.v1"),
+        "A1": ("access_status", "rich.access-status.present.v1"),
+        "A2": ("license", "rich.license.present.v1"),
+        "A3": ("license", "rich.license.present.v1"),
+        "A5": ("formats", "rich.formats.present.v1"),
     },
     "openaire": {
-        "A1": "access.declared.v2",
-        "A2": "license.recognized.v2",
-        "A3": "license.open-data.v2",
-        "A4": "embargo.inactive.v2",
+        "S4": ("has_subjects", "rich.openaire.subjects-observed.v1"),
+        "H5": ("has_descriptions", "rich.openaire.description-observed.v1"),
+        "A1": ("best_access_right_label", "rich.openaire.access-stated.v1"),
+        "A2": ("license", "rich.openaire.license-stated.v1"),
+        "A3": ("license", "rich.openaire.license-stated.v1"),
+        "A5": ("formats", "rich.openaire.formats-stated.v1"),
     },
     "openneuro": {
-        "A2": "license.recognized.v1",
-        "A3": "license.open-data.v1",
-        "R1": "readme.present.v1",
-        "E4": "openneuro.version-doi.v1",
+        "S3": ("contributors", "rich.contributors.present.v1"),
+        "S4": ("subjects", "rich.subjects.present.v1"),
+        "S5": ("ethics", "rich.ethics.present.v1"),
+        "H1": ("methods", "rich.methods.present.v1"),
+        "H5": ("description", "rich.description.present.v1"),
+        "A1": ("access_status", "rich.access-status.present.v1"),
+        "A2": ("license", "rich.license.present.v1"),
+        "A3": ("license", "rich.license.present.v1"),
+        "E1": ("related_publication", "rich.related-publication.present.v1"),
+        "E3": ("funding", "rich.funding.present.v1"),
+        "E5": ("community_standard", "rich.community-standard.present.v1"),
     },
     "osf": {},
-    "sra": {},
+    "sra": {
+        "S4": ("subjects", "rich.subjects.present.v1"),
+        "H1": ("methods", "rich.methods.present.v1"),
+        "H5": ("description", "rich.description.present.v1"),
+        "A1": ("access_status", "rich.access-status.present.v1"),
+        "E1": ("related_publication", "rich.related-publication.present.v1"),
+        "E2": ("related_data", "rich.related-data.present.v1"),
+        "E3": ("funding", "rich.funding.present.v1"),
+    },
     "zenodo": {
-        "H5": "description.substantive.v1",
-        "A1": "access.declared.v1",
-        "A2": "license.recognized.v1",
-        "A3": "license.open-data.v1",
-        "A4": "embargo.inactive.v1",
-        "E3": "funding.present.v1",
+        "S1": ("locations", "rich.zenodo.locations-observed.v1"),
+        "S2": ("dates", "rich.zenodo.dates-observed.v1"),
+        "S3": ("authors", "rich.zenodo.authors-observed.v1"),
+        "S4": ("keywords", "rich.zenodo.keywords-observed.v1"),
+        "H1": ("method", "rich.zenodo.method-observed.v1"),
+        "H4": ("reference", "rich.zenodo.references-observed.v1"),
+        "H5": ("description", "rich.zenodo.description-observed.v1"),
+        "A1": ("access_right", "rich.zenodo.access-observed.v1"),
+        "A2": ("license_id", "rich.zenodo.license-stated.v1"),
+        "A3": ("license_id", "rich.zenodo.license-stated.v1"),
+        "E1": ("related_identifiers", "rich.zenodo.related-identifiers-observed.v1"),
+        "E2": ("related_identifiers|supplement_tie", "rich.zenodo.related-or-supplement-observed.v1"),
+        "E3": ("grants", "rich.zenodo.grants-observed.v1"),
+        "E4": ("version", "rich.zenodo.version-observed.v1"),
     },
 }
 EXPECTED_NOT_EVALUABLE = {
-    "clinicaltrials": ["S1", "S2", "S4", "S5", "H1", "H5", "A2", "A3", "A4"],
-    "dryad": ["S1", "S2", "S4", "S5", "H1", "R1", "E4"],
-    "edi": ["S1", "S2", "S4", "S5", "H1", "R1", "E3"],
+    "clinicaltrials": [],
+    "dryad": [],
+    "edi": [],
     "figshare": [],
-    "geo": ["S1", "S2", "S5", "A1", "A2", "A3", "A4"],
-    "nasa": ["S1", "S2", "S5", "H1"],
-    "openaire": ["S2"],
-    "openneuro": ["S2", "S4", "A1", "A4", "E3"],
+    "geo": [],
+    "nasa": [],
+    "openaire": ["S1", "S3", "E4"],
+    "openneuro": [],
     "osf": [],
     "sra": [],
-    "zenodo": ["S1", "S2", "S4", "S5", "H1"],
+    "zenodo": [],
 }
+EXPECTED_MEMBERSHIP_MISSING = {
+    "clinicaltrials": 8,
+    "dryad": 60,
+    "edi": 0,
+    "figshare": 0,
+    "geo": 43,
+    "nasa": 186,
+    "openaire": 0,
+    "openneuro": 299,
+    "osf": 0,
+    "sra": 782,
+    "zenodo": 0,
+}
+IMPLEMENTATION_COMMIT = "6d34d989ea34904ee23c2c244342f2350e6e5d69"
 EXECUTABLE_RULE = re.compile(r"^[a-z0-9]+(?:[._-][a-z0-9]+)*\.v[1-9]\d*$")
 
 
@@ -333,7 +398,7 @@ class RegistryTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.manifest = load_json(MANIFEST_PATH)
         cls.schema = load_json(SCHEMA_PATH)
-        cls.normalized_schema = load_json(NORMALIZED_SCHEMA_PATH)
+        cls.rich_schema = load_json(RICH_SCHEMA_PATH)
         cls.example = load_json(EXAMPLE_PATH)
         cls.migration = load_json(MIGRATION_PATH)
         cls.openaire_receipt = load_json(OPENAIRE_RECEIPT_PATH)
@@ -387,7 +452,7 @@ class RegistryTests(unittest.TestCase):
         self.assertFalse(self.schema["additionalProperties"])
         self.assertFalse(self.schema["$defs"]["signal_mapping"]["additionalProperties"])
 
-    def test_schema_adds_a_backward_compatible_production_profile(self) -> None:
+    def test_schema_adds_a_backward_compatible_native_profile(self) -> None:
         self.assertIn("adapter", self.schema["properties"])
         self.assertNotIn("adapter", self.schema["required"])
         signal_schema = self.schema["$defs"]["signal_mapping"]
@@ -396,6 +461,12 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(
             ["supported", "unsupported", "not_evaluable"],
             signal_schema["properties"]["support_status"]["enum"],
+        )
+        self.assertEqual(
+            "rich-reharvest-2026-07-15",
+            self.schema["properties"]["adapter"]["properties"][
+                "snapshot_scope"
+            ]["const"],
         )
 
     def test_beta_example_validates_against_schema(self) -> None:
@@ -477,15 +548,15 @@ class RegistryTests(unittest.TestCase):
                             f"{repository_id} {signal_id} lacks official source evidence",
                         )
 
-    def test_fixtures_and_adapter_digests_are_immutable_and_reproducible(self) -> None:
+    def test_native_fixtures_and_adapter_digests_are_reproducible(self) -> None:
         self.assertEqual(set(self.pledges), set(self.fixtures))
         self.assertEqual(
-            EXPECTED_NORMALIZED_SCHEMA_SHA256,
-            canonical_json_sha256(self.normalized_schema),
+            EXPECTED_RICH_SCHEMA_SHA256,
+            canonical_json_sha256(self.rich_schema),
         )
         self.assertEqual(
-            f"{RELEASE_RAW_PREFIX}schema/normalized-record-v1.json",
-            self.normalized_schema["$id"],
+            f"{RELEASE_RAW_PREFIX}schema/rich-reharvest-mapping-fixture-v1.json",
+            self.rich_schema["$id"],
         )
 
         for repository_id, pledge in self.pledges.items():
@@ -493,25 +564,42 @@ class RegistryTests(unittest.TestCase):
                 fixture = self.fixtures[repository_id]
                 errors = schema_errors(
                     fixture,
-                    self.normalized_schema,
-                    self.normalized_schema,
+                    self.rich_schema,
+                    self.rich_schema,
                 )
                 self.assertEqual([], errors, "\n".join(errors))
                 self.assertEqual(repository_id, fixture["repository"])
+                self.assertEqual("rich re-harvest", fixture["source_kind"])
+                self.assertEqual("0.3.0", fixture["score_release"])
+                self.assertEqual("2.0.0-beta.1", fixture["rubric_version"])
+                self.assertEqual("production records.id", fixture["record_id_key"])
+                self.assertEqual(
+                    EXPECTED_MEMBERSHIP_MISSING[repository_id],
+                    fixture["membership_missing_record_count"],
+                )
+                self.assertEqual(
+                    "unsupported", fixture["membership_missing_terminal_state"]
+                )
+                self.assertEqual(
+                    IMPLEMENTATION_COMMIT,
+                    fixture["provenance"]["implementation_commit"],
+                )
+                for url in fixture["provenance"].values():
+                    if isinstance(url, str) and url.startswith("https://"):
+                        self.assertIn(IMPLEMENTATION_COMMIT, url)
 
                 adapter = pledge["adapter"]
                 self.assertEqual(f"sharescore.records.{repository_id}", adapter["id"])
-                expected_adapter_version = (
-                    "1.1.0" if repository_id == "openaire" else "1.0.0"
-                )
-                self.assertEqual(expected_adapter_version, adapter["version"])
-                self.assertEqual("frozen-normalized-records", adapter["snapshot_scope"])
+                self.assertEqual("2.0.0", adapter["version"])
                 self.assertEqual(
-                    f"{RELEASE_RAW_PREFIX}schema/normalized-record-v1.json",
+                    "rich-reharvest-2026-07-15", adapter["snapshot_scope"]
+                )
+                self.assertEqual(
+                    f"{RELEASE_RAW_PREFIX}schema/rich-reharvest-mapping-fixture-v1.json",
                     adapter["source_schema"]["url"],
                 )
                 self.assertEqual(
-                    EXPECTED_NORMALIZED_SCHEMA_SHA256,
+                    EXPECTED_RICH_SCHEMA_SHA256,
                     adapter["source_schema"]["sha256"],
                 )
                 self.assertEqual(
@@ -535,7 +623,7 @@ class RegistryTests(unittest.TestCase):
                     adapter["mapping_digest"]["value"],
                 )
 
-    def test_openaire_adapter_receipt_is_exact_and_conservative(self) -> None:
+    def test_historical_openaire_receipt_remains_exact_and_separate(self) -> None:
         receipt = self.openaire_receipt
         self.assertEqual(
             EXPECTED_OPENAIRE_RECEIPT_SHA256,
@@ -550,8 +638,10 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual("1.0.0", receipt["adapter"]["previous_version"])
         self.assertEqual(
             {
-                signal_id: self.pledges["openaire"]["signals"][signal_id]["rule"]
-                for signal_id in ("A1", "A2", "A3", "A4")
+                "A1": "access.declared.v2",
+                "A2": "license.recognized.v2",
+                "A3": "license.open-data.v2",
+                "A4": "embargo.inactive.v2",
             },
             receipt["adapter"]["rules"],
         )
@@ -698,21 +788,25 @@ class RegistryTests(unittest.TestCase):
             openaire["contract"]["rubric_version"],
             openaire["pledge_version"],
         )
-        for signal_id in ("A1", "A2", "A3", "A4"):
-            self.assertIn(
-                OPENAIRE_RECEIPT_URL,
-                [item["url"] for item in openaire["signals"][signal_id]["evidence"]],
-            )
+        native_urls = {
+            evidence["url"]
+            for mapping in openaire["signals"].values()
+            for evidence in mapping["evidence"]
+        }
+        self.assertNotIn(OPENAIRE_RECEIPT_URL, native_urls)
+        self.assertEqual(
+            "unsupported", openaire["signals"]["A4"]["support_status"]
+        )
         self.assertTrue(
             all(url.startswith("https://") for url in receipt["evidence"])
         )
 
-    def test_frozen_mapping_partitions_and_rule_ids_are_exact(self) -> None:
+    def test_native_mapping_partitions_fields_and_rule_ids_are_exact(self) -> None:
         not_evaluable_count = 0
         for repository_id, pledge in self.pledges.items():
             with self.subTest(repository=repository_id):
                 supported = {
-                    signal_id: mapping["rule"]
+                    signal_id: (mapping["field"], mapping["rule"])
                     for signal_id, mapping in pledge["signals"].items()
                     if mapping["support_status"] == "supported"
                 }
@@ -726,7 +820,9 @@ class RegistryTests(unittest.TestCase):
                     for signal_id, mapping in pledge["signals"].items()
                     if mapping["support_status"] == "unsupported"
                 ]
-                self.assertEqual(EXPECTED_SUPPORTED_RULES[repository_id], supported)
+                self.assertEqual(
+                    EXPECTED_SUPPORTED_MAPPINGS[repository_id], supported
+                )
                 self.assertEqual(EXPECTED_NOT_EVALUABLE[repository_id], not_evaluable)
                 self.assertEqual(
                     [
@@ -740,8 +836,77 @@ class RegistryTests(unittest.TestCase):
                 self.assertEqual(
                     25, len(supported) + len(not_evaluable) + len(unsupported)
                 )
+                fixture = self.fixtures[repository_id]
+                self.assertEqual(
+                    list(supported), fixture["captured_signal_ids"]
+                )
+                self.assertEqual(
+                    not_evaluable, fixture["not_evaluable_signal_ids"]
+                )
+                self.assertEqual(
+                    unsupported, fixture["unsupported_signal_ids"]
+                )
                 not_evaluable_count += len(not_evaluable)
-        self.assertEqual(45, not_evaluable_count)
+        self.assertEqual(3, not_evaluable_count)
+
+    def test_native_field_semantics_match_the_production_scorer(self) -> None:
+        openaire_fields = self.fixtures["openaire"]["fields"]
+        self.assertEqual(
+            "observed-presence-or-absence",
+            openaire_fields["has_subjects"]["evaluation_semantics"],
+        )
+        self.assertEqual(
+            "observed-presence-or-absence",
+            openaire_fields["has_descriptions"]["evaluation_semantics"],
+        )
+        for field in ("best_access_right_label", "license", "formats"):
+            self.assertEqual(
+                "canonical-present-or-source-missing",
+                openaire_fields[field]["evaluation_semantics"],
+            )
+        for field in ("has_geoLocations", "has_contributors", "has_version"):
+            self.assertEqual(
+                "provenance-rejected-not-evaluable",
+                openaire_fields[field]["evaluation_semantics"],
+            )
+        self.assertTrue(
+            all(
+                binding["evaluation_semantics"]
+                == "audited-binary-presence-or-absence"
+                for binding in self.fixtures["edi"]["fields"].values()
+            )
+        )
+        self.assertTrue(
+            all(
+                binding["evaluation_semantics"]
+                == "observed-presence-or-absence"
+                for binding in self.fixtures["zenodo"]["fields"].values()
+            )
+        )
+
+    def test_record_membership_misses_are_explicit_and_do_not_change_ceilings(
+        self,
+    ) -> None:
+        self.assertEqual(1378, sum(EXPECTED_MEMBERSHIP_MISSING.values()))
+        for repository_id, expected_missing in EXPECTED_MEMBERSHIP_MISSING.items():
+            fixture = self.fixtures[repository_id]
+            pledge = self.pledges[repository_id]
+            with self.subTest(repository=repository_id):
+                self.assertEqual(
+                    expected_missing, fixture["membership_missing_record_count"]
+                )
+                self.assertEqual(
+                    EXPECTED_CEILINGS[repository_id],
+                    pledge["ceiling"]["max_possible_score"],
+                )
+                if expected_missing:
+                    self.assertTrue(
+                        any(
+                            f"{expected_missing:,}" in note
+                            and "all-zero" in note
+                            for note in pledge["metadata"]["notes"]
+                        )
+                    )
 
     def test_production_ceilings_match_supported_signal_capability(self) -> None:
         for repository_id, pledge in self.pledges.items():
@@ -765,7 +930,7 @@ class RegistryTests(unittest.TestCase):
             "unsupported", self.pledges["geo"]["signals"]["E4"]["support_status"]
         )
         self.assertEqual(
-            "unsupported", self.pledges["zenodo"]["signals"]["E4"]["support_status"]
+            "supported", self.pledges["zenodo"]["signals"]["E4"]["support_status"]
         )
 
     def test_example_contract_identity_and_ceiling_are_consistent(self) -> None:
@@ -807,19 +972,30 @@ class RegistryTests(unittest.TestCase):
     def test_migration_inventory_covers_the_exact_baseline_and_preserves_v1(
         self,
     ) -> None:
-        self.assertEqual("0.4.0", self.migration["registry_version"])
+        self.assertEqual("0.5.0", self.migration["registry_version"])
         self.assertEqual("2.0.0-beta.1", self.migration["rubric_version"])
         self.assertEqual("validated_candidate", self.migration["rubric_status"])
         self.assertEqual(
             EXPECTED_SEMANTIC_SHA256, self.migration["semantic_contract_sha256"]
         )
-        self.assertEqual("initial_snapshot_mapped", self.migration["status"])
+        self.assertEqual(
+            "native_rich_reharvest_mapped", self.migration["status"]
+        )
+        self.assertEqual("0.3.0", self.migration["score_release"])
+        self.assertEqual("rich re-harvest", self.migration["source_kind"])
         self.assertEqual(76402788, self.migration["baseline"]["records"])
         self.assertEqual(11, self.migration["baseline"]["repository_labels"])
         self.assertEqual(9, self.migration["summary"]["legacy_pledges"])
         self.assertEqual(11, self.migration["summary"]["beta_pledges"])
         self.assertEqual(11, self.migration["summary"]["fully_reconciled"])
         self.assertEqual(0, self.migration["summary"]["not_started"])
+        self.assertEqual(
+            1378, self.migration["summary"]["membership_missing_records"]
+        )
+        self.assertEqual(
+            "unsupported",
+            self.migration["summary"]["membership_missing_terminal_state"],
+        )
 
         artifacts = self.migration["legacy_artifacts"]
         for artifact in artifacts.values():
@@ -868,6 +1044,10 @@ class RegistryTests(unittest.TestCase):
                     repository_id,
                     load_json(v2_path)["repository"]["id"],
                 )
+                self.assertIn(
+                    f"ceiling {EXPECTED_CEILINGS[repository_id]}",
+                    repository["notes"],
+                )
 
         self.assertEqual(set(EXPECTED_CEILINGS), inventory_repositories)
         self.assertEqual(
@@ -892,6 +1072,11 @@ class RegistryTests(unittest.TestCase):
                     "github.com/ConductScience-Foundation/share-pledges/blob/master/",
                     content,
                 )
+                self.assertNotRegex(
+                    content,
+                    r"(?:raw\.githubusercontent\.com|github\.com)/[^\s]+/(?:main|master)/",
+                )
+                self.assertNotRegex(content, r"[A-Za-z]:\\(?:Users|projects)\\")
 
         expected_manifest_url = (
             "https://github.com/ConductScience-Foundation/share-pledges/"
@@ -910,8 +1095,8 @@ class RegistryTests(unittest.TestCase):
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
-        self.assertEqual("0.4.0", version)
-        self.assertIn("## [0.4.0] - 2026-07-15", changelog)
+        self.assertEqual("0.5.0", version)
+        self.assertIn("## [0.5.0] - 2026-07-16", changelog)
         self.assertTrue(license_text.startswith("MIT License\n"))
         self.assertIn("Copyright (c) 2026 ConductScience Foundation", license_text)
 

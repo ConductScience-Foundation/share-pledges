@@ -1,10 +1,91 @@
 {
-  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/rich-reharvest-mapping-fixture-v1.json",
+  "fixture_version": "1.0.0",
+  "fixture_kind": "audited-repository-capability-projection",
+  "source_kind": "rich re-harvest",
+  "source_snapshot_ref": "sharescore-rich-reharvest-20260715",
+  "score_release": "0.3.0",
+  "rubric_version": "2.0.0-beta.1",
   "repository": "nasa",
-  "id": "nasa-4c221ba2-c8ea-4faa-bad3-9807a9e042c2",
-  "doi": "omega-mars-global-maps",
-  "description": "N/A",
-  "access_right": "restricted",
-  "license_tag": "us-pd",
-  "embargo_date": null
+  "database_label": "nasa",
+  "production_record_count": 27051,
+  "record_id_key": "production records.id",
+  "snapshot_present": true,
+  "captured_signal_ids": [
+    "S1",
+    "S4",
+    "H5",
+    "A1",
+    "A2",
+    "A3",
+    "A5"
+  ],
+  "not_evaluable_signal_ids": [],
+  "unsupported_signal_ids": [
+    "S2",
+    "S3",
+    "S5",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "A4",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+  ],
+  "fields": {
+    "geographic": {
+      "signals": [
+        "S1"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    },
+    "subjects": {
+      "signals": [
+        "S4"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    },
+    "description": {
+      "signals": [
+        "H5"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    },
+    "access_status": {
+      "signals": [
+        "A1"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    },
+    "license": {
+      "signals": [
+        "A2",
+        "A3"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    },
+    "formats": {
+      "signals": [
+        "A5"
+      ],
+      "evaluation_semantics": "canonical-present-or-source-missing"
+    }
+  },
+  "membership_missing_record_count": 186,
+  "membership_missing_terminal_state": "unsupported",
+  "provenance": {
+    "implementation_commit": "6d34d989ea34904ee23c2c244342f2350e6e5d69",
+    "scorer_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+    "supported_sets_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+    "capability_evidence_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json"
+  }
 }

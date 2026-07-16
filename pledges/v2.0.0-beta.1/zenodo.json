@@ -1,43 +1,654 @@
 {
-  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/pledge-v2.0.0-beta.1.json",
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/pledge-v2.0.0-beta.1.json",
   "pledge_version": "2.0.0-beta.1",
   "status": "community_assessed",
-  "contract": {"rubric_version": "2.0.0-beta.1", "rubric_status": "validated_candidate", "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json", "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8", "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"},
-  "repository": {"id": "zenodo", "name": "Zenodo", "url": "https://zenodo.org/", "operator": "CERN", "api": {"base_url": "https://zenodo.org/api/records", "documentation_url": "https://developers.zenodo.org/"}},
+  "contract": {
+    "rubric_version": "2.0.0-beta.1",
+    "rubric_status": "validated_candidate",
+    "manifest_url": "https://github.com/ConductScience-Foundation/share-pledges/blob/v0.3.0/contracts/share-rubric-2.0.0-beta.1.json",
+    "semantic_contract_sha256": "f0560741d2014d541a6a5f322985613e92b5c997d4128145f64c7b915e9438a8",
+    "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"
+  },
+  "repository": {
+    "id": "zenodo",
+    "name": "Zenodo",
+    "url": "https://zenodo.org/",
+    "operator": "CERN",
+    "api": {
+      "base_url": "https://zenodo.org/api/records",
+      "documentation_url": "https://developers.zenodo.org/"
+    }
+  },
   "adapter": {
-    "id": "sharescore.records.zenodo", "version": "1.0.0", "snapshot_scope": "frozen-normalized-records",
-    "source_schema": {"url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json", "sha256": "8c1f457edbb922b2660df46aeb277f4d14564820d7b1d50cc254f6b21b8787c8"},
-    "fixture": {"url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "sha256": "4ab55dfec65ff9c9ae85fa5e84027d9d37fb35129fa98a828ebaf4e8b81c5a95"},
-    "mapping_digest": {"algorithm": "sha256", "canonicalization": "json-sort-keys-v1", "value": "b37143845cf8fd52d68182e3b64a9a443d1d3f073409e18a238c09cb93e6bc92"}
+    "id": "sharescore.records.zenodo",
+    "version": "2.0.0",
+    "snapshot_scope": "rich-reharvest-2026-07-15",
+    "source_schema": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/rich-reharvest-mapping-fixture-v1.json",
+      "sha256": "1154432fc57edf9da8705cdf79bf5f549105d3fd7a0399e526f4ed1f461fc03e"
+    },
+    "fixture": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+      "sha256": "a4088d17265fce45fad0a1bd10e7c0ee9327278057aedbde534f6abe7bd726bb"
+    },
+    "mapping_digest": {
+      "algorithm": "sha256",
+      "canonicalization": "json-sort-keys-v1",
+      "value": "17bbc9b2deb94efe1f43af6215b7e277ad1651724ef42c9664a1b75607c2f669"
+    }
   },
-  "metadata": {"created_on": "2026-07-14", "updated_on": "2026-07-14", "maintainer": "ConductScience Foundation SHARE registry maintainers", "notes": ["This community assessment is bound to the frozen normalized records snapshot and is not repository attestation.", "The frozen snapshot retains description, access, license, funding presence, and legacy versioning booleans; version support remains excluded until source-native version identity is retained."]},
-  "attestation": {"status": "not_requested", "method": null, "evidence_url": null, "attested_at": null},
+  "metadata": {
+    "created_on": "2026-07-14",
+    "updated_on": "2026-07-16",
+    "maintainer": "ConductScience Foundation SHARE registry maintainers",
+    "notes": [
+      "This community assessment is bound to the production-keyed rich re-harvest for ShareScore score release 0.3.0; it is not repository attestation.",
+      "The executable mapping is pinned to share-implementation commit 6d34d989ea34904ee23c2c244342f2350e6e5d69.",
+      "Every frozen production record ID has a native membership match.",
+      "Repository capability and per-record terminal state are separate: a missing native membership never fabricates evidence or lowers the audited capability ceiling.",
+      "R1-R5 remain unsupported in 0.3.0 and are reserved for the separately versioned 0.4.0 file-evidence release."
+    ]
+  },
+  "attestation": {
+    "status": "not_requested",
+    "method": null,
+    "evidence_url": null,
+    "attested_at": null
+  },
   "signals": {
-    "S1": {"supported": false, "support_status": "not_evaluable", "provenance": "depositor", "field": "description", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "No dedicated geographic or spatial-coverage field is retained."}], "notes": null},
-    "S2": {"supported": false, "support_status": "not_evaluable", "provenance": "mixed", "field": "pub_date", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "Publication date does not establish collection dates or temporal coverage."}], "notes": null},
-    "S3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "Contributor roles are not retained."}], "notes": null},
-    "S4": {"supported": false, "support_status": "not_evaluable", "provenance": "depositor", "field": "keywords", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "Keywords are retained without controlled-vocabulary identity."}], "notes": "Free keywords do not qualify."},
-    "S5": {"supported": false, "support_status": "not_evaluable", "provenance": "depositor", "field": "description", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "No dedicated ethics, consent, or sensitivity field is retained."}], "notes": null},
-    "H1": {"supported": false, "support_status": "not_evaluable", "provenance": "depositor", "field": "description", "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "The general description does not isolate methods or protocols."}], "notes": null},
-    "H2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "Contributor persistent identifiers are not retained."}], "notes": null},
-    "H3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "Persistent organization identifiers are not retained."}], "notes": null},
-    "H4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "Structured bibliographic references and method links are not retained."}], "notes": "citation_count is an unscored outcome."},
-    "H5": {"supported": true, "support_status": "supported", "provenance": "depositor", "field": "description", "rule": "description.substantive.v1", "evidence": [{"kind": "repository_policy", "url": "https://help.zenodo.org/docs/deposit/describe-records/", "summary": "Zenodo's official record-description guide documents depositor-supplied descriptions."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "The frozen projection retains description and demonstrates that short text can fail the record-level threshold."}], "notes": null},
-    "A1": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "access_right", "rule": "access.declared.v1", "evidence": [{"kind": "api_documentation", "url": "https://developers.zenodo.org/", "summary": "Zenodo's official API documents record access metadata."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "The frozen record retains access_right."}], "notes": null},
-    "A2": {"supported": true, "support_status": "supported", "provenance": "depositor", "field": "license_tag", "rule": "license.recognized.v1", "evidence": [{"kind": "api_documentation", "url": "https://developers.zenodo.org/", "summary": "Zenodo's official API documents machine-readable license metadata."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "The frozen projection retains cc-by-4.0."}], "notes": null},
-    "A3": {"supported": true, "support_status": "supported", "provenance": "depositor", "field": "license_tag", "rule": "license.open-data.v1", "evidence": [{"kind": "repository_policy", "url": "https://help.zenodo.org/docs/deposit/describe-records/", "summary": "Zenodo's official guide documents license selection when describing a record."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "The retained cc-by-4.0 identifier is machine-classifiable as open."}], "notes": null},
-    "A4": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "access_right", "rule": "embargo.inactive.v1", "evidence": [{"kind": "api_documentation", "url": "https://developers.zenodo.org/", "summary": "Zenodo's official API exposes access state and embargo metadata."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "The frozen record declares open access and no embargo date."}], "notes": null},
-    "A5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "Depositor file formats were not retained in the normalized record."}], "notes": null},
-    "R1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "Documentation filenames were not retained."}], "notes": null},
-    "R2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "Source-code and notebook filenames were not retained."}], "notes": null},
-    "R3": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "Depositor-authored package inventory filenames were not retained."}], "notes": null},
-    "R4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "A depositor-visible file manifest was not retained."}], "notes": null},
-    "R5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "Depositor-visible filenames were not retained."}], "notes": null},
-    "E1": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "Related-publication links are not retained."}], "notes": "citation_count is an unscored outcome."},
-    "E2": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "Related data, software, and code links are not retained."}], "notes": null},
-    "E3": {"supported": true, "support_status": "supported", "provenance": "mixed", "field": "funder_id", "rule": "funding.present.v1", "evidence": [{"kind": "repository_policy", "url": "https://help.zenodo.org/docs/deposit/describe-records/", "summary": "Zenodo's official description guide documents funding and award metadata."}, {"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "The frozen normalized schema retains funding presence; this fixture's false value earns no record point."}], "notes": null},
-    "E4": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "versioning_available is a legacy boolean without retained source-native version identity or history relationship."}], "notes": "Zenodo's native version relations can be added through raw enrichment later."},
-    "E5": {"supported": false, "support_status": "unsupported", "provenance": "unverified", "field": null, "rule": null, "evidence": [{"kind": "source_fixture", "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/fixtures/v2.0.0-beta.1/zenodo.json", "summary": "Documented community-standard compliance is not retained."}], "notes": null}
+    "S1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "locations",
+      "rule": "rich.zenodo.locations-observed.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://developers.zenodo.org/",
+          "summary": "The official repository interface documents the native metadata harvested into locations."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps locations to S1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The registry capability projection binds S1 to locations for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "S2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "dates",
+      "rule": "rich.zenodo.dates-observed.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://developers.zenodo.org/",
+          "summary": "The official repository interface documents the native metadata harvested into dates."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps dates to S2 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The registry capability projection binds S2 to dates for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "S3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "authors",
+      "rule": "rich.zenodo.authors-observed.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://developers.zenodo.org/",
+          "summary": "The official repository interface documents the native metadata harvested into authors."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps authors to S3 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The registry capability projection binds S3 to authors for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "S4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "keywords",
+      "rule": "rich.zenodo.keywords-observed.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://developers.zenodo.org/",
+          "summary": "The official repository interface documents the native metadata harvested into keywords."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps keywords to S4 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The registry capability projection binds S4 to keywords for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "S5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves S5 unsupported under the audited zenodo captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The frozen capability projection assigns S5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "method",
+      "rule": "rich.zenodo.method-observed.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://developers.zenodo.org/",
+          "summary": "The official repository interface documents the native metadata harvested into method."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps method to H1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The registry capability projection binds H1 to method for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "H2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves H2 unsupported under the audited zenodo captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The frozen capability projection assigns H2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves H3 unsupported under the audited zenodo captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The frozen capability projection assigns H3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "H4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "reference",
+      "rule": "rich.zenodo.references-observed.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://developers.zenodo.org/",
+          "summary": "The official repository interface documents the native metadata harvested into reference."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps reference to H4 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The registry capability projection binds H4 to reference for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "H5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "description",
+      "rule": "rich.zenodo.description-observed.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://developers.zenodo.org/",
+          "summary": "The official repository interface documents the native metadata harvested into description."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps description to H5 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The registry capability projection binds H5 to description for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "A1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "access_right",
+      "rule": "rich.zenodo.access-observed.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://developers.zenodo.org/",
+          "summary": "The official repository interface documents the native metadata harvested into access_right."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps access_right to A1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The registry capability projection binds A1 to access_right for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "A2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "license_id",
+      "rule": "rich.zenodo.license-stated.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://developers.zenodo.org/",
+          "summary": "The official repository interface documents the native metadata harvested into license_id."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps license_id to A2 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The registry capability projection binds A2 to license_id for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "A3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "license_id",
+      "rule": "rich.zenodo.license-stated.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://developers.zenodo.org/",
+          "summary": "The official repository interface documents the native metadata harvested into license_id."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps license_id to A3 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The registry capability projection binds A3 to license_id for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "A4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves A4 unsupported under the audited zenodo captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The frozen capability projection assigns A4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "A5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves A5 unsupported under the audited zenodo captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The frozen capability projection assigns A5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    },
+    "R1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R1 unsupported under the audited zenodo captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The frozen capability projection assigns R1 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R2 unsupported under the audited zenodo captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The frozen capability projection assigns R2 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R3 unsupported under the audited zenodo captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The frozen capability projection assigns R3 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R4 unsupported under the audited zenodo captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The frozen capability projection assigns R4 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "R5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves R5 unsupported under the audited zenodo captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The frozen capability projection assigns R5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "Reusability signals are deliberately deferred to score release 0.4.0."
+    },
+    "E1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "related_identifiers",
+      "rule": "rich.zenodo.related-identifiers-observed.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://developers.zenodo.org/",
+          "summary": "The official repository interface documents the native metadata harvested into related_identifiers."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps related_identifiers to E1 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The registry capability projection binds E1 to related_identifiers for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "E2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "related_identifiers|supplement_tie",
+      "rule": "rich.zenodo.related-or-supplement-observed.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://developers.zenodo.org/",
+          "summary": "The official repository interface documents the native metadata harvested into related_identifiers|supplement_tie."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps related_identifiers|supplement_tie to E2 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The registry capability projection binds E2 to related_identifiers|supplement_tie for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "E3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "grants",
+      "rule": "rich.zenodo.grants-observed.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://developers.zenodo.org/",
+          "summary": "The official repository interface documents the native metadata harvested into grants."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps grants to E3 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The registry capability projection binds E3 to grants for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "E4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "version",
+      "rule": "rich.zenodo.version-observed.v1",
+      "evidence": [
+        {
+          "kind": "api_documentation",
+          "url": "https://developers.zenodo.org/",
+          "summary": "The official repository interface documents the native metadata harvested into version."
+        },
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+          "summary": "The commit-pinned production scorer maps version to E4 with the declared terminal-state semantics."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The registry capability projection binds E4 to version for the frozen rich re-harvest."
+        }
+      ],
+      "notes": "Record-level missing and observed-absence semantics follow the commit-pinned scorer."
+    },
+    "E5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+          "summary": "The commit-pinned production mapping leaves E5 unsupported under the audited zenodo captured set."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/fixtures/v2.0.0-beta.1/zenodo.json",
+          "summary": "The frozen capability projection assigns E5 the unsupported terminal mapping."
+        }
+      ],
+      "notes": "This signal is outside the audited native supported set."
+    }
   },
-  "ceiling": {"denominator": 25, "points_per_signal": 4, "supported_signal_ids": ["H5", "A1", "A2", "A3", "A4", "E3"], "supported_signal_count": 6, "max_possible_score": 24, "calculation": "supported_signal_count * 4", "verified": true}
+  "ceiling": {
+    "denominator": 25,
+    "points_per_signal": 4,
+    "supported_signal_ids": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "H1",
+      "H4",
+      "H5",
+      "A1",
+      "A2",
+      "A3",
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "supported_signal_count": 14,
+    "max_possible_score": 56,
+    "calculation": "supported_signal_count * 4",
+    "verified": true
+  }
 }

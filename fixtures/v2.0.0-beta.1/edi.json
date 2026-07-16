@@ -1,10 +1,156 @@
 {
-  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.3.0/schema/normalized-record-v1.json",
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.5.0/schema/rich-reharvest-mapping-fixture-v1.json",
+  "fixture_version": "1.0.0",
+  "fixture_kind": "audited-repository-capability-projection",
+  "source_kind": "rich re-harvest",
+  "source_snapshot_ref": "sharescore-rich-reharvest-20260715",
+  "score_release": "0.3.0",
+  "rubric_version": "2.0.0-beta.1",
   "repository": "edi",
-  "id": "edi-cos-spu.10.1",
-  "doi": "10.6073/pasta/9f0f6d9ac6d818e6774cbbad7964c1b7",
-  "access_right": "open",
-  "license_tag": "CC (other)",
-  "embargo_date": null,
-  "funder_id": false
+  "database_label": "edi",
+  "production_record_count": 46710,
+  "record_id_key": "production records.id",
+  "snapshot_present": true,
+  "captured_signal_ids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "A1",
+    "A2",
+    "A3",
+    "A5",
+    "E2",
+    "E3",
+    "E4"
+  ],
+  "not_evaluable_signal_ids": [],
+  "unsupported_signal_ids": [
+    "A4",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "E1",
+    "E5"
+  ],
+  "fields": {
+    "S1": {
+      "signals": [
+        "S1"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "S2": {
+      "signals": [
+        "S2"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "S3": {
+      "signals": [
+        "S3"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "S4": {
+      "signals": [
+        "S4"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "S5": {
+      "signals": [
+        "S5"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "H1": {
+      "signals": [
+        "H1"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "H2": {
+      "signals": [
+        "H2"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "H3": {
+      "signals": [
+        "H3"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "H4": {
+      "signals": [
+        "H4"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "H5": {
+      "signals": [
+        "H5"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "A1": {
+      "signals": [
+        "A1"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "A2": {
+      "signals": [
+        "A2"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "A3": {
+      "signals": [
+        "A3"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "A5": {
+      "signals": [
+        "A5"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "E2": {
+      "signals": [
+        "E2"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "E3": {
+      "signals": [
+        "E3"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    },
+    "E4": {
+      "signals": [
+        "E4"
+      ],
+      "evaluation_semantics": "audited-binary-presence-or-absence"
+    }
+  },
+  "membership_missing_record_count": 0,
+  "membership_missing_terminal_state": "unsupported",
+  "provenance": {
+    "implementation_commit": "6d34d989ea34904ee23c2c244342f2350e6e5d69",
+    "scorer_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/scoring/tier1_score.py",
+    "supported_sets_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json",
+    "capability_evidence_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/6d34d989ea34904ee23c2c244342f2350e6e5d69/docs/plans/tier1/tier1-pledge-supported-sets.json"
+  }
 }
