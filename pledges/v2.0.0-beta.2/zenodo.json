@@ -1,0 +1,1005 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/schema/pledge-v2.0.0-beta.2.json",
+  "pledge_version": "2.0.0-beta.2",
+  "status": "community_assessed",
+  "contract": {
+    "rubric_version": "2.0.0-beta.2",
+    "rubric_status": "validated_candidate",
+    "manifest_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/share-rubric-2.0.0-beta.2.json",
+    "semantic_contract_sha256": "18a7ad85ce8e31cee4d5a9d1b8149bb3a41eea6c82e60eb3cf9cc5a0cd156779",
+    "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012",
+    "interpretability_map": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/share2-interpretability-map-1.0.0.json",
+      "sha256": "0d707e6edcb808a69c0c5a4389cfd5fa4b677042804fdb8235d1651ee4b5a88d"
+    },
+    "policy_contract": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/rich-reharvest-policies-2.0.0.json",
+      "sha256": "488e348d68c8025b903a0c1e52a0fbbb0ebffbe19cb741d9e7b47805755f199f"
+    }
+  },
+  "repository": {
+    "id": "zenodo",
+    "name": "Zenodo",
+    "url": "https://zenodo.org/",
+    "operator": "CERN",
+    "api": {
+      "base_url": "https://zenodo.org/api/records",
+      "documentation_url": "https://developers.zenodo.org/"
+    }
+  },
+  "adapter": {
+    "id": "sharescore.records.zenodo",
+    "version": "0.6.0",
+    "snapshot_scope": "sharescore-production-snapshot-20260714",
+    "source_profile": "zenodo-records-projection-v1",
+    "scorer_profile": "medium-broad-raw-fields-v1",
+    "policy_contract": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/rich-reharvest-policies-2.0.0.json",
+      "sha256": "488e348d68c8025b903a0c1e52a0fbbb0ebffbe19cb741d9e7b47805755f199f"
+    },
+    "interpretability_map": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/share2-interpretability-map-1.0.0.json",
+      "sha256": "0d707e6edcb808a69c0c5a4389cfd5fa4b677042804fdb8235d1651ee4b5a88d"
+    },
+    "evidence_schema": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share-score-evidence-1.0.0.json",
+      "sha256": "81f2a93d9326e7727f5e287d4097dfb8b6ccda1fc718a7e8bfe88e8b9b99325c"
+    },
+    "fixture": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+      "sha256": "54b6b20d6449403ae398db4850935603f9f5e66600749edd3031ab06ac29d5eb"
+    },
+    "mapping_digest": {
+      "algorithm": "sha256",
+      "canonicalization": "json-sort-keys-v1",
+      "value": "41373687376689fb3b626845d5a06c164c6e7cc0a063ed847db6b70cd78666c8"
+    }
+  },
+  "metadata": {
+    "created_on": "2026-07-14",
+    "updated_on": "2026-07-17",
+    "maintainer": "ConductScience Foundation SHARE registry maintainers",
+    "notes": [
+      "This community assessment is bound to SHARE 2.0 beta.2 medium-broad compatibility mapping; it is not repository attestation.",
+      "The executable policy is pinned to share-implementation commit 265c49d3a9d6a991a78b219fe482b0b4c0448e29.",
+      "Supported signals identify approved evidence form IDs from the beta.2 interpretability map.",
+      "Record-level positive scoring still requires a sidecar evidence receipt for the matched form.",
+      "Outcome fields such as views, downloads, citations, derivatives, and mentions remain unscored."
+    ]
+  },
+  "attestation": {
+    "status": "not_requested",
+    "method": null,
+    "evidence_url": null,
+    "attested_at": null
+  },
+  "signals": {
+    "S1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "locations",
+      "rule": "geographic-equivalence-v1",
+      "form_ids": [
+        "S1.coordinates",
+        "S1.coverage-text",
+        "S1.place",
+        "S1.spatial-keyword"
+      ],
+      "field_forms": {
+        "locations": [
+          "S1.coordinates",
+          "S1.place",
+          "S1.spatial-keyword",
+          "S1.coverage-text"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps S1 to native field locations for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the S1 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "S2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "dates",
+      "rule": "temporal-coverage-v1",
+      "form_ids": [
+        "S2.collection-period",
+        "S2.coverage-text",
+        "S2.study-period",
+        "S2.temporal-range"
+      ],
+      "field_forms": {
+        "dates": [
+          "S2.temporal-range",
+          "S2.collection-period",
+          "S2.study-period",
+          "S2.coverage-text"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps S2 to native field dates for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the S2 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "S3": {
+      "supported": false,
+      "support_status": "not_evaluable",
+      "provenance": "system",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns S3 to not_evaluable for zenodo."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records S3 as not_evaluable for this repository."
+        }
+      ],
+      "notes": "The adapter captures a source surface but the SHARE concept is not evaluable for this repository."
+    },
+    "S4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "keywords",
+      "rule": "subject-classification-v1",
+      "form_ids": [
+        "S4.keyword-tag"
+      ],
+      "field_forms": {
+        "keywords": [
+          "S4.keyword-tag"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps S4 to native field keywords for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the S4 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "S5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns S5 to unsupported for zenodo."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records S5 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "method",
+      "rule": "methods-documentation-v1",
+      "form_ids": [
+        "H1.methodology-field",
+        "H1.methods-section"
+      ],
+      "field_forms": {
+        "method": [
+          "H1.methods-section",
+          "H1.methodology-field"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps H1 to native field method for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the H1 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "H2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns H2 to unsupported for zenodo."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records H2 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns H3 to unsupported for zenodo."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records H3 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "reference",
+      "rule": "bibliographic-references-v1",
+      "form_ids": [
+        "H4.citation-relation",
+        "H4.reference-list"
+      ],
+      "field_forms": {
+        "reference": [
+          "H4.reference-list",
+          "H4.citation-relation"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps H4 to native field reference for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the H4 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "H5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "description",
+      "rule": "substantive-description-v1",
+      "form_ids": [
+        "H5.substantive-description"
+      ],
+      "field_forms": {
+        "description": [
+          "H5.substantive-description"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps H5 to native field description for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the H5 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "A1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "access_right",
+      "rule": "open-access-state-v1",
+      "form_ids": [
+        "A1.open-access-field"
+      ],
+      "field_forms": {
+        "access_right": [
+          "A1.open-access-field"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps A1 to native field access_right for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the A1 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "A2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "license_id",
+      "rule": "license-clarity-v1",
+      "form_ids": [
+        "A2.license-name",
+        "A2.license-url",
+        "A2.normalized-rights",
+        "A2.spdx"
+      ],
+      "field_forms": {
+        "license_id": [
+          "A2.spdx",
+          "A2.license-name",
+          "A2.license-url",
+          "A2.normalized-rights"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps A2 to native field license_id for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the A2 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "A3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "license_id",
+      "rule": "license-permissiveness-v1",
+      "form_ids": [
+        "A3.cc-by",
+        "A3.cc0",
+        "A3.osi-license",
+        "A3.other-open-reuse-license",
+        "A3.public-domain"
+      ],
+      "field_forms": {
+        "license_id": [
+          "A3.cc0",
+          "A3.cc-by",
+          "A3.osi-license",
+          "A3.public-domain",
+          "A3.other-open-reuse-license"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps A3 to native field license_id for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the A3 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "A4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "access_right",
+      "rule": "inactive-embargo-v1",
+      "form_ids": [
+        "A4.available-now"
+      ],
+      "field_forms": {
+        "access_right": [
+          "A4.available-now"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps A4 to native field access_right for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the A4 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "A5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "files",
+      "rule": "open-data-format-v1",
+      "form_ids": [
+        "A5.open-data-file"
+      ],
+      "field_forms": {
+        "files": [
+          "A5.open-data-file"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps A5 to native field files for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the A5 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "R1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "files",
+      "rule": "documentation-artifact-v1",
+      "form_ids": [
+        "R1.codebook",
+        "R1.data-dictionary",
+        "R1.docs-folder",
+        "R1.documentation-file",
+        "R1.protocol-file",
+        "R1.readme",
+        "R1.user-guide"
+      ],
+      "field_forms": {
+        "files": [
+          "R1.readme",
+          "R1.documentation-file",
+          "R1.docs-folder",
+          "R1.data-dictionary",
+          "R1.codebook",
+          "R1.user-guide",
+          "R1.protocol-file"
+        ]
+      },
+      "source_completeness": "partial",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps R1 to native field files for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the R1 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "R2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "files",
+      "rule": "analysis-code-v1",
+      "form_ids": [
+        "R2.code-file",
+        "R2.code-folder"
+      ],
+      "field_forms": {
+        "files": [
+          "R2.code-file",
+          "R2.code-folder"
+        ]
+      },
+      "source_completeness": "partial",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps R2 to native field files for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the R2 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "R3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "files",
+      "rule": "package-manifest-v1",
+      "form_ids": [
+        "R3.container-file",
+        "R3.environment-file",
+        "R3.package-manifest",
+        "R3.python-project",
+        "R3.requirements-file"
+      ],
+      "field_forms": {
+        "files": [
+          "R3.requirements-file",
+          "R3.environment-file",
+          "R3.container-file",
+          "R3.package-manifest",
+          "R3.python-project"
+        ]
+      },
+      "source_completeness": "partial",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps R3 to native field files for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the R3 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "R4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "files",
+      "rule": "transparent-packaging-v1",
+      "form_ids": [
+        "R4.archive-member-listing",
+        "R4.individual-file-list"
+      ],
+      "field_forms": {
+        "files": [
+          "R4.individual-file-list",
+          "R4.archive-member-listing"
+        ]
+      },
+      "source_completeness": "partial",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps R4 to native field files for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the R4 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "R5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "files",
+      "rule": "meaningful-filename-v1",
+      "form_ids": [
+        "R5.meaningful-filename"
+      ],
+      "field_forms": {
+        "files": [
+          "R5.meaningful-filename"
+        ]
+      },
+      "source_completeness": "partial",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps R5 to native field files for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the R5 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "E1": {
+      "supported": false,
+      "support_status": "not_evaluable",
+      "provenance": "system",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E1 to not_evaluable for zenodo."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records E1 as not_evaluable for this repository."
+        }
+      ],
+      "notes": "The adapter captures a source surface but the SHARE concept is not evaluable for this repository."
+    },
+    "E2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "supplement_tie",
+      "rule": "related-data-v1",
+      "form_ids": [
+        "E2.data-relation"
+      ],
+      "field_forms": {
+        "supplement_tie": [
+          "E2.data-relation"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps E2 to native field supplement_tie for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the E2 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "E3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "grants",
+      "rule": "funding-information-v1",
+      "form_ids": [
+        "E3.funder-name",
+        "E3.funder-pid",
+        "E3.funding-statement",
+        "E3.grant-award"
+      ],
+      "field_forms": {
+        "grants": [
+          "E3.funder-name",
+          "E3.grant-award",
+          "E3.funding-statement",
+          "E3.funder-pid"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps E3 to native field grants for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the E3 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "E4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "version",
+      "rule": "version-tracking-v1",
+      "form_ids": [
+        "E4.revision-history",
+        "E4.version-field",
+        "E4.versioned-doi"
+      ],
+      "field_forms": {
+        "version": [
+          "E4.version-field",
+          "E4.versioned-doi",
+          "E4.revision-history"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps E4 to native field version for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records the E4 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "E5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E5 to unsupported for zenodo."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/zenodo.json",
+          "summary": "The generated beta.2 fixture records E5 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    }
+  },
+  "ceiling": {
+    "denominator": 25,
+    "points_per_signal": 4,
+    "supported_signal_ids": [
+      "S1",
+      "S2",
+      "S4",
+      "H1",
+      "H4",
+      "H5",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "supported_signal_count": 19,
+    "max_possible_score": 76,
+    "calculation": "supported_signal_count * 4",
+    "verified": true
+  }
+}

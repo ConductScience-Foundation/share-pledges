@@ -1,0 +1,712 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/schema/pledge-v2.0.0-beta.2.json",
+  "pledge_version": "2.0.0-beta.2",
+  "status": "community_assessed",
+  "contract": {
+    "rubric_version": "2.0.0-beta.2",
+    "rubric_status": "validated_candidate",
+    "manifest_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/share-rubric-2.0.0-beta.2.json",
+    "semantic_contract_sha256": "18a7ad85ce8e31cee4d5a9d1b8149bb3a41eea6c82e60eb3cf9cc5a0cd156779",
+    "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012",
+    "interpretability_map": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/share2-interpretability-map-1.0.0.json",
+      "sha256": "0d707e6edcb808a69c0c5a4389cfd5fa4b677042804fdb8235d1651ee4b5a88d"
+    },
+    "policy_contract": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/rich-reharvest-policies-2.0.0.json",
+      "sha256": "488e348d68c8025b903a0c1e52a0fbbb0ebffbe19cb741d9e7b47805755f199f"
+    }
+  },
+  "repository": {
+    "id": "figshare",
+    "name": "Figshare",
+    "url": "https://figshare.com/",
+    "operator": "Digital Science",
+    "api": {
+      "base_url": "https://api.figshare.com/v2/",
+      "documentation_url": "https://docs.figshare.com/"
+    }
+  },
+  "adapter": {
+    "id": "sharescore.records.figshare",
+    "version": "0.6.0",
+    "snapshot_scope": "sharescore-production-snapshot-20260714",
+    "source_profile": "repository-unsupported-v2",
+    "scorer_profile": "repository-unsupported-v2",
+    "policy_contract": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/rich-reharvest-policies-2.0.0.json",
+      "sha256": "488e348d68c8025b903a0c1e52a0fbbb0ebffbe19cb741d9e7b47805755f199f"
+    },
+    "interpretability_map": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/share2-interpretability-map-1.0.0.json",
+      "sha256": "0d707e6edcb808a69c0c5a4389cfd5fa4b677042804fdb8235d1651ee4b5a88d"
+    },
+    "evidence_schema": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share-score-evidence-1.0.0.json",
+      "sha256": "81f2a93d9326e7727f5e287d4097dfb8b6ccda1fc718a7e8bfe88e8b9b99325c"
+    },
+    "fixture": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+      "sha256": "124d58dabaf9ba5de159b20d006703be87d1b4e1b52b8a7061238ca08bb30527"
+    },
+    "mapping_digest": {
+      "algorithm": "sha256",
+      "canonicalization": "json-sort-keys-v1",
+      "value": "c3ead73ff5f901446882162e558caeec1475158904a18683935c6b0af0af599b"
+    }
+  },
+  "metadata": {
+    "created_on": "2026-07-14",
+    "updated_on": "2026-07-17",
+    "maintainer": "ConductScience Foundation SHARE registry maintainers",
+    "notes": [
+      "This community assessment is bound to SHARE 2.0 beta.2 medium-broad compatibility mapping; it is not repository attestation.",
+      "The executable policy is pinned to share-implementation commit 265c49d3a9d6a991a78b219fe482b0b4c0448e29.",
+      "Supported signals identify approved evidence form IDs from the beta.2 interpretability map.",
+      "Record-level positive scoring still requires a sidecar evidence receipt for the matched form.",
+      "Outcome fields such as views, downloads, citations, derivatives, and mentions remain unscored."
+    ]
+  },
+  "attestation": {
+    "status": "not_requested",
+    "method": null,
+    "evidence_url": null,
+    "attested_at": null
+  },
+  "signals": {
+    "S1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns S1 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records S1 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "S2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns S2 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records S2 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "S3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns S3 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records S3 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "S4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns S4 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records S4 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "S5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns S5 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records S5 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns H1 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records H1 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns H2 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records H2 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns H3 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records H3 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns H4 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records H4 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns H5 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records H5 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "A1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns A1 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records A1 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "A2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns A2 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records A2 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "A3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns A3 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records A3 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "A4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns A4 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records A4 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "A5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns A5 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records A5 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "R1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unsupported",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns R1 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records R1 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "R2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unsupported",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns R2 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records R2 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "R3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unsupported",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns R3 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records R3 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "R4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unsupported",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns R4 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records R4 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "R5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unsupported",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns R5 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records R5 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "E1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E1 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records E1 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "E2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E2 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records E2 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "E3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E3 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records E3 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "E4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E4 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records E4 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "E5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unavailable",
+      "decision_input": "none",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E5 to unsupported for figshare."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/figshare.json",
+          "summary": "The generated beta.2 fixture records E5 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    }
+  },
+  "ceiling": {
+    "denominator": 25,
+    "points_per_signal": 4,
+    "supported_signal_ids": [],
+    "supported_signal_count": 0,
+    "max_possible_score": 0,
+    "calculation": "supported_signal_count * 4",
+    "verified": true
+  }
+}

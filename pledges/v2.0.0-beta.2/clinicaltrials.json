@@ -1,0 +1,879 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/schema/pledge-v2.0.0-beta.2.json",
+  "pledge_version": "2.0.0-beta.2",
+  "status": "community_assessed",
+  "contract": {
+    "rubric_version": "2.0.0-beta.2",
+    "rubric_status": "validated_candidate",
+    "manifest_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/share-rubric-2.0.0-beta.2.json",
+    "semantic_contract_sha256": "18a7ad85ce8e31cee4d5a9d1b8149bb3a41eea6c82e60eb3cf9cc5a0cd156779",
+    "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012",
+    "interpretability_map": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/share2-interpretability-map-1.0.0.json",
+      "sha256": "0d707e6edcb808a69c0c5a4389cfd5fa4b677042804fdb8235d1651ee4b5a88d"
+    },
+    "policy_contract": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/rich-reharvest-policies-2.0.0.json",
+      "sha256": "488e348d68c8025b903a0c1e52a0fbbb0ebffbe19cb741d9e7b47805755f199f"
+    }
+  },
+  "repository": {
+    "id": "clinicaltrials",
+    "name": "ClinicalTrials.gov",
+    "url": "https://clinicaltrials.gov/",
+    "operator": "U.S. National Library of Medicine",
+    "api": {
+      "base_url": "https://clinicaltrials.gov/api/v2/",
+      "documentation_url": "https://clinicaltrials.gov/data-api/about-api/study-data-structure"
+    }
+  },
+  "adapter": {
+    "id": "sharescore.records.clinicaltrials",
+    "version": "0.6.0",
+    "snapshot_scope": "sharescore-production-snapshot-20260714",
+    "source_profile": "clinicaltrials-v2-study-projection-v1",
+    "scorer_profile": "medium-broad-raw-fields-v1",
+    "policy_contract": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/rich-reharvest-policies-2.0.0.json",
+      "sha256": "488e348d68c8025b903a0c1e52a0fbbb0ebffbe19cb741d9e7b47805755f199f"
+    },
+    "interpretability_map": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/share2-interpretability-map-1.0.0.json",
+      "sha256": "0d707e6edcb808a69c0c5a4389cfd5fa4b677042804fdb8235d1651ee4b5a88d"
+    },
+    "evidence_schema": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share-score-evidence-1.0.0.json",
+      "sha256": "81f2a93d9326e7727f5e287d4097dfb8b6ccda1fc718a7e8bfe88e8b9b99325c"
+    },
+    "fixture": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+      "sha256": "fa2f28b02a876f53b323ac0c7fd0b429581c54104f31af15cd680146eae7b001"
+    },
+    "mapping_digest": {
+      "algorithm": "sha256",
+      "canonicalization": "json-sort-keys-v1",
+      "value": "5805e16fd1ea49149e046ae4c935e1ea46c3d4851b81c7cedd9ae2ad029c429a"
+    }
+  },
+  "metadata": {
+    "created_on": "2026-07-14",
+    "updated_on": "2026-07-17",
+    "maintainer": "ConductScience Foundation SHARE registry maintainers",
+    "notes": [
+      "This community assessment is bound to SHARE 2.0 beta.2 medium-broad compatibility mapping; it is not repository attestation.",
+      "The executable policy is pinned to share-implementation commit 265c49d3a9d6a991a78b219fe482b0b4c0448e29.",
+      "Supported signals identify approved evidence form IDs from the beta.2 interpretability map.",
+      "Record-level positive scoring still requires a sidecar evidence receipt for the matched form.",
+      "Outcome fields such as views, downloads, citations, derivatives, and mentions remain unscored."
+    ]
+  },
+  "attestation": {
+    "status": "not_requested",
+    "method": null,
+    "evidence_url": null,
+    "attested_at": null
+  },
+  "signals": {
+    "S1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "geographic",
+      "rule": "geographic-equivalence-v1",
+      "form_ids": [
+        "S1.coordinates",
+        "S1.coverage-text",
+        "S1.place",
+        "S1.spatial-keyword"
+      ],
+      "field_forms": {
+        "geographic": [
+          "S1.coordinates",
+          "S1.place",
+          "S1.spatial-keyword",
+          "S1.coverage-text"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps S1 to native field geographic for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records the S1 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "S2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "temporal",
+      "rule": "temporal-coverage-v1",
+      "form_ids": [
+        "S2.collection-period",
+        "S2.coverage-text",
+        "S2.study-period",
+        "S2.temporal-range"
+      ],
+      "field_forms": {
+        "temporal": [
+          "S2.temporal-range",
+          "S2.collection-period",
+          "S2.study-period",
+          "S2.coverage-text"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps S2 to native field temporal for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records the S2 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "S3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns S3 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records S3 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "S4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "subjects",
+      "rule": "subject-classification-v1",
+      "form_ids": [
+        "S4.classification-code",
+        "S4.keyword-tag",
+        "S4.subject"
+      ],
+      "field_forms": {
+        "subjects": [
+          "S4.subject",
+          "S4.keyword-tag",
+          "S4.classification-code"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps S4 to native field subjects for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records the S4 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "S5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "ethics",
+      "rule": "ethical-transparency-v1",
+      "form_ids": [
+        "S5.consent",
+        "S5.data-use-agreement",
+        "S5.ethics-irb",
+        "S5.no-approval-required",
+        "S5.sensitive-data-note"
+      ],
+      "field_forms": {
+        "ethics": [
+          "S5.ethics-irb",
+          "S5.consent",
+          "S5.data-use-agreement",
+          "S5.sensitive-data-note",
+          "S5.no-approval-required"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps S5 to native field ethics for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records the S5 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "H1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "methods",
+      "rule": "methods-documentation-v1",
+      "form_ids": [
+        "H1.linked-protocol",
+        "H1.methodology-field",
+        "H1.methods-section"
+      ],
+      "field_forms": {
+        "methods": [
+          "H1.methods-section",
+          "H1.linked-protocol",
+          "H1.methodology-field"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps H1 to native field methods for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records the H1 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "H2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns H2 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records H2 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns H3 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records H3 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "references",
+      "rule": "bibliographic-references-v1",
+      "form_ids": [
+        "H4.bibliography",
+        "H4.citation-relation",
+        "H4.reference-list"
+      ],
+      "field_forms": {
+        "references": [
+          "H4.reference-list",
+          "H4.citation-relation",
+          "H4.bibliography"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps H4 to native field references for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records the H4 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "H5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "description",
+      "rule": "substantive-description-v1",
+      "form_ids": [
+        "H5.substantive-description"
+      ],
+      "field_forms": {
+        "description": [
+          "H5.substantive-description"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps H5 to native field description for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records the H5 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "A1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "access_status",
+      "rule": "open-access-state-v1",
+      "form_ids": [
+        "A1.data-endpoint",
+        "A1.open-access-field",
+        "A1.open-flag"
+      ],
+      "field_forms": {
+        "access_status": [
+          "A1.open-flag",
+          "A1.data-endpoint",
+          "A1.open-access-field"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps A1 to native field access_status for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records the A1 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "A2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns A2 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records A2 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "A3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns A3 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records A3 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "A4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns A4 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records A4 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "A5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns A5 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records A5 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "R1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unsupported",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns R1 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records R1 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "R2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unsupported",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns R2 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records R2 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "R3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unsupported",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns R3 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records R3 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "R4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unsupported",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns R4 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records R4 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "R5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "unsupported",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns R5 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records R5 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "E1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "related_publication",
+      "rule": "related-publication-v1",
+      "form_ids": [
+        "E1.article-doi",
+        "E1.journal-reference",
+        "E1.publication-relation"
+      ],
+      "field_forms": {
+        "related_publication": [
+          "E1.article-doi",
+          "E1.publication-relation",
+          "E1.journal-reference"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps E1 to native field related_publication for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records the E1 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "E2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E2 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records E2 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "E3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "funding",
+      "rule": "funding-information-v1",
+      "form_ids": [
+        "E3.funder-name",
+        "E3.funder-pid",
+        "E3.funding-statement",
+        "E3.grant-award"
+      ],
+      "field_forms": {
+        "funding": [
+          "E3.funder-name",
+          "E3.grant-award",
+          "E3.funding-statement",
+          "E3.funder-pid"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps E3 to native field funding for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records the E3 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "E4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E4 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records E4 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "E5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E5 to unsupported for clinicaltrials."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
+          "summary": "The generated beta.2 fixture records E5 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    }
+  },
+  "ceiling": {
+    "denominator": 25,
+    "points_per_signal": 4,
+    "supported_signal_ids": [
+      "S1",
+      "S2",
+      "S4",
+      "S5",
+      "H1",
+      "H4",
+      "H5",
+      "A1",
+      "E1",
+      "E3"
+    ],
+    "supported_signal_count": 10,
+    "max_possible_score": 40,
+    "calculation": "supported_signal_count * 4",
+    "verified": true
+  }
+}

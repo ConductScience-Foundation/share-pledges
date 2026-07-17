@@ -1,0 +1,206 @@
+{
+  "registry_version": "0.6.0",
+  "rubric_version": "2.0.0-beta.2",
+  "previous_registry_version": "0.5.0",
+  "previous_rubric_version": "2.0.0-beta.1",
+  "status": "beta2_compatibility_mapped",
+  "as_of": "2026-07-17",
+  "score_release": "0.4.0",
+  "implementation_version": "0.6.0",
+  "implementation_commit": "265c49d3a9d6a991a78b219fe482b0b4c0448e29",
+  "semantic_policy_sha256": "d561b7e0eaa1f31d1ea624334731f6dedb16b5bd0a0a6cb75d2d32388079824f",
+  "interpretability_map": {
+    "name": "share2-interpretability-map",
+    "version": "1.0.0",
+    "semantic_sha256": "e785a36d1bf74da4344850b307b0eb54728636010fe1ae862bab1b8f5109e142"
+  },
+  "baseline": {
+    "kind": "production-record-id-universe",
+    "snapshot_ref": "sharescore-production-snapshot-20260714",
+    "identity_field": "production records.id",
+    "record_count": 76402788,
+    "repository_count": 11,
+    "loader_rekeys_records": false
+  },
+  "summary": {
+    "repository_labels": 11,
+    "supported_signal_instances": 141,
+    "not_evaluable_signal_instances": 8,
+    "unsupported_signal_instances": 126,
+    "outcome_fields_unscored": [
+      "views",
+      "downloads",
+      "citations",
+      "derivatives",
+      "mentions"
+    ]
+  },
+  "repositories": [
+    {
+      "repository": "openaire",
+      "database_label": "openaire",
+      "eligible_record_count": 73442068,
+      "v2_pledge": "pledges/v2.0.0-beta.2/openaire.json",
+      "v2_fixture": "fixtures/v2.0.0-beta.2/openaire.json",
+      "supported_signal_count": 5,
+      "support_ceiling": 20,
+      "not_evaluable_signals": [
+        "S1",
+        "S3",
+        "H5",
+        "E4"
+      ],
+      "unsupported_signal_count": 16,
+      "source_profile": "openaire-graph-projection-v1",
+      "scorer_profile": "medium-broad-raw-fields-v1",
+      "evidence_harvested": true
+    },
+    {
+      "repository": "zenodo",
+      "database_label": "zenodo",
+      "eligible_record_count": 1287450,
+      "v2_pledge": "pledges/v2.0.0-beta.2/zenodo.json",
+      "v2_fixture": "fixtures/v2.0.0-beta.2/zenodo.json",
+      "supported_signal_count": 19,
+      "support_ceiling": 76,
+      "not_evaluable_signals": [
+        "S3",
+        "E1"
+      ],
+      "unsupported_signal_count": 4,
+      "source_profile": "zenodo-records-projection-v1",
+      "scorer_profile": "medium-broad-raw-fields-v1",
+      "evidence_harvested": true
+    },
+    {
+      "repository": "sra",
+      "database_label": "sra",
+      "eligible_record_count": 644492,
+      "v2_pledge": "pledges/v2.0.0-beta.2/sra.json",
+      "v2_fixture": "fixtures/v2.0.0-beta.2/sra.json",
+      "supported_signal_count": 7,
+      "support_ceiling": 28,
+      "not_evaluable_signals": [],
+      "unsupported_signal_count": 18,
+      "source_profile": "ncbi-bioproject-projection-v1",
+      "scorer_profile": "medium-broad-raw-fields-v1",
+      "evidence_harvested": true
+    },
+    {
+      "repository": "clinicaltrials",
+      "database_label": "ClinicalTrials.gov",
+      "eligible_record_count": 570636,
+      "v2_pledge": "pledges/v2.0.0-beta.2/clinicaltrials.json",
+      "v2_fixture": "fixtures/v2.0.0-beta.2/clinicaltrials.json",
+      "supported_signal_count": 10,
+      "support_ceiling": 40,
+      "not_evaluable_signals": [],
+      "unsupported_signal_count": 15,
+      "source_profile": "clinicaltrials-v2-study-projection-v1",
+      "scorer_profile": "medium-broad-raw-fields-v1",
+      "evidence_harvested": true
+    },
+    {
+      "repository": "geo",
+      "database_label": "geo",
+      "eligible_record_count": 273676,
+      "v2_pledge": "pledges/v2.0.0-beta.2/geo.json",
+      "v2_fixture": "fixtures/v2.0.0-beta.2/geo.json",
+      "supported_signal_count": 11,
+      "support_ceiling": 44,
+      "not_evaluable_signals": [
+        "S2"
+      ],
+      "unsupported_signal_count": 13,
+      "source_profile": "ncbi-geo-series-projection-v1",
+      "scorer_profile": "medium-broad-raw-fields-v1",
+      "evidence_harvested": true
+    },
+    {
+      "repository": "dryad",
+      "database_label": "dryad",
+      "eligible_record_count": 108768,
+      "v2_pledge": "pledges/v2.0.0-beta.2/dryad.json",
+      "v2_fixture": "fixtures/v2.0.0-beta.2/dryad.json",
+      "supported_signal_count": 18,
+      "support_ceiling": 72,
+      "not_evaluable_signals": [
+        "S3"
+      ],
+      "unsupported_signal_count": 6,
+      "source_profile": "dryad-v2-dataset-projection-v1",
+      "scorer_profile": "medium-broad-raw-fields-v1",
+      "evidence_harvested": true
+    },
+    {
+      "repository": "edi",
+      "database_label": "edi",
+      "eligible_record_count": 46710,
+      "v2_pledge": "pledges/v2.0.0-beta.2/edi.json",
+      "v2_fixture": "fixtures/v2.0.0-beta.2/edi.json",
+      "supported_signal_count": 22,
+      "support_ceiling": 88,
+      "not_evaluable_signals": [],
+      "unsupported_signal_count": 3,
+      "source_profile": "edi-eml-binary-signal-projection-v1",
+      "scorer_profile": "medium-broad-audited-binary-v1",
+      "evidence_harvested": true
+    },
+    {
+      "repository": "nasa",
+      "database_label": "nasa",
+      "eligible_record_count": 27051,
+      "v2_pledge": "pledges/v2.0.0-beta.2/nasa.json",
+      "v2_fixture": "fixtures/v2.0.0-beta.2/nasa.json",
+      "supported_signal_count": 12,
+      "support_ceiling": 48,
+      "not_evaluable_signals": [],
+      "unsupported_signal_count": 13,
+      "source_profile": "nasa-ckan-package-projection-v1",
+      "scorer_profile": "medium-broad-raw-fields-v1",
+      "evidence_harvested": true
+    },
+    {
+      "repository": "openneuro",
+      "database_label": "OpenNeuro",
+      "eligible_record_count": 1873,
+      "v2_pledge": "pledges/v2.0.0-beta.2/openneuro.json",
+      "v2_fixture": "fixtures/v2.0.0-beta.2/openneuro.json",
+      "supported_signal_count": 17,
+      "support_ceiling": 68,
+      "not_evaluable_signals": [],
+      "unsupported_signal_count": 8,
+      "source_profile": "openneuro-crn-projection-v1",
+      "scorer_profile": "medium-broad-raw-fields-v1",
+      "evidence_harvested": true
+    },
+    {
+      "repository": "figshare",
+      "database_label": "Figshare",
+      "eligible_record_count": 63,
+      "v2_pledge": "pledges/v2.0.0-beta.2/figshare.json",
+      "v2_fixture": "fixtures/v2.0.0-beta.2/figshare.json",
+      "supported_signal_count": 0,
+      "support_ceiling": 0,
+      "not_evaluable_signals": [],
+      "unsupported_signal_count": 25,
+      "source_profile": "repository-unsupported-v2",
+      "scorer_profile": "repository-unsupported-v2",
+      "evidence_harvested": false
+    },
+    {
+      "repository": "osf",
+      "database_label": "OSF",
+      "eligible_record_count": 1,
+      "v2_pledge": "pledges/v2.0.0-beta.2/osf.json",
+      "v2_fixture": "fixtures/v2.0.0-beta.2/osf.json",
+      "supported_signal_count": 20,
+      "support_ceiling": 80,
+      "not_evaluable_signals": [],
+      "unsupported_signal_count": 5,
+      "source_profile": "osf-api-v2-concept-evidence-v1",
+      "scorer_profile": "medium-broad-audited-binary-v1",
+      "evidence_harvested": true
+    }
+  ]
+}

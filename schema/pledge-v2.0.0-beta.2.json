@@ -1,0 +1,675 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/schema/pledge-v2.0.0-beta.2.json",
+  "title": "SHARE 2.0 Beta.2 Compatibility Repository Pledge",
+  "description": "Strict beta.2 schema for medium-broad repository mappings. Supported signals must identify approved beta.2 evidence forms.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "pledge_version",
+    "status",
+    "contract",
+    "repository",
+    "adapter",
+    "metadata",
+    "attestation",
+    "signals",
+    "ceiling"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/schema/pledge-v2.0.0-beta.2.json"
+    },
+    "pledge_version": {
+      "const": "2.0.0-beta.2"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "community_assessed",
+        "repository_attested",
+        "verified",
+        "deprecated"
+      ]
+    },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rubric_version",
+        "rubric_status",
+        "manifest_url",
+        "semantic_contract_sha256",
+        "evaluation_signal_id_sha256",
+        "interpretability_map",
+        "policy_contract"
+      ],
+      "properties": {
+        "rubric_version": {
+          "const": "2.0.0-beta.2"
+        },
+        "rubric_status": {
+          "const": "validated_candidate"
+        },
+        "manifest_url": {
+          "const": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/share-rubric-2.0.0-beta.2.json"
+        },
+        "semantic_contract_sha256": {
+          "const": "18a7ad85ce8e31cee4d5a9d1b8149bb3a41eea6c82e60eb3cf9cc5a0cd156779"
+        },
+        "evaluation_signal_id_sha256": {
+          "const": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012"
+        },
+        "interpretability_map": {
+          "$ref": "#/$defs/digest_bound_resource"
+        },
+        "policy_contract": {
+          "$ref": "#/$defs/digest_bound_resource"
+        }
+      }
+    },
+    "repository": {
+      "$ref": "#/$defs/repository"
+    },
+    "adapter": {
+      "$ref": "#/$defs/adapter"
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "attestation": {
+      "$ref": "#/$defs/attestation"
+    },
+    "signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "properties": {
+        "S1": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "S2": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "S3": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "S4": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "S5": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "H1": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "H2": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "H3": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "H4": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "H5": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "A1": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "A2": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "A3": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "A4": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "A5": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "R1": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "R2": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "R3": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "R4": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "R5": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "E1": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "E2": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "E3": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "E4": {
+          "$ref": "#/$defs/signal_mapping"
+        },
+        "E5": {
+          "$ref": "#/$defs/signal_mapping"
+        }
+      }
+    },
+    "ceiling": {
+      "$ref": "#/$defs/ceiling"
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "https_uri": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "iso_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "digest_bound_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "sha256"
+      ],
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/https_uri"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "url",
+        "operator",
+        "api"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "$ref": "#/$defs/https_uri"
+        },
+        "operator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "api": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base_url",
+            "documentation_url"
+          ],
+          "properties": {
+            "base_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^https://"
+            },
+            "documentation_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^https://"
+            }
+          }
+        }
+      }
+    },
+    "adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "snapshot_scope",
+        "source_profile",
+        "scorer_profile",
+        "policy_contract",
+        "interpretability_map",
+        "evidence_schema",
+        "fixture",
+        "mapping_digest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^sharescore\\.records\\.[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "version": {
+          "$ref": "#/$defs/semver"
+        },
+        "snapshot_scope": {
+          "const": "sharescore-production-snapshot-20260714"
+        },
+        "source_profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scorer_profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_contract": {
+          "$ref": "#/$defs/digest_bound_resource"
+        },
+        "interpretability_map": {
+          "$ref": "#/$defs/digest_bound_resource"
+        },
+        "evidence_schema": {
+          "$ref": "#/$defs/digest_bound_resource"
+        },
+        "fixture": {
+          "$ref": "#/$defs/digest_bound_resource"
+        },
+        "mapping_digest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "algorithm",
+            "canonicalization",
+            "value"
+          ],
+          "properties": {
+            "algorithm": {
+              "const": "sha256"
+            },
+            "canonicalization": {
+              "const": "json-sort-keys-v1"
+            },
+            "value": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "created_on",
+        "updated_on",
+        "maintainer",
+        "notes"
+      ],
+      "properties": {
+        "created_on": {
+          "$ref": "#/$defs/iso_date"
+        },
+        "updated_on": {
+          "$ref": "#/$defs/iso_date"
+        },
+        "maintainer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "method",
+        "evidence_url",
+        "attested_at"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_requested",
+            "pending",
+            "repository_attested",
+            "independently_verified"
+          ]
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "attested_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "url",
+        "summary"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "api_documentation",
+            "metadata_schema",
+            "repository_policy",
+            "repository_attestation",
+            "sample_audit",
+            "migration_note",
+            "source_fixture",
+            "adapter_contract",
+            "interpretability_map",
+            "evidence_contract"
+          ]
+        },
+        "url": {
+          "$ref": "#/$defs/https_uri"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "signal_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supported",
+        "support_status",
+        "provenance",
+        "field",
+        "rule",
+        "form_ids",
+        "field_forms",
+        "source_completeness",
+        "decision_input",
+        "evidence_required",
+        "evidence",
+        "notes"
+      ],
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "support_status": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "not_evaluable"
+          ]
+        },
+        "provenance": {
+          "enum": [
+            "depositor",
+            "system",
+            "mixed",
+            "unverified"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "form_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "field_forms": {
+          "type": "object"
+        },
+        "source_completeness": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable",
+            "unsupported"
+          ]
+        },
+        "decision_input": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_required": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "supported": {
+                "const": true
+              }
+            },
+            "required": [
+              "supported"
+            ]
+          },
+          "then": {
+            "properties": {
+              "support_status": {
+                "const": "supported"
+              },
+              "provenance": {
+                "enum": [
+                  "depositor",
+                  "mixed"
+                ]
+              },
+              "field": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rule": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_required": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "supported": {
+                "const": false
+              }
+            },
+            "required": [
+              "supported"
+            ]
+          },
+          "then": {
+            "properties": {
+              "support_status": {
+                "enum": [
+                  "unsupported",
+                  "not_evaluable"
+                ]
+              },
+              "evidence_required": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ceiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "denominator",
+        "points_per_signal",
+        "supported_signal_ids",
+        "supported_signal_count",
+        "max_possible_score",
+        "calculation",
+        "verified"
+      ],
+      "properties": {
+        "denominator": {
+          "const": 25
+        },
+        "points_per_signal": {
+          "const": 4
+        },
+        "supported_signal_ids": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "H1",
+              "H2",
+              "H3",
+              "H4",
+              "H5",
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5",
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5"
+            ]
+          },
+          "maxItems": 25,
+          "uniqueItems": true
+        },
+        "supported_signal_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 25
+        },
+        "max_possible_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "multipleOf": 4
+        },
+        "calculation": {
+          "const": "supported_signal_count * 4"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

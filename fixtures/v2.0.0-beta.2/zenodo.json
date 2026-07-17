@@ -1,0 +1,246 @@
+{
+  "fixture_version": "2.0.0",
+  "fixture_kind": "beta2-compatibility-policy-projection",
+  "rubric_version": "2.0.0-beta.2",
+  "registry_version": "0.6.0",
+  "score_release": "0.4.0",
+  "repository": "zenodo",
+  "database_label": "zenodo",
+  "eligible_record_count": 1287450,
+  "source_profile": "zenodo-records-projection-v1",
+  "scorer_profile": "medium-broad-raw-fields-v1",
+  "decision_input": "raw_fields",
+  "source_uri": "https://zenodo.org/api/records",
+  "observed_at": "2026-07-17T00:00:00Z",
+  "id_col": "doi",
+  "columns": [
+    "doi",
+    "locations",
+    "dates",
+    "keywords",
+    "method",
+    "reference",
+    "description",
+    "access_right",
+    "license_id",
+    "files",
+    "supplement_tie",
+    "grants",
+    "version"
+  ],
+  "evidence_harvested": true,
+  "source_evidence_manifest": null,
+  "source_completeness": {
+    "metadata": {
+      "state": "complete",
+      "complete_signals": [
+        "S1",
+        "S2",
+        "S4",
+        "H1",
+        "H4",
+        "H5",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    "files": {
+      "state": "partial",
+      "complete_signals": []
+    }
+  },
+  "captured_signal_ids": [
+    "S1",
+    "S2",
+    "S4",
+    "H1",
+    "H4",
+    "H5",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "E2",
+    "E3",
+    "E4"
+  ],
+  "not_evaluable_signal_ids": [
+    "S3",
+    "E1"
+  ],
+  "unsupported_signal_ids": [
+    "S5",
+    "H2",
+    "H3",
+    "E5"
+  ],
+  "field_map": {
+    "S1": {
+      "locations": [
+        "S1.coordinates",
+        "S1.place",
+        "S1.spatial-keyword",
+        "S1.coverage-text"
+      ]
+    },
+    "S2": {
+      "dates": [
+        "S2.temporal-range",
+        "S2.collection-period",
+        "S2.study-period",
+        "S2.coverage-text"
+      ]
+    },
+    "S4": {
+      "keywords": [
+        "S4.keyword-tag"
+      ]
+    },
+    "H1": {
+      "method": [
+        "H1.methods-section",
+        "H1.methodology-field"
+      ]
+    },
+    "H4": {
+      "reference": [
+        "H4.reference-list",
+        "H4.citation-relation"
+      ]
+    },
+    "H5": {
+      "description": [
+        "H5.substantive-description"
+      ]
+    },
+    "A1": {
+      "access_right": [
+        "A1.open-access-field"
+      ]
+    },
+    "A2": {
+      "license_id": [
+        "A2.spdx",
+        "A2.license-name",
+        "A2.license-url",
+        "A2.normalized-rights"
+      ]
+    },
+    "A3": {
+      "license_id": [
+        "A3.cc0",
+        "A3.cc-by",
+        "A3.osi-license",
+        "A3.public-domain",
+        "A3.other-open-reuse-license"
+      ]
+    },
+    "A4": {
+      "access_right": [
+        "A4.available-now"
+      ]
+    },
+    "A5": {
+      "files": [
+        "A5.open-data-file"
+      ]
+    },
+    "R1": {
+      "files": [
+        "R1.readme",
+        "R1.documentation-file",
+        "R1.docs-folder",
+        "R1.data-dictionary",
+        "R1.codebook",
+        "R1.user-guide",
+        "R1.protocol-file"
+      ]
+    },
+    "R2": {
+      "files": [
+        "R2.code-file",
+        "R2.code-folder"
+      ]
+    },
+    "R3": {
+      "files": [
+        "R3.requirements-file",
+        "R3.environment-file",
+        "R3.container-file",
+        "R3.package-manifest",
+        "R3.python-project"
+      ]
+    },
+    "R4": {
+      "files": [
+        "R4.individual-file-list",
+        "R4.archive-member-listing"
+      ]
+    },
+    "R5": {
+      "files": [
+        "R5.meaningful-filename"
+      ]
+    },
+    "E2": {
+      "supplement_tie": [
+        "E2.data-relation"
+      ]
+    },
+    "E3": {
+      "grants": [
+        "E3.funder-name",
+        "E3.grant-award",
+        "E3.funding-statement",
+        "E3.funder-pid"
+      ]
+    },
+    "E4": {
+      "version": [
+        "E4.version-field",
+        "E4.versioned-doi",
+        "E4.revision-history"
+      ]
+    }
+  },
+  "rule_map": {
+    "S1": "geographic-equivalence-v1",
+    "S2": "temporal-coverage-v1",
+    "S4": "subject-classification-v1",
+    "H1": "methods-documentation-v1",
+    "H4": "bibliographic-references-v1",
+    "H5": "substantive-description-v1",
+    "A1": "open-access-state-v1",
+    "A2": "license-clarity-v1",
+    "A3": "license-permissiveness-v1",
+    "A4": "inactive-embargo-v1",
+    "A5": "open-data-format-v1",
+    "R1": "documentation-artifact-v1",
+    "R2": "analysis-code-v1",
+    "R3": "package-manifest-v1",
+    "R4": "transparent-packaging-v1",
+    "R5": "meaningful-filename-v1",
+    "E2": "related-data-v1",
+    "E3": "funding-information-v1",
+    "E4": "version-tracking-v1"
+  },
+  "binary_signals": [],
+  "binary_signal_form_map": {},
+  "terminal_partition_complete": true,
+  "provenance": {
+    "implementation_commit": "265c49d3a9d6a991a78b219fe482b0b4c0448e29",
+    "policy_contract_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+    "interpretability_map_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json"
+  }
+}

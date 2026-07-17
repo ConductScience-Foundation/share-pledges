@@ -1,0 +1,918 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/schema/pledge-v2.0.0-beta.2.json",
+  "pledge_version": "2.0.0-beta.2",
+  "status": "community_assessed",
+  "contract": {
+    "rubric_version": "2.0.0-beta.2",
+    "rubric_status": "validated_candidate",
+    "manifest_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/share-rubric-2.0.0-beta.2.json",
+    "semantic_contract_sha256": "18a7ad85ce8e31cee4d5a9d1b8149bb3a41eea6c82e60eb3cf9cc5a0cd156779",
+    "evaluation_signal_id_sha256": "2d71498895ccafbca8bcb80122f165222f9b7baa4809a41cf0903d099a29e012",
+    "interpretability_map": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/share2-interpretability-map-1.0.0.json",
+      "sha256": "0d707e6edcb808a69c0c5a4389cfd5fa4b677042804fdb8235d1651ee4b5a88d"
+    },
+    "policy_contract": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/rich-reharvest-policies-2.0.0.json",
+      "sha256": "488e348d68c8025b903a0c1e52a0fbbb0ebffbe19cb741d9e7b47805755f199f"
+    }
+  },
+  "repository": {
+    "id": "nasa",
+    "name": "NASA Data Catalog",
+    "url": "https://data.nasa.gov/",
+    "operator": "National Aeronautics and Space Administration",
+    "api": {
+      "base_url": "https://data.nasa.gov/api/3/action/",
+      "documentation_url": "https://data.gov/developers/apis/"
+    }
+  },
+  "adapter": {
+    "id": "sharescore.records.nasa",
+    "version": "0.6.0",
+    "snapshot_scope": "sharescore-production-snapshot-20260714",
+    "source_profile": "nasa-ckan-package-projection-v1",
+    "scorer_profile": "medium-broad-raw-fields-v1",
+    "policy_contract": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/rich-reharvest-policies-2.0.0.json",
+      "sha256": "488e348d68c8025b903a0c1e52a0fbbb0ebffbe19cb741d9e7b47805755f199f"
+    },
+    "interpretability_map": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/share2-interpretability-map-1.0.0.json",
+      "sha256": "0d707e6edcb808a69c0c5a4389cfd5fa4b677042804fdb8235d1651ee4b5a88d"
+    },
+    "evidence_schema": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share-score-evidence-1.0.0.json",
+      "sha256": "81f2a93d9326e7727f5e287d4097dfb8b6ccda1fc718a7e8bfe88e8b9b99325c"
+    },
+    "fixture": {
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+      "sha256": "9fadd860e577702810e1380be4cd8a5f95057978c7555aab7b1445acccf9254c"
+    },
+    "mapping_digest": {
+      "algorithm": "sha256",
+      "canonicalization": "json-sort-keys-v1",
+      "value": "b07330723aff768fde03a3e8a69bc11c1194a1d38777a015e25a34308a6cab47"
+    }
+  },
+  "metadata": {
+    "created_on": "2026-07-14",
+    "updated_on": "2026-07-17",
+    "maintainer": "ConductScience Foundation SHARE registry maintainers",
+    "notes": [
+      "This community assessment is bound to SHARE 2.0 beta.2 medium-broad compatibility mapping; it is not repository attestation.",
+      "The executable policy is pinned to share-implementation commit 265c49d3a9d6a991a78b219fe482b0b4c0448e29.",
+      "Supported signals identify approved evidence form IDs from the beta.2 interpretability map.",
+      "Record-level positive scoring still requires a sidecar evidence receipt for the matched form.",
+      "Outcome fields such as views, downloads, citations, derivatives, and mentions remain unscored."
+    ]
+  },
+  "attestation": {
+    "status": "not_requested",
+    "method": null,
+    "evidence_url": null,
+    "attested_at": null
+  },
+  "signals": {
+    "S1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "geographic",
+      "rule": "geographic-equivalence-v1",
+      "form_ids": [
+        "S1.coordinates",
+        "S1.coverage-text",
+        "S1.place",
+        "S1.spatial-keyword"
+      ],
+      "field_forms": {
+        "geographic": [
+          "S1.coordinates",
+          "S1.place",
+          "S1.spatial-keyword",
+          "S1.coverage-text"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps S1 to native field geographic for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records the S1 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "S2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns S2 to unsupported for nasa."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records S2 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "S3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns S3 to unsupported for nasa."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records S3 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "S4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "subjects",
+      "rule": "subject-classification-v1",
+      "form_ids": [
+        "S4.category",
+        "S4.classification-code",
+        "S4.keyword-tag",
+        "S4.subject"
+      ],
+      "field_forms": {
+        "subjects": [
+          "S4.subject",
+          "S4.keyword-tag",
+          "S4.category",
+          "S4.classification-code"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps S4 to native field subjects for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records the S4 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "S5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns S5 to unsupported for nasa."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records S5 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns H1 to unsupported for nasa."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records H1 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns H2 to unsupported for nasa."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records H2 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns H3 to unsupported for nasa."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records H3 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns H4 to unsupported for nasa."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records H4 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "H5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "description",
+      "rule": "substantive-description-v1",
+      "form_ids": [
+        "H5.substantive-description"
+      ],
+      "field_forms": {
+        "description": [
+          "H5.substantive-description"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps H5 to native field description for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records the H5 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "A1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "access_status",
+      "rule": "open-access-state-v1",
+      "form_ids": [
+        "A1.data-endpoint",
+        "A1.open-access-field",
+        "A1.open-flag",
+        "A1.repository-policy"
+      ],
+      "field_forms": {
+        "access_status": [
+          "A1.open-flag",
+          "A1.data-endpoint",
+          "A1.open-access-field",
+          "A1.repository-policy"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps A1 to native field access_status for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records the A1 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "A2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "license",
+      "rule": "license-clarity-v1",
+      "form_ids": [
+        "A2.license-name",
+        "A2.license-url",
+        "A2.normalized-rights",
+        "A2.spdx"
+      ],
+      "field_forms": {
+        "license": [
+          "A2.spdx",
+          "A2.license-name",
+          "A2.license-url",
+          "A2.normalized-rights"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps A2 to native field license for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records the A2 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "A3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "license",
+      "rule": "license-permissiveness-v1",
+      "form_ids": [
+        "A3.cc-by",
+        "A3.cc0",
+        "A3.osi-license",
+        "A3.other-open-reuse-license",
+        "A3.public-domain"
+      ],
+      "field_forms": {
+        "license": [
+          "A3.cc0",
+          "A3.cc-by",
+          "A3.osi-license",
+          "A3.public-domain",
+          "A3.other-open-reuse-license"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps A3 to native field license for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records the A3 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "A4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns A4 to unsupported for nasa."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records A4 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "A5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "files|formats",
+      "rule": "open-data-format-v1",
+      "form_ids": [
+        "A5.declared-open-data-format",
+        "A5.open-data-file"
+      ],
+      "field_forms": {
+        "formats": [
+          "A5.open-data-file",
+          "A5.declared-open-data-format"
+        ],
+        "files": [
+          "A5.open-data-file"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps A5 to native field files|formats for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records the A5 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "R1": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "files",
+      "rule": "documentation-artifact-v1",
+      "form_ids": [
+        "R1.codebook",
+        "R1.data-dictionary",
+        "R1.docs-folder",
+        "R1.documentation-file",
+        "R1.protocol-file",
+        "R1.readme",
+        "R1.user-guide"
+      ],
+      "field_forms": {
+        "files": [
+          "R1.readme",
+          "R1.documentation-file",
+          "R1.docs-folder",
+          "R1.data-dictionary",
+          "R1.codebook",
+          "R1.user-guide",
+          "R1.protocol-file"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps R1 to native field files for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records the R1 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "R2": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "files",
+      "rule": "analysis-code-v1",
+      "form_ids": [
+        "R2.code-file",
+        "R2.code-folder"
+      ],
+      "field_forms": {
+        "files": [
+          "R2.code-file",
+          "R2.code-folder"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps R2 to native field files for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records the R2 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "R3": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "files",
+      "rule": "package-manifest-v1",
+      "form_ids": [
+        "R3.container-file",
+        "R3.environment-file",
+        "R3.package-manifest",
+        "R3.python-project",
+        "R3.requirements-file"
+      ],
+      "field_forms": {
+        "files": [
+          "R3.requirements-file",
+          "R3.environment-file",
+          "R3.container-file",
+          "R3.package-manifest",
+          "R3.python-project"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps R3 to native field files for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records the R3 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "R4": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "files",
+      "rule": "transparent-packaging-v1",
+      "form_ids": [
+        "R4.archive-member-listing",
+        "R4.individual-file-list"
+      ],
+      "field_forms": {
+        "files": [
+          "R4.individual-file-list",
+          "R4.archive-member-listing"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps R4 to native field files for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records the R4 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "R5": {
+      "supported": true,
+      "support_status": "supported",
+      "provenance": "mixed",
+      "field": "files",
+      "rule": "meaningful-filename-v1",
+      "form_ids": [
+        "R5.meaningful-filename"
+      ],
+      "field_forms": {
+        "files": [
+          "R5.meaningful-filename"
+        ]
+      },
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": true,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy maps R5 to native field files for this repository."
+        },
+        {
+          "kind": "interpretability_map",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json",
+          "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records the R5 field/form binding and terminal-state partition."
+        }
+      ],
+      "notes": "Positive record-level scoring requires a sidecar receipt for one approved form ID; the repository-level pledge does not assert that every record is positive."
+    },
+    "E1": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E1 to unsupported for nasa."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records E1 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "E2": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E2 to unsupported for nasa."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records E2 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "E3": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E3 to unsupported for nasa."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records E3 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "E4": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E4 to unsupported for nasa."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records E4 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    },
+    "E5": {
+      "supported": false,
+      "support_status": "unsupported",
+      "provenance": "unverified",
+      "field": null,
+      "rule": null,
+      "form_ids": [],
+      "field_forms": {},
+      "source_completeness": "complete",
+      "decision_input": "raw_fields",
+      "evidence_required": false,
+      "evidence": [
+        {
+          "kind": "adapter_contract",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+          "summary": "The beta.2 policy assigns E5 to unsupported for nasa."
+        },
+        {
+          "kind": "source_fixture",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/nasa.json",
+          "summary": "The generated beta.2 fixture records E5 as unsupported for this repository."
+        }
+      ],
+      "notes": "No approved beta.2 policy mapping is available for this signal."
+    }
+  },
+  "ceiling": {
+    "denominator": 25,
+    "points_per_signal": 4,
+    "supported_signal_ids": [
+      "S1",
+      "S4",
+      "H5",
+      "A1",
+      "A2",
+      "A3",
+      "A5",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "supported_signal_count": 12,
+    "max_possible_score": 48,
+    "calculation": "supported_signal_count * 4",
+    "verified": true
+  }
+}

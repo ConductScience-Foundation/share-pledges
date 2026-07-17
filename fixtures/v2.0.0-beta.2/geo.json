@@ -1,0 +1,183 @@
+{
+  "fixture_version": "2.0.0",
+  "fixture_kind": "beta2-compatibility-policy-projection",
+  "rubric_version": "2.0.0-beta.2",
+  "registry_version": "0.6.0",
+  "score_release": "0.4.0",
+  "repository": "geo",
+  "database_label": "geo",
+  "eligible_record_count": 273676,
+  "source_profile": "ncbi-geo-series-projection-v1",
+  "scorer_profile": "medium-broad-raw-fields-v1",
+  "decision_input": "raw_fields",
+  "source_uri": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds",
+  "observed_at": "2026-07-15T00:00:00Z",
+  "id_col": "record_id",
+  "columns": [
+    "record_id",
+    "subjects",
+    "references",
+    "description",
+    "formats",
+    "files",
+    "related_publication",
+    "related_data"
+  ],
+  "evidence_harvested": true,
+  "source_evidence_manifest": null,
+  "source_completeness": {
+    "metadata": {
+      "state": "complete",
+      "complete_signals": [
+        "S4",
+        "H4",
+        "H5",
+        "A5",
+        "E1",
+        "E2"
+      ]
+    },
+    "files": {
+      "state": "complete",
+      "complete_signals": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    }
+  },
+  "captured_signal_ids": [
+    "S4",
+    "H4",
+    "H5",
+    "A5",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "E1",
+    "E2"
+  ],
+  "not_evaluable_signal_ids": [
+    "S2"
+  ],
+  "unsupported_signal_ids": [
+    "S1",
+    "S3",
+    "S5",
+    "H1",
+    "H2",
+    "H3",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "E3",
+    "E4",
+    "E5"
+  ],
+  "field_map": {
+    "S4": {
+      "subjects": [
+        "S4.subject",
+        "S4.classification-code",
+        "S4.discipline-topic"
+      ]
+    },
+    "H4": {
+      "references": [
+        "H4.reference-list",
+        "H4.citation-relation"
+      ]
+    },
+    "H5": {
+      "description": [
+        "H5.substantive-description"
+      ]
+    },
+    "A5": {
+      "formats": [
+        "A5.open-data-file",
+        "A5.declared-open-data-format"
+      ],
+      "files": [
+        "A5.open-data-file"
+      ]
+    },
+    "R1": {
+      "files": [
+        "R1.readme",
+        "R1.documentation-file",
+        "R1.docs-folder",
+        "R1.data-dictionary",
+        "R1.codebook",
+        "R1.user-guide",
+        "R1.protocol-file"
+      ]
+    },
+    "R2": {
+      "files": [
+        "R2.code-file",
+        "R2.code-folder"
+      ]
+    },
+    "R3": {
+      "files": [
+        "R3.requirements-file",
+        "R3.environment-file",
+        "R3.container-file",
+        "R3.package-manifest",
+        "R3.python-project"
+      ]
+    },
+    "R4": {
+      "files": [
+        "R4.individual-file-list",
+        "R4.archive-member-listing"
+      ]
+    },
+    "R5": {
+      "files": [
+        "R5.meaningful-filename"
+      ]
+    },
+    "E1": {
+      "related_publication": [
+        "E1.article-doi",
+        "E1.publication-relation",
+        "E1.journal-reference"
+      ]
+    },
+    "E2": {
+      "related_data": [
+        "E2.linked-dataset",
+        "E2.data-relation",
+        "E2.derivation-relation"
+      ]
+    }
+  },
+  "rule_map": {
+    "S4": "subject-classification-v1",
+    "H4": "bibliographic-references-v1",
+    "H5": "substantive-description-v1",
+    "A5": "open-data-format-v1",
+    "R1": "documentation-artifact-v1",
+    "R2": "analysis-code-v1",
+    "R3": "package-manifest-v1",
+    "R4": "transparent-packaging-v1",
+    "R5": "meaningful-filename-v1",
+    "E1": "related-publication-v1",
+    "E2": "related-data-v1"
+  },
+  "binary_signals": [],
+  "binary_signal_form_map": {},
+  "terminal_partition_complete": true,
+  "provenance": {
+    "implementation_commit": "265c49d3a9d6a991a78b219fe482b0b4c0448e29",
+    "policy_contract_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+    "interpretability_map_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json"
+  }
+}

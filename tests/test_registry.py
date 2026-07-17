@@ -1095,8 +1095,8 @@ class RegistryTests(unittest.TestCase):
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
-        self.assertEqual("0.5.0", version)
-        self.assertIn("## [0.5.0] - 2026-07-16", changelog)
+        self.assertRegex(version, r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
+        self.assertIn(f"## [{version}]", changelog)
         self.assertTrue(license_text.startswith("MIT License\n"))
         self.assertIn("Copyright (c) 2026 ConductScience Foundation", license_text)
 

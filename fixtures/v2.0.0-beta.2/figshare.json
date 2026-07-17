@@ -1,0 +1,70 @@
+{
+  "fixture_version": "2.0.0",
+  "fixture_kind": "beta2-compatibility-policy-projection",
+  "rubric_version": "2.0.0-beta.2",
+  "registry_version": "0.6.0",
+  "score_release": "0.4.0",
+  "repository": "figshare",
+  "database_label": "Figshare",
+  "eligible_record_count": 63,
+  "source_profile": "repository-unsupported-v2",
+  "scorer_profile": "repository-unsupported-v2",
+  "decision_input": "none",
+  "source_uri": "https://api.figshare.com/v2/articles",
+  "observed_at": "2026-07-15T00:00:00Z",
+  "id_col": "doi",
+  "columns": [
+    "doi"
+  ],
+  "evidence_harvested": false,
+  "source_evidence_manifest": null,
+  "source_completeness": {
+    "metadata": {
+      "state": "unavailable",
+      "complete_signals": []
+    },
+    "files": {
+      "state": "unsupported",
+      "complete_signals": []
+    }
+  },
+  "captured_signal_ids": [],
+  "not_evaluable_signal_ids": [],
+  "unsupported_signal_ids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+  ],
+  "field_map": {},
+  "rule_map": {},
+  "binary_signals": [],
+  "binary_signal_form_map": {},
+  "terminal_partition_complete": true,
+  "provenance": {
+    "implementation_commit": "265c49d3a9d6a991a78b219fe482b0b4c0448e29",
+    "policy_contract_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+    "interpretability_map_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json"
+  }
+}

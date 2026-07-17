@@ -1,0 +1,198 @@
+{
+  "fixture_version": "2.0.0",
+  "fixture_kind": "beta2-compatibility-policy-projection",
+  "rubric_version": "2.0.0-beta.2",
+  "registry_version": "0.6.0",
+  "score_release": "0.4.0",
+  "repository": "nasa",
+  "database_label": "nasa",
+  "eligible_record_count": 27051,
+  "source_profile": "nasa-ckan-package-projection-v1",
+  "scorer_profile": "medium-broad-raw-fields-v1",
+  "decision_input": "raw_fields",
+  "source_uri": "https://data.nasa.gov/api/3/action/package_search",
+  "observed_at": "2026-07-15T00:00:00Z",
+  "id_col": "record_id",
+  "columns": [
+    "record_id",
+    "geographic",
+    "subjects",
+    "description",
+    "access_status",
+    "license",
+    "formats",
+    "files"
+  ],
+  "evidence_harvested": true,
+  "source_evidence_manifest": null,
+  "source_completeness": {
+    "metadata": {
+      "state": "complete",
+      "complete_signals": [
+        "S1",
+        "S4",
+        "H5",
+        "A1",
+        "A2",
+        "A3",
+        "A5"
+      ]
+    },
+    "files": {
+      "state": "complete",
+      "complete_signals": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    }
+  },
+  "captured_signal_ids": [
+    "S1",
+    "S4",
+    "H5",
+    "A1",
+    "A2",
+    "A3",
+    "A5",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "not_evaluable_signal_ids": [],
+  "unsupported_signal_ids": [
+    "S2",
+    "S3",
+    "S5",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "A4",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+  ],
+  "field_map": {
+    "S1": {
+      "geographic": [
+        "S1.coordinates",
+        "S1.place",
+        "S1.spatial-keyword",
+        "S1.coverage-text"
+      ]
+    },
+    "S4": {
+      "subjects": [
+        "S4.subject",
+        "S4.keyword-tag",
+        "S4.category",
+        "S4.classification-code"
+      ]
+    },
+    "H5": {
+      "description": [
+        "H5.substantive-description"
+      ]
+    },
+    "A1": {
+      "access_status": [
+        "A1.open-flag",
+        "A1.data-endpoint",
+        "A1.open-access-field",
+        "A1.repository-policy"
+      ]
+    },
+    "A2": {
+      "license": [
+        "A2.spdx",
+        "A2.license-name",
+        "A2.license-url",
+        "A2.normalized-rights"
+      ]
+    },
+    "A3": {
+      "license": [
+        "A3.cc0",
+        "A3.cc-by",
+        "A3.osi-license",
+        "A3.public-domain",
+        "A3.other-open-reuse-license"
+      ]
+    },
+    "A5": {
+      "formats": [
+        "A5.open-data-file",
+        "A5.declared-open-data-format"
+      ],
+      "files": [
+        "A5.open-data-file"
+      ]
+    },
+    "R1": {
+      "files": [
+        "R1.readme",
+        "R1.documentation-file",
+        "R1.docs-folder",
+        "R1.data-dictionary",
+        "R1.codebook",
+        "R1.user-guide",
+        "R1.protocol-file"
+      ]
+    },
+    "R2": {
+      "files": [
+        "R2.code-file",
+        "R2.code-folder"
+      ]
+    },
+    "R3": {
+      "files": [
+        "R3.requirements-file",
+        "R3.environment-file",
+        "R3.container-file",
+        "R3.package-manifest",
+        "R3.python-project"
+      ]
+    },
+    "R4": {
+      "files": [
+        "R4.individual-file-list",
+        "R4.archive-member-listing"
+      ]
+    },
+    "R5": {
+      "files": [
+        "R5.meaningful-filename"
+      ]
+    }
+  },
+  "rule_map": {
+    "S1": "geographic-equivalence-v1",
+    "S4": "subject-classification-v1",
+    "H5": "substantive-description-v1",
+    "A1": "open-access-state-v1",
+    "A2": "license-clarity-v1",
+    "A3": "license-permissiveness-v1",
+    "A5": "open-data-format-v1",
+    "R1": "documentation-artifact-v1",
+    "R2": "analysis-code-v1",
+    "R3": "package-manifest-v1",
+    "R4": "transparent-packaging-v1",
+    "R5": "meaningful-filename-v1"
+  },
+  "binary_signals": [],
+  "binary_signal_form_map": {},
+  "terminal_partition_complete": true,
+  "provenance": {
+    "implementation_commit": "265c49d3a9d6a991a78b219fe482b0b4c0448e29",
+    "policy_contract_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+    "interpretability_map_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json"
+  }
+}

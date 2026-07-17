@@ -3,6 +3,39 @@
 All notable registry changes are documented here. Registry versions use
 [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] - 2026-07-17
+
+### Added
+
+- Added SHARE `2.0.0-beta.2` medium-broad compatibility pledges for all eleven
+  production repository labels.
+- Vendored the beta.2 rubric, `share2-interpretability-map` `1.0.0`, and rich
+  re-harvest policy contract `2.0.0` from share-implementation commit
+  `265c49d3a9d6a991a78b219fe482b0b4c0448e29`.
+- Added a strict beta.2 pledge schema requiring supported signals to declare
+  approved evidence form IDs and field/form bindings.
+- Added generated beta.2 fixtures and a migration inventory summarizing 141
+  supported signal instances, 8 not-evaluable instances, and 126 unsupported
+  instances.
+
+### Changed
+
+- Advanced the registry to the score-release `0.4.0` compatibility policy while
+  preserving the fixed 25-signal denominator and 4-point signal value.
+- Broadened repository mappings through approved beta.2 form equivalence, closer
+  to SHARE 1.0 pledge behavior, while requiring positive evidence sidecar
+  receipts for record-level scoring.
+- Reintroduced file-evidence support where the beta.2 policy has a source-backed
+  file surface, including Zenodo R1-R5 and OSF's concept-evidence pledge.
+
+### Preserved
+
+- All registry `0.5.0` / SHARE `2.0.0-beta.1` artifacts remain unchanged.
+- Outcome fields such as views, downloads, citations, derivatives, and mentions
+  remain unscored.
+- Figshare remains explicit zero-ceiling unsupported until an approved rich
+  policy is available.
+
 ## [0.5.0] - 2026-07-16
 
 ### Added

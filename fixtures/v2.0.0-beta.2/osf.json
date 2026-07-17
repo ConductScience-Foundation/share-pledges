@@ -1,0 +1,277 @@
+{
+  "fixture_version": "2.0.0",
+  "fixture_kind": "beta2-compatibility-policy-projection",
+  "rubric_version": "2.0.0-beta.2",
+  "registry_version": "0.6.0",
+  "score_release": "0.4.0",
+  "repository": "osf",
+  "database_label": "OSF",
+  "eligible_record_count": 1,
+  "source_profile": "osf-api-v2-concept-evidence-v1",
+  "scorer_profile": "medium-broad-audited-binary-v1",
+  "decision_input": "audited_binary_decisions",
+  "source_uri": "https://api.osf.io/v2/",
+  "observed_at": "2026-07-17T20:37:16Z",
+  "id_col": "native_id",
+  "columns": [
+    "native_id",
+    "S1",
+    "S3",
+    "S4",
+    "H1",
+    "H2",
+    "H3",
+    "H5",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "E1",
+    "E2",
+    "E4"
+  ],
+  "evidence_harvested": true,
+  "source_evidence_manifest": "registry/osf.pledge.json",
+  "source_completeness": {
+    "metadata": {
+      "state": "complete",
+      "complete_signals": [
+        "S1",
+        "S3",
+        "S4",
+        "H1",
+        "H2",
+        "H3",
+        "H5",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "E1",
+        "E2",
+        "E4"
+      ]
+    },
+    "files": {
+      "state": "complete",
+      "complete_signals": [
+        "A5",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    }
+  },
+  "captured_signal_ids": [
+    "S1",
+    "S3",
+    "S4",
+    "H1",
+    "H2",
+    "H3",
+    "H5",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "E1",
+    "E2",
+    "E4"
+  ],
+  "not_evaluable_signal_ids": [],
+  "unsupported_signal_ids": [
+    "S2",
+    "S5",
+    "H4",
+    "E3",
+    "E5"
+  ],
+  "field_map": {
+    "S1": {
+      "S1": [
+        "S1.place"
+      ]
+    },
+    "S3": {
+      "S3": [
+        "S3.contributor-type"
+      ]
+    },
+    "S4": {
+      "S4": [
+        "S4.subject"
+      ]
+    },
+    "H1": {
+      "H1": [
+        "H1.procedural-documentation"
+      ]
+    },
+    "H2": {
+      "H2": [
+        "H2.orcid"
+      ]
+    },
+    "H3": {
+      "H3": [
+        "H3.ror"
+      ]
+    },
+    "H5": {
+      "H5": [
+        "H5.substantive-description"
+      ]
+    },
+    "A1": {
+      "A1": [
+        "A1.open-flag"
+      ]
+    },
+    "A2": {
+      "A2": [
+        "A2.license-name"
+      ]
+    },
+    "A3": {
+      "A3": [
+        "A3.cc-by"
+      ]
+    },
+    "A4": {
+      "A4": [
+        "A4.available-now"
+      ]
+    },
+    "A5": {
+      "A5": [
+        "A5.open-data-file"
+      ]
+    },
+    "R1": {
+      "R1": [
+        "R1.project-wiki"
+      ]
+    },
+    "R2": {
+      "R2": [
+        "R2.linked-code-repository"
+      ]
+    },
+    "R3": {
+      "R3": [
+        "R3.package-manifest"
+      ]
+    },
+    "R4": {
+      "R4": [
+        "R4.individual-file-list"
+      ]
+    },
+    "R5": {
+      "R5": [
+        "R5.meaningful-filename"
+      ]
+    },
+    "E1": {
+      "E1": [
+        "E1.article-doi"
+      ]
+    },
+    "E2": {
+      "E2": [
+        "E2.linked-dataset"
+      ]
+    },
+    "E4": {
+      "E4": [
+        "E4.version-field"
+      ]
+    }
+  },
+  "rule_map": {
+    "S1": "geographic-equivalence-v1",
+    "S3": "contributor-role-v1",
+    "S4": "subject-classification-v1",
+    "H1": "methods-documentation-v1",
+    "H2": "contributor-pid-v1",
+    "H3": "organization-pid-v1",
+    "H5": "substantive-description-v1",
+    "A1": "open-access-state-v1",
+    "A2": "license-clarity-v1",
+    "A3": "license-permissiveness-v1",
+    "A4": "inactive-embargo-v1",
+    "A5": "open-data-format-v1",
+    "R1": "documentation-artifact-v1",
+    "R2": "analysis-code-v1",
+    "R3": "package-manifest-v1",
+    "R4": "transparent-packaging-v1",
+    "R5": "meaningful-filename-v1",
+    "E1": "related-publication-v1",
+    "E2": "related-data-v1",
+    "E4": "version-tracking-v1"
+  },
+  "binary_signals": [
+    "S1",
+    "S3",
+    "S4",
+    "H1",
+    "H2",
+    "H3",
+    "H5",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "E1",
+    "E2",
+    "E4"
+  ],
+  "binary_signal_form_map": {
+    "S1": "S1.place",
+    "S3": "S3.contributor-type",
+    "S4": "S4.subject",
+    "H1": "H1.procedural-documentation",
+    "H2": "H2.orcid",
+    "H3": "H3.ror",
+    "H5": "H5.substantive-description",
+    "A1": "A1.open-flag",
+    "A2": "A2.license-name",
+    "A3": "A3.cc-by",
+    "A4": "A4.available-now",
+    "A5": "A5.open-data-file",
+    "R1": "R1.project-wiki",
+    "R2": "R2.linked-code-repository",
+    "R3": "R3.package-manifest",
+    "R4": "R4.individual-file-list",
+    "R5": "R5.meaningful-filename",
+    "E1": "E1.article-doi",
+    "E2": "E2.linked-dataset",
+    "E4": "E4.version-field"
+  },
+  "terminal_partition_complete": true,
+  "provenance": {
+    "implementation_commit": "265c49d3a9d6a991a78b219fe482b0b4c0448e29",
+    "policy_contract_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+    "interpretability_map_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json"
+  }
+}

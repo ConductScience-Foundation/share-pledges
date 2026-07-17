@@ -1,0 +1,118 @@
+{
+  "fixture_version": "2.0.0",
+  "fixture_kind": "beta2-compatibility-policy-projection",
+  "rubric_version": "2.0.0-beta.2",
+  "registry_version": "0.6.0",
+  "score_release": "0.4.0",
+  "repository": "openaire",
+  "database_label": "openaire",
+  "eligible_record_count": 73442068,
+  "source_profile": "openaire-graph-projection-v1",
+  "scorer_profile": "medium-broad-raw-fields-v1",
+  "decision_input": "raw_fields",
+  "source_uri": "https://graph.openaire.eu/",
+  "observed_at": "2026-07-10T00:00:00Z",
+  "id_col": "id",
+  "columns": [
+    "id",
+    "has_subjects",
+    "best_access_right_label",
+    "license",
+    "formats"
+  ],
+  "evidence_harvested": true,
+  "source_evidence_manifest": null,
+  "source_completeness": {
+    "metadata": {
+      "state": "complete",
+      "complete_signals": [
+        "S4"
+      ]
+    },
+    "files": {
+      "state": "unsupported",
+      "complete_signals": []
+    }
+  },
+  "captured_signal_ids": [
+    "S4",
+    "A1",
+    "A2",
+    "A3",
+    "A5"
+  ],
+  "not_evaluable_signal_ids": [
+    "S1",
+    "S3",
+    "H5",
+    "E4"
+  ],
+  "unsupported_signal_ids": [
+    "S2",
+    "S5",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "A4",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "E1",
+    "E2",
+    "E3",
+    "E5"
+  ],
+  "field_map": {
+    "S4": {
+      "has_subjects": [
+        "S4.subject"
+      ]
+    },
+    "A1": {
+      "best_access_right_label": [
+        "A1.open-access-field"
+      ]
+    },
+    "A2": {
+      "license": [
+        "A2.spdx",
+        "A2.license-name",
+        "A2.license-url",
+        "A2.normalized-rights"
+      ]
+    },
+    "A3": {
+      "license": [
+        "A3.cc0",
+        "A3.cc-by",
+        "A3.osi-license",
+        "A3.public-domain",
+        "A3.other-open-reuse-license"
+      ]
+    },
+    "A5": {
+      "formats": [
+        "A5.open-data-file",
+        "A5.declared-open-data-format"
+      ]
+    }
+  },
+  "rule_map": {
+    "S4": "subject-classification-v1",
+    "A1": "open-access-state-v1",
+    "A2": "license-clarity-v1",
+    "A3": "license-permissiveness-v1",
+    "A5": "open-data-format-v1"
+  },
+  "binary_signals": [],
+  "binary_signal_form_map": {},
+  "terminal_partition_complete": true,
+  "provenance": {
+    "implementation_commit": "265c49d3a9d6a991a78b219fe482b0b4c0448e29",
+    "policy_contract_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
+    "interpretability_map_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json"
+  }
+}
