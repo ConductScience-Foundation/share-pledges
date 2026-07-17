@@ -288,8 +288,8 @@
   },
   "terminal_partition_complete": true,
   "provenance": {
-    "implementation_commit": "265c49d3a9d6a991a78b219fe482b0b4c0448e29",
-    "policy_contract_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json",
-    "interpretability_map_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json"
+    "implementation_commit": "d7d774e16f27a9274b83cee44e8fe8a233ace571",
+    "policy_contract_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+    "interpretability_map_url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share2-interpretability-map-1.0.0.json"
   }
 }

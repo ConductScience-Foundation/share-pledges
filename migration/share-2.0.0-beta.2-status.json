@@ -7,8 +7,8 @@
   "as_of": "2026-07-17",
   "score_release": "0.4.0",
   "implementation_version": "0.6.0",
-  "implementation_commit": "265c49d3a9d6a991a78b219fe482b0b4c0448e29",
-  "semantic_policy_sha256": "d561b7e0eaa1f31d1ea624334731f6dedb16b5bd0a0a6cb75d2d32388079824f",
+  "implementation_commit": "d7d774e16f27a9274b83cee44e8fe8a233ace571",
+  "semantic_policy_sha256": "b651ac7542a0e6832f25f92ee3352f2da360465c38a52726d26b2452470ea931",
   "interpretability_map": {
     "name": "share2-interpretability-map",
     "version": "1.0.0",
@@ -24,9 +24,9 @@
   },
   "summary": {
     "repository_labels": 11,
-    "supported_signal_instances": 141,
+    "supported_signal_instances": 162,
     "not_evaluable_signal_instances": 8,
-    "unsupported_signal_instances": 126,
+    "unsupported_signal_instances": 105,
     "outcome_fields_unscored": [
       "views",
       "downloads",
@@ -180,13 +180,13 @@
       "eligible_record_count": 63,
       "v2_pledge": "pledges/v2.0.0-beta.2/figshare.json",
       "v2_fixture": "fixtures/v2.0.0-beta.2/figshare.json",
-      "supported_signal_count": 0,
-      "support_ceiling": 0,
+      "supported_signal_count": 21,
+      "support_ceiling": 84,
       "not_evaluable_signals": [],
-      "unsupported_signal_count": 25,
-      "source_profile": "repository-unsupported-v2",
-      "scorer_profile": "repository-unsupported-v2",
-      "evidence_harvested": false
+      "unsupported_signal_count": 4,
+      "source_profile": "figshare-api-v2-concept-evidence-v1",
+      "scorer_profile": "medium-broad-audited-binary-v1",
+      "evidence_harvested": true
     },
     {
       "repository": "osf",

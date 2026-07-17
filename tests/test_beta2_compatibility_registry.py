@@ -16,7 +16,7 @@ BETA2_PLEDGE_DIR = ROOT / "pledges" / "v2.0.0-beta.2"
 BETA2_FIXTURE_DIR = ROOT / "fixtures" / "v2.0.0-beta.2"
 BETA2_MIGRATION_PATH = ROOT / "migration" / "share-2.0.0-beta.2-status.json"
 RELEASE_VERSION = "0.6.0"
-IMPLEMENTATION_COMMIT = "265c49d3a9d6a991a78b219fe482b0b4c0448e29"
+IMPLEMENTATION_COMMIT = "d7d774e16f27a9274b83cee44e8fe8a233ace571"
 OUTCOME_FIELDS = {"views", "downloads", "citations", "derivatives", "mentions"}
 
 
@@ -207,7 +207,7 @@ class Beta2CompatibilityRegistryTests(unittest.TestCase):
     def test_expected_beta2_policy_effects_are_visible(self) -> None:
         self.assertEqual(76, self.pledges["zenodo"]["ceiling"]["max_possible_score"])
         self.assertEqual(80, self.pledges["osf"]["ceiling"]["max_possible_score"])
-        self.assertEqual(0, self.pledges["figshare"]["ceiling"]["max_possible_score"])
+        self.assertEqual(84, self.pledges["figshare"]["ceiling"]["max_possible_score"])
         self.assertEqual(
             "supported",
             self.pledges["zenodo"]["signals"]["R1"]["support_status"],
@@ -221,7 +221,7 @@ class Beta2CompatibilityRegistryTests(unittest.TestCase):
             self.pledges["openaire"]["signals"]["H5"]["support_status"],
         )
         self.assertEqual(
-            "repository-unsupported-v2",
+            "medium-broad-audited-binary-v1",
             self.fixtures["figshare"]["scorer_profile"],
         )
 

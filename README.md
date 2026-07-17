@@ -45,7 +45,7 @@ unchanged.
 The beta.2 semantic contract SHA-256 is
 `18a7ad85ce8e31cee4d5a9d1b8149bb3a41eea6c82e60eb3cf9cc5a0cd156779`.
 The beta.2 semantic policy SHA-256 is
-`d561b7e0eaa1f31d1ea624334731f6dedb16b5bd0a0a6cb75d2d32388079824f`.
+`b651ac7542a0e6832f25f92ee3352f2da360465c38a52726d26b2452470ea931`.
 
 ## Beta.2 Compatibility Matrix
 
@@ -58,7 +58,7 @@ Unsupported and not-evaluable signals score zero; the denominator remains 25.
 | ClinicalTrials.gov | 10 | 40 | None |
 | Dryad | 18 | 72 | S3 |
 | EDI | 22 | 88 | None |
-| Figshare | 0 | 0 | None |
+| Figshare | 21 | 84 | None |
 | GEO | 11 | 44 | S2 |
 | NASA | 12 | 48 | None |
 | OpenAIRE | 5 | 20 | S1, S3, H5, E4 |
@@ -67,17 +67,17 @@ Unsupported and not-evaluable signals score zero; the denominator remains 25.
 | SRA | 7 | 28 | None |
 | Zenodo | 19 | 76 | S3, E1 |
 
-The beta.2 registry contains 141 supported signal instances, 8 not-evaluable
-instances, and 126 unsupported instances. R signals are supported only where the
+The beta.2 registry contains 162 supported signal instances, 8 not-evaluable
+instances, and 105 unsupported instances. R signals are supported only where the
 policy has a source-backed file, archive-member, wiki, or linked-code surface.
-Figshare remains zero-ceiling unsupported until an approved rich policy is
-available.
+Figshare uses an audited 62-record rich snapshot; its one withdrawn production
+record is represented as source-missing during scoring.
 
 ## Evidence and execution
 
 The beta.2 capability matrix is a direct projection of the rich policy contract
 at share-implementation commit
-`265c49d3a9d6a991a78b219fe482b0b4c0448e29`. The builder stores only stable,
+`d7d774e16f27a9274b83cee44e8fe8a233ace571`. The builder stores only stable,
 commit-pinned or release-tagged HTTPS evidence. It does not read local harvest
 databases or machine-specific paths.
 
@@ -117,10 +117,10 @@ python -m unittest discover -s tests -v
 
 ## Full URLs
 
-- SHARE implementation beta.2 source: https://github.com/ConductScience-Foundation/share-implementation/tree/265c49d3a9d6a991a78b219fe482b0b4c0448e29
-- Commit-pinned beta.2 policy: https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/rich-reharvest-policies-2.0.0.json
-- Commit-pinned beta.2 interpretability map: https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share2-interpretability-map-1.0.0.json
-- Commit-pinned beta.2 evidence schema: https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/265c49d3a9d6a991a78b219fe482b0b4c0448e29/contracts/share-score-evidence-1.0.0.json
+- SHARE implementation beta.2 source: https://github.com/ConductScience-Foundation/share-implementation/tree/d7d774e16f27a9274b83cee44e8fe8a233ace571
+- Commit-pinned beta.2 policy: https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json
+- Commit-pinned beta.2 interpretability map: https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share2-interpretability-map-1.0.0.json
+- Commit-pinned beta.2 evidence schema: https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share-score-evidence-1.0.0.json
 - Registry repository: https://github.com/ConductScience-Foundation/share-pledges
 - Versioned beta.2 pledge schema: https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/schema/pledge-v2.0.0-beta.2.json
 - Versioned beta.2 policy contract: https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/rich-reharvest-policies-2.0.0.json
