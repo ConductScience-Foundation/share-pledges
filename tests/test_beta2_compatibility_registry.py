@@ -16,7 +16,7 @@ BETA2_PLEDGE_DIR = ROOT / "pledges" / "v2.0.0-beta.2"
 BETA2_FIXTURE_DIR = ROOT / "fixtures" / "v2.0.0-beta.2"
 BETA2_MIGRATION_PATH = ROOT / "migration" / "share-2.0.0-beta.2-status.json"
 RELEASE_VERSION = "0.6.0"
-IMPLEMENTATION_COMMIT = "d7d774e16f27a9274b83cee44e8fe8a233ace571"
+IMPLEMENTATION_COMMIT = "56a6676b0da325e2b5e83cb101834f2b3f6d6c40"
 OUTCOME_FIELDS = {"views", "downloads", "citations", "derivatives", "mentions"}
 
 

@@ -42,12 +42,12 @@
       "sha256": "0d707e6edcb808a69c0c5a4389cfd5fa4b677042804fdb8235d1651ee4b5a88d"
     },
     "evidence_schema": {
-      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share-score-evidence-1.0.0.json",
+      "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/share-score-evidence-1.0.0.json",
       "sha256": "81f2a93d9326e7727f5e287d4097dfb8b6ccda1fc718a7e8bfe88e8b9b99325c"
     },
     "fixture": {
       "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/fixtures/v2.0.0-beta.2/clinicaltrials.json",
-      "sha256": "f8f4ac01c71da50bad50a3218ca61f84001f620017c2f94a48cedbbaa70a6818"
+      "sha256": "2e0245427a042e1f946dd5ed0cae08f8a4af0c73caa20d8b4f2e0ffae04e7bed"
     },
     "mapping_digest": {
       "algorithm": "sha256",
@@ -61,7 +61,7 @@
     "maintainer": "ConductScience Foundation SHARE registry maintainers",
     "notes": [
       "This community assessment is bound to SHARE 2.0 beta.2 medium-broad compatibility mapping; it is not repository attestation.",
-      "The executable policy is pinned to share-implementation commit d7d774e16f27a9274b83cee44e8fe8a233ace571.",
+      "The executable policy is pinned to share-implementation commit 56a6676b0da325e2b5e83cb101834f2b3f6d6c40.",
       "Supported signals identify approved evidence form IDs from the beta.2 interpretability map.",
       "Record-level positive scoring still requires a sidecar evidence receipt for the matched form.",
       "Outcome fields such as views, downloads, citations, derivatives, and mentions remain unscored."
@@ -100,12 +100,12 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy maps S1 to native field geographic for this repository."
         },
         {
           "kind": "interpretability_map",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share2-interpretability-map-1.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/share2-interpretability-map-1.0.0.json",
           "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
         },
         {
@@ -142,12 +142,12 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy maps S2 to native field temporal for this repository."
         },
         {
           "kind": "interpretability_map",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share2-interpretability-map-1.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/share2-interpretability-map-1.0.0.json",
           "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
         },
         {
@@ -172,7 +172,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns S3 to unsupported for clinicaltrials."
         },
         {
@@ -207,12 +207,12 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy maps S4 to native field subjects for this repository."
         },
         {
           "kind": "interpretability_map",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share2-interpretability-map-1.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/share2-interpretability-map-1.0.0.json",
           "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
         },
         {
@@ -251,12 +251,12 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy maps S5 to native field ethics for this repository."
         },
         {
           "kind": "interpretability_map",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share2-interpretability-map-1.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/share2-interpretability-map-1.0.0.json",
           "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
         },
         {
@@ -291,12 +291,12 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy maps H1 to native field methods for this repository."
         },
         {
           "kind": "interpretability_map",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share2-interpretability-map-1.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/share2-interpretability-map-1.0.0.json",
           "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
         },
         {
@@ -321,7 +321,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns H2 to unsupported for clinicaltrials."
         },
         {
@@ -346,7 +346,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns H3 to unsupported for clinicaltrials."
         },
         {
@@ -381,12 +381,12 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy maps H4 to native field references for this repository."
         },
         {
           "kind": "interpretability_map",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share2-interpretability-map-1.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/share2-interpretability-map-1.0.0.json",
           "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
         },
         {
@@ -417,12 +417,12 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy maps H5 to native field description for this repository."
         },
         {
           "kind": "interpretability_map",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share2-interpretability-map-1.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/share2-interpretability-map-1.0.0.json",
           "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
         },
         {
@@ -457,12 +457,12 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy maps A1 to native field access_status for this repository."
         },
         {
           "kind": "interpretability_map",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share2-interpretability-map-1.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/share2-interpretability-map-1.0.0.json",
           "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
         },
         {
@@ -487,7 +487,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns A2 to unsupported for clinicaltrials."
         },
         {
@@ -512,7 +512,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns A3 to unsupported for clinicaltrials."
         },
         {
@@ -537,7 +537,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns A4 to unsupported for clinicaltrials."
         },
         {
@@ -562,7 +562,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns A5 to unsupported for clinicaltrials."
         },
         {
@@ -587,7 +587,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns R1 to unsupported for clinicaltrials."
         },
         {
@@ -612,7 +612,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns R2 to unsupported for clinicaltrials."
         },
         {
@@ -637,7 +637,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns R3 to unsupported for clinicaltrials."
         },
         {
@@ -662,7 +662,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns R4 to unsupported for clinicaltrials."
         },
         {
@@ -687,7 +687,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns R5 to unsupported for clinicaltrials."
         },
         {
@@ -722,12 +722,12 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy maps E1 to native field related_publication for this repository."
         },
         {
           "kind": "interpretability_map",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share2-interpretability-map-1.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/share2-interpretability-map-1.0.0.json",
           "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
         },
         {
@@ -752,7 +752,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns E2 to unsupported for clinicaltrials."
         },
         {
@@ -789,12 +789,12 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy maps E3 to native field funding for this repository."
         },
         {
           "kind": "interpretability_map",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share2-interpretability-map-1.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/share2-interpretability-map-1.0.0.json",
           "summary": "The mapped form IDs are approved medium-broad equivalence forms for this SHARE signal."
         },
         {
@@ -819,7 +819,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns E4 to unsupported for clinicaltrials."
         },
         {
@@ -844,7 +844,7 @@
       "evidence": [
         {
           "kind": "adapter_contract",
-          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json",
+          "url": "https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json",
           "summary": "The beta.2 policy assigns E5 to unsupported for clinicaltrials."
         },
         {

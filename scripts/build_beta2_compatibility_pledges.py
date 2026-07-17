@@ -2,7 +2,7 @@
 """Build registry 0.6.0 SHARE 2.0 beta.2 compatibility pledges.
 
 The beta.2 policy is the medium-broad projection from share-implementation
-commit d7d774e16f27a9274b83cee44e8fe8a233ace571. This builder reads only
+commit 56a6676b0da325e2b5e83cb101834f2b3f6d6c40. This builder reads only
 committed contracts and existing beta.1 repository metadata.
 """
 
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_VERSION = "0.6.0"
 RUBRIC_VERSION = "2.0.0-beta.2"
 PREVIOUS_RUBRIC_VERSION = "2.0.0-beta.1"
-IMPLEMENTATION_COMMIT = "d7d774e16f27a9274b83cee44e8fe8a233ace571"
+IMPLEMENTATION_COMMIT = "56a6676b0da325e2b5e83cb101834f2b3f6d6c40"
 IMPLEMENTATION_RAW = (
     "https://raw.githubusercontent.com/ConductScience-Foundation/"
     f"share-implementation/{IMPLEMENTATION_COMMIT}/"

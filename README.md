@@ -77,7 +77,7 @@ record is represented as source-missing during scoring.
 
 The beta.2 capability matrix is a direct projection of the rich policy contract
 at share-implementation commit
-`d7d774e16f27a9274b83cee44e8fe8a233ace571`. The builder stores only stable,
+`56a6676b0da325e2b5e83cb101834f2b3f6d6c40`. The builder stores only stable,
 commit-pinned or release-tagged HTTPS evidence. It does not read local harvest
 databases or machine-specific paths.
 
@@ -117,10 +117,10 @@ python -m unittest discover -s tests -v
 
 ## Full URLs
 
-- SHARE implementation beta.2 source: https://github.com/ConductScience-Foundation/share-implementation/tree/d7d774e16f27a9274b83cee44e8fe8a233ace571
-- Commit-pinned beta.2 policy: https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/rich-reharvest-policies-2.0.0.json
-- Commit-pinned beta.2 interpretability map: https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share2-interpretability-map-1.0.0.json
-- Commit-pinned beta.2 evidence schema: https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/d7d774e16f27a9274b83cee44e8fe8a233ace571/contracts/share-score-evidence-1.0.0.json
+- SHARE implementation beta.2 source: https://github.com/ConductScience-Foundation/share-implementation/tree/56a6676b0da325e2b5e83cb101834f2b3f6d6c40
+- Commit-pinned beta.2 policy: https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/rich-reharvest-policies-2.0.0.json
+- Commit-pinned beta.2 interpretability map: https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/share2-interpretability-map-1.0.0.json
+- Commit-pinned beta.2 evidence schema: https://raw.githubusercontent.com/ConductScience-Foundation/share-implementation/56a6676b0da325e2b5e83cb101834f2b3f6d6c40/contracts/share-score-evidence-1.0.0.json
 - Registry repository: https://github.com/ConductScience-Foundation/share-pledges
 - Versioned beta.2 pledge schema: https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/schema/pledge-v2.0.0-beta.2.json
 - Versioned beta.2 policy contract: https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.6.0/contracts/rich-reharvest-policies-2.0.0.json
