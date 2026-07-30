@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.7.0/schema/candidate-evidence-fixture-1.0.0.json",
+  "$id": "https://sharescore.org/contracts/conductscience-data/candidate-evidence-fixture-1.0.0.schema.json",
   "title": "SHARE repository candidate evidence fixture projection",
   "type": "object",
   "additionalProperties": false,
@@ -16,7 +16,7 @@
   ],
   "properties": {
     "$schema": {
-      "const": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.7.0/schema/candidate-evidence-fixture-1.0.0.json"
+      "const": "https://sharescore.org/contracts/conductscience-data/candidate-evidence-fixture-1.0.0.schema.json"
     },
     "fixtureVersion": { "const": "1.0.0" },
     "repositoryId": { "const": "conductscience-data" },

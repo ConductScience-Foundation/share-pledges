@@ -73,7 +73,9 @@ not public evidence. The contract marks them `private` and separately records a
 pending unauthenticated mirror under
 `https://sharescore.org/contracts/conductscience-data/`. Public inspectability
 is not satisfied until those mirror URLs resolve and their bytes match the
-recorded SHA-256 values.
+recorded SHA-256 values. Candidate `$schema` links and the rubric manifest also
+target the planned ShareScore contract host so public validation will not
+depend on private GitHub access.
 
 ConductScience operates both the candidate repository and ShareScore. The
 pledge therefore identifies itself as operator-authored rather than an

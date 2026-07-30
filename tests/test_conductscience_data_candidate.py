@@ -184,7 +184,7 @@ class ConductScienceDataCandidateTests(unittest.TestCase):
                 urls = public_urls(load_json(path))
                 self.assertTrue(urls)
                 self.assertTrue(
-                    all(f"/v0.7.0/" in url or f"/{SOURCE_COMMIT}/" in url or url.startswith("https://data.conductscience.org") or url.startswith("https://sharescore.org/contracts/conductscience-data/") or url == "https://json-schema.org/draft/2020-12/schema" for url in urls)
+                    all(f"/v0.7.0/" in url or f"/{SOURCE_COMMIT}/" in url or url.startswith("https://data.conductscience.org") or url.startswith("https://sharescore.org/contracts/") or url == "https://json-schema.org/draft/2020-12/schema" for url in urls)
                 )
 
     def test_builder_check_and_rebuild_are_deterministic(self) -> None:

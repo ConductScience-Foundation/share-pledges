@@ -30,11 +30,14 @@ SHARESCORE_RAW = (
     "https://raw.githubusercontent.com/ShuhanCS/sharescore/"
     f"{SHARESCORE_COMMIT}/integrations/conductscience-data/"
 )
-REGISTRY_RAW = (
-    "https://raw.githubusercontent.com/ConductScience-Foundation/"
-    f"share-pledges/v{REGISTRY_VERSION}/"
-)
 PUBLIC_MIRROR_ROOT = "https://sharescore.org/contracts/conductscience-data/"
+PLEDGE_SCHEMA_URL = PUBLIC_MIRROR_ROOT + "candidate-pledge-1.0.0.schema.json"
+FIXTURE_SCHEMA_URL = (
+    PUBLIC_MIRROR_ROOT + "candidate-evidence-fixture-1.0.0.schema.json"
+)
+RUBRIC_MANIFEST_URL = (
+    "https://sharescore.org/contracts/share-rubric-2.0.0-beta.2.json"
+)
 
 SIGNAL_IDS = [
     "S1", "S2", "S3", "S4", "S5",
@@ -72,7 +75,7 @@ SOURCE_SNAPSHOT_SHA256 = (
 
 def build_fixture() -> dict[str, Any]:
     return {
-        "$schema": REGISTRY_RAW + "schema/candidate-evidence-fixture-1.0.0.json",
+        "$schema": FIXTURE_SCHEMA_URL,
         "fixtureVersion": "1.0.0",
         "repositoryId": "conductscience-data",
         "sourceRecord": {
@@ -133,7 +136,7 @@ def versioned_artifact(
 
 def build_pledge() -> dict[str, Any]:
     return {
-        "$schema": REGISTRY_RAW + "schema/candidate-pledge-1.0.0.json",
+        "$schema": PLEDGE_SCHEMA_URL,
         "candidatePledgeVersion": CANDIDATE_PLEDGE_VERSION,
         "registryVersion": REGISTRY_VERSION,
         "status": "draft",
@@ -148,9 +151,7 @@ def build_pledge() -> dict[str, Any]:
             "publicShareVersion": "2.0",
             "rubricVersion": RUBRIC_VERSION,
             "semanticContractSha256": RUBRIC_SHA256,
-            "manifestUrl": (
-                REGISTRY_RAW + "contracts/share-rubric-2.0.0-beta.2.json"
-            ),
+            "manifestUrl": RUBRIC_MANIFEST_URL,
         },
         "adapter": versioned_artifact(
             name="conductscience-data-public-record-mapping",

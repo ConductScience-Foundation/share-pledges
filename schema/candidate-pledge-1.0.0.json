@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.7.0/schema/candidate-pledge-1.0.0.json",
+  "$id": "https://sharescore.org/contracts/conductscience-data/candidate-pledge-1.0.0.schema.json",
   "title": "SHARE repository candidate pledge",
   "description": "A strict pre-production registry contract. Candidate evidence is not a score, support claim, or production admission.",
   "type": "object",
@@ -24,7 +24,7 @@
   ],
   "properties": {
     "$schema": {
-      "const": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.7.0/schema/candidate-pledge-1.0.0.json"
+      "const": "https://sharescore.org/contracts/conductscience-data/candidate-pledge-1.0.0.schema.json"
     },
     "candidatePledgeVersion": { "const": "1.0.0" },
     "registryVersion": { "const": "0.7.0" },

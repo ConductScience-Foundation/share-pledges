@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.7.0/schema/candidate-pledge-1.0.0.json",
+  "$schema": "https://sharescore.org/contracts/conductscience-data/candidate-pledge-1.0.0.schema.json",
   "candidatePledgeVersion": "1.0.0",
   "registryVersion": "0.7.0",
   "status": "draft",
@@ -14,7 +14,7 @@
     "publicShareVersion": "2.0",
     "rubricVersion": "2.0.0-beta.2",
     "semanticContractSha256": "18a7ad85ce8e31cee4d5a9d1b8149bb3a41eea6c82e60eb3cf9cc5a0cd156779",
-    "manifestUrl": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.7.0/contracts/share-rubric-2.0.0-beta.2.json"
+    "manifestUrl": "https://sharescore.org/contracts/share-rubric-2.0.0-beta.2.json"
   },
   "adapter": {
     "name": "conductscience-data-public-record-mapping",
