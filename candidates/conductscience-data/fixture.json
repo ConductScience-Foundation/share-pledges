@@ -1,0 +1,60 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.7.0/schema/candidate-evidence-fixture-1.0.0.json",
+  "fixtureVersion": "1.0.0",
+  "repositoryId": "conductscience-data",
+  "sourceRecord": {
+    "id": "x3qr8-40733",
+    "version": 2,
+    "url": "https://data.conductscience.org/api/records/x3qr8-40733",
+    "fixtureStatus": "normalized_from_local_spike_not_publicly_deployed"
+  },
+  "sourceSnapshot": {
+    "ref": "https://data.conductscience.org/api/records/x3qr8-40733#version=2",
+    "sha256": "37aa3d18770b373739191efc3cb6ab5f156329de0ff18e145d5a47b446ee65ea",
+    "retrievedAt": "2026-07-29T23:16:32Z"
+  },
+  "adapter": {
+    "name": "conductscience-data-public-record",
+    "version": "0.1.0",
+    "sha256": "f7e217e9fb4879e268428132ec4a7b9901c4649d45c3049129ea78268ddbf800",
+    "computesScores": false
+  },
+  "signals": {
+    "candidateEvidence": [
+      "H5",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "E4"
+    ],
+    "missingEvidence": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "E1",
+      "E2",
+      "E3",
+      "E5"
+    ],
+    "terminalScoreStatusesAssigned": false
+  },
+  "limitations": [
+    "Candidate evidence is not a score and does not prove that any SHARE signal passes.",
+    "The source fixture came from a local Invenio foundation spike and is not publicly deployed.",
+    "The source record has no registered dataset DOI or verified preservation receipt.",
+    "The deployed ShareScore scorer must independently harvest the public record before production admission."
+  ]
+}

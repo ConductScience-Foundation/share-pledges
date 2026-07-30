@@ -1,0 +1,115 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.7.0/schema/candidate-pledge-1.0.0.json",
+  "candidatePledgeVersion": "1.0.0",
+  "registryVersion": "0.7.0",
+  "status": "draft",
+  "repository": {
+    "id": "conductscience-data",
+    "name": "ConductScience Data",
+    "operator": "ConductScience",
+    "publicOrigin": "https://data.conductscience.org",
+    "deploymentStatus": "pilot_fixture_not_publicly_deployed"
+  },
+  "rubric": {
+    "publicShareVersion": "2.0",
+    "rubricVersion": "2.0.0-beta.2",
+    "semanticContractSha256": "18a7ad85ce8e31cee4d5a9d1b8149bb3a41eea6c82e60eb3cf9cc5a0cd156779",
+    "manifestUrl": "https://raw.githubusercontent.com/ConductScience-Foundation/share-pledges/v0.7.0/contracts/share-rubric-2.0.0-beta.2.json"
+  },
+  "adapter": {
+    "name": "conductscience-data-public-record-mapping",
+    "version": "0.1.0",
+    "sourceCommit": "4d207d5afdcabc46c71c4e338573727c0032bbc6",
+    "sourceUrl": "https://raw.githubusercontent.com/ShuhanCS/sharescore/4d207d5afdcabc46c71c4e338573727c0032bbc6/integrations/conductscience-data/mappings/conductscience-data-public-record-1.0.0.json",
+    "sourceVisibility": "private",
+    "publicMirrorUrl": "https://sharescore.org/contracts/conductscience-data/adapter-mapping-0.1.0.json",
+    "publicMirrorStatus": "pending_release",
+    "rawSha256": "55adaf1ee7341c2ada484f5fb8427dfc2faed35cb8e248c2e922fa610cf64717",
+    "canonicalSha256": "f7e217e9fb4879e268428132ec4a7b9901c4649d45c3049129ea78268ddbf800"
+  },
+  "evidenceFixture": {
+    "name": "conductscience-data-expected-adapter-snapshot",
+    "version": "1.0.0",
+    "sourceCommit": "4d207d5afdcabc46c71c4e338573727c0032bbc6",
+    "sourceUrl": "https://raw.githubusercontent.com/ShuhanCS/sharescore/4d207d5afdcabc46c71c4e338573727c0032bbc6/integrations/conductscience-data/fixtures/expected-adapter-snapshot-1.0.0.json",
+    "sourceVisibility": "private",
+    "publicMirrorUrl": "https://sharescore.org/contracts/conductscience-data/expected-adapter-snapshot-1.0.0.json",
+    "publicMirrorStatus": "pending_release",
+    "rawSha256": "517dbf85d3fa4b2ff7c9db7b561e3264f3a4e5b8cf41c233a72266825aa33f0b",
+    "canonicalSha256": "57e5d6b8a144033ecd46d85c6931a1d0cd28e29856cff32f41f73719bb75eda9"
+  },
+  "signalEvidence": {
+    "denominator": 25,
+    "candidateEvidenceSignalIds": [
+      "H5",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "E4"
+    ],
+    "missingEvidenceSignalIds": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "E1",
+      "E2",
+      "E3",
+      "E5"
+    ],
+    "meaning": "Candidate evidence only; the deployed ShareScore scorer decides support, signal status, and points."
+  },
+  "attestation": {
+    "status": "operator_authored",
+    "source": "ConductScience product specification and local foundation spike",
+    "independentlyVerified": false
+  },
+  "publication": {
+    "registrySourceVisibility": "private",
+    "publicMirrorBaseUrl": "https://sharescore.org/contracts/conductscience-data/",
+    "publicMirrorStatus": "pending_release"
+  },
+  "productionAdmission": {
+    "admitted": false,
+    "productionUniverseChanged": false,
+    "blockingEvidence": [
+      "Public ConductScience Data API and landing page are not deployed.",
+      "Public file download and object-storage delivery are not verified.",
+      "No immutable ShareScore score-release receipt exists.",
+      "Dataset DOI and preservation evidence are not verified.",
+      "The adapter, fixture, and pledge do not yet have an unauthenticated public mirror."
+    ]
+  },
+  "scoreRelease": null,
+  "disclosure": {
+    "repositoryOperator": "ConductScience",
+    "sharescoreOperator": "ConductScience",
+    "registryPublisher": "ConductScience Foundation",
+    "commonOperation": true,
+    "scope": "ShareScore evaluates data-sharing quality and reuse-readiness, not scientific correctness.",
+    "conflict": "ConductScience operates both the candidate repository and ShareScore; this operator-authored pledge is not an independent third-party rating."
+  },
+  "metadata": {
+    "createdOn": "2026-07-30",
+    "updatedOn": "2026-07-30",
+    "maintainer": "ConductScience / ShareScore engineering",
+    "notes": [
+      "Registry 0.6.0 production pledges and record counts remain unchanged.",
+      "The candidate is excluded from comparisons until a public harvest and immutable score receipt pass release gates.",
+      "The registry publisher field records current repository provenance and does not redefine other foundation activities.",
+      "Private GitHub source identities are immutable maintainer provenance, not evidence of public accessibility."
+    ]
+  }
+}
