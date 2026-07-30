@@ -3,6 +3,29 @@
 All notable registry changes are documented here. Registry versions use
 [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] - 2026-07-30
+
+### Added
+
+- Added a strict, operator-authored ConductScience Data candidate pledge and
+  evidence fixture projection pinned to ShareScore adapter commit
+  `4d207d5afdcabc46c71c4e338573727c0032bbc6`.
+- Added candidate pledge and fixture schemas plus an offline, atomic,
+  deterministic builder.
+- Added machine-readable common-operation, metric-scope, and registry-publisher
+  disclosure.
+- Added explicit private-source and pending-public-mirror states so immutable
+  maintainer provenance cannot be mistaken for unauthenticated public access.
+
+### Preserved
+
+- The candidate is not admitted to a production score release and has no score,
+  ceiling, terminal signal results, DOI evidence, or preservation claim.
+- The registry `0.6.0` production universe remains exactly eleven repository
+  labels and `76,402,788` records.
+- All historical pledge, fixture, rubric, policy, migration, and score-release
+  artifacts remain unchanged.
+
 ## [0.6.0] - 2026-07-17
 
 ### Added
