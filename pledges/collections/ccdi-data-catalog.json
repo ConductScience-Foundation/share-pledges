@@ -1,0 +1,97 @@
+{
+  "collection_pledge_version": "1.0.0",
+  "status": "community_assessed",
+  "repository": {
+    "id": "ccdi-data-catalog",
+    "name": "Childhood Cancer Data Catalog",
+    "operator": "National Cancer Institute",
+    "url": "https://datacatalog.ccdi.cancer.gov/"
+  },
+  "source_snapshot": {
+    "scope": "complete-public-catalog",
+    "endpoint": "https://datacatalog.ccdi.cancer.gov/service/datasets/search",
+    "method": "POST",
+    "request_body": {
+      "pageInfo": {
+        "page": 1,
+        "pageSize": 500
+      }
+    },
+    "expected_record_count": 450,
+    "data_resources_endpoint": "https://datacatalog.ccdi.cancer.gov/service/dataresources/all"
+  },
+  "rubric": {
+    "version": "2.0.0-beta.2",
+    "semantic_contract_sha256": "18a7ad85ce8e31cee4d5a9d1b8149bb3a41eea6c82e60eb3cf9cc5a0cd156779",
+    "fixed_denominator": 25,
+    "points_per_present_signal": 4
+  },
+  "adapter": {
+    "id": "ccdi-data-catalog-public-metadata-v1",
+    "version": "1.0.0",
+    "implementation_commit": "d605259e50f2ebdc45aaa59ec088686cd060352a",
+    "implementation_url": "https://github.com/ConductScience-Foundation/share-implementation/blob/d605259e50f2ebdc45aaa59ec088686cd060352a/scoring/ccdi_catalog.py",
+    "profile_sha256": "b7cc268fa8792b720fed3a998710465c6ce31e526034861749346d678b95750d"
+  },
+  "supported_signals": {
+    "S4": {
+      "name": "Subject classification",
+      "fields": ["case_disease_diagnosis", "case_tumor_site"],
+      "rule": "at least one non-placeholder disease or tumor-site term",
+      "form_ids": ["S4.subject"],
+      "source_completeness": "complete"
+    },
+    "H1": {
+      "name": "Methods documentation",
+      "fields": ["sample_assay_method"],
+      "rule": "at least one non-placeholder assay-method term",
+      "form_ids": ["H1.methodology-field"],
+      "source_completeness": "complete"
+    },
+    "H5": {
+      "name": "Substantive description",
+      "fields": ["desc"],
+      "rule": "the SHARE substantive-description detector passes",
+      "form_ids": ["H5.substantive-description"],
+      "source_completeness": "complete"
+    },
+    "E1": {
+      "name": "Related publication",
+      "fields": ["published_in"],
+      "rule": "at least one nonblank publication relation is present",
+      "form_ids": ["E1.publication-relation"],
+      "source_completeness": "complete"
+    },
+    "E3": {
+      "name": "Funding information",
+      "fields": ["additional.Grant ID", "additional.Grant Name", "additional.Grant"],
+      "rule": "at least one nonblank grant value is present",
+      "form_ids": ["E3.funding-statement"],
+      "source_completeness": "complete"
+    }
+  },
+  "unsupported_signal_ids": [
+    "S1", "S2", "S3", "S5", "H2", "H3", "H4", "A1", "A2", "A3",
+    "A4", "A5", "R1", "R2", "R3", "R4", "R5", "E2", "E4", "E5"
+  ],
+  "ceiling": {
+    "supported_signal_count": 5,
+    "max_possible_score": 20,
+    "calculation": "supported_signal_count * points_per_present_signal"
+  },
+  "attestation": {
+    "status": "not_requested",
+    "method": null,
+    "attested_at": null
+  },
+  "metadata": {
+    "created_on": "2026-08-30",
+    "maintainer": "ConductScience Foundation",
+    "notes": [
+      "This is a community assessment of the public catalog surface, not repository attestation.",
+      "A dbGaP accession does not by itself prove consent, data-use, access, license, or file evidence.",
+      "Unsupported signals remain outside the collection's measurable ceiling and still receive zero under the fixed SHARE denominator.",
+      "The pledge does not authorize retrieval of patient-level or controlled-access data."
+    ]
+  }
+}

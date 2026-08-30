@@ -3,6 +3,22 @@
 All notable registry changes are documented here. Registry versions use
 [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] - 2026-08-30
+
+### Added
+
+- Added a community-assessed pledge for the complete 450-record CCDI Data
+  Catalog public metadata collection.
+- Bound five SHARE `2.0.0-beta.2` signals and a 20-point ceiling to the exact
+  `share-implementation` adapter commit and profile digest.
+- Added a focused partition and identity test for all 25 terminal signals.
+
+### Boundary
+
+- The pledge does not treat a dbGaP accession or repository URL as proof of
+  access, consent, data-use, license, or file evidence.
+- The pledge does not change the existing 11-repository global release.
+
 ## [0.6.0] - 2026-07-17
 
 ### Added

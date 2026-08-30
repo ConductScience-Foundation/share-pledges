@@ -1,5 +1,12 @@
 # SHARE Pledge Registry
 
+Version `0.7.0` adds the first named collection pledge while preserving the
+SHARE `2.0.0-beta.2` repository pledges from `0.6.0`. The collection pledge
+maps the complete public CCDI Data Catalog at
+`pledges/collections/ccdi-data-catalog.json`. It stays separate from the
+frozen 11-repository global score release and has a fixed-denominator evidence
+ceiling of 20 out of 100.
+
 Version `0.6.0` publishes SHARE `2.0.0-beta.2` repository pledges for the
 medium-broad compatibility policy used by ShareScore score release `0.4.0`.
 The practical change is a more permissive, SHARE 1.0-like mapping boundary:
