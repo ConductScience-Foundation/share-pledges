@@ -7,9 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ConductScience-Foundation/share-pledges/actions/workflows/ci.yml">
-    <img alt="CI Status" src="https://github.com/ConductScience-Foundation/share-pledges/actions/workflows/ci.yml/badge.svg">
-  </a>
+  <a href="https://github.com/ConductScience-Foundation/share-pledges/actions/workflows/ci.yml"><img alt="CI Status" src="https://github.com/ConductScience-Foundation/share-pledges/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Registry 0.6.0" src="https://img.shields.io/badge/registry-0.7.0-059669?labelColor=0F172A">
   <img alt="Rubric 2.0.0-beta.2" src="https://img.shields.io/badge/rubric-2.0.0--beta.2-1E42A8?labelColor=0F172A">
   <img alt="Repositories 11" src="https://img.shields.io/badge/repositories-11-D97706?labelColor=0F172A">
@@ -25,19 +23,9 @@ Built by **[Shuhan He](https://github.com/ShuhanCS)** (`https://github.com/Shuha
 <p align="center">
   <sub>ATTRIBUTED TO &amp; SUPPORTED BY</sub>
   <br/><br/>
-  <a href="https://conductscience.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/cs-badge-dark.svg">
-      <img alt="ConductScience" src="assets/cs-badge-light.svg" height="38" align="middle">
-    </picture>
-  </a>
+  <a href="https://conductscience.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cs-badge-dark.svg"><img alt="ConductScience" src="assets/cs-badge-light.svg" height="38" align="middle"></picture></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/ShuhanCS">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/shuhancs-badge-dark.svg">
-      <img alt="Shuhan He (@ShuhanCS)" src="assets/shuhancs-badge-light.svg" height="38" align="middle">
-    </picture>
-  </a>
+  <a href="https://github.com/ShuhanCS"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shuhancs-badge-dark.svg"><img alt="Shuhan He (@ShuhanCS)" src="assets/shuhancs-badge-light.svg" height="38" align="middle"></picture></a>
 </p>
 
 ---
