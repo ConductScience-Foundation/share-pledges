@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="SHARE Pledge Registry — Open Scientific Repository Capability Mappings">
+  <defs>
+    <linearGradient id="sp-bg-d" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="60%" stop-color="#101E33"/>
+      <stop offset="100%" stop-color="#132A3E"/>
+    </linearGradient>
+    <pattern id="sp-grid-d" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="16" fill="url(#sp-bg-d)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#sp-grid-d)"/>
+  <rect x="0" y="0" width="1200" height="5" rx="2" fill="#10B981"/>
+
+  <rect x="64" y="48" width="236" height="28" rx="14" fill="#064E3B" fill-opacity="0.55" stroke="#34D399" stroke-opacity="0.6"/>
+  <text x="182" y="66" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#A7F3D0">SHARE PLEDGES v0.7.0</text>
+  <rect x="312" y="48" width="166" height="28" rx="14" fill="#1E293B" stroke="#475569"/>
+  <text x="395" y="66" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#E2E8F0">MIT + CC0 DATA</text>
+
+  <text x="64" y="136" font-family="Inter, -apple-system, sans-serif" font-size="42" font-weight="800" letter-spacing="-0.8" fill="#F8FAFC">SHARE Pledge Registry</text>
+  <text x="64" y="176" font-family="Inter, -apple-system, sans-serif" font-size="18.5" fill="#CBD5E1">Open machine-readable capability mappings across 11 repositories</text>
+  <text x="64" y="202" font-family="Inter, -apple-system, sans-serif" font-size="18.5" fill="#CBD5E1">and 76.4M+ scientific records with commit-pinned SHA-256 receipts.</text>
+
+  <g transform="translate(64, 236)">
+    <rect x="0" y="0" width="144" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="72" y="21" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="600" fill="#6EE7B7">11 repositories</text>
+    <rect x="156" y="0" width="174" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="243" y="21" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="600" fill="#93C5FD">141 signal mappings</text>
+    <rect x="342" y="0" width="172" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="428" y="21" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="600" fill="#F8D458">0 external deps</text>
+  </g>
+
+  <!-- Right mini leaderboard -->
+  <g transform="translate(792, 42)">
+    <rect x="0" y="0" width="348" height="236" rx="14" fill="#162032" stroke="#334155" stroke-width="1.4"/>
+    <text x="22" y="30" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#6EE7B7">TOP BETA.2 SIGNAL CEILINGS</text>
+    <g transform="translate(22, 48)">
+      <text x="0" y="14" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#F8FAFC">EDI</text>
+      <rect x="92" y="3" width="176" height="12" rx="6" fill="#1E293B"/><rect x="92" y="3" width="155" height="12" rx="6" fill="#10B981"/>
+      <text x="304" y="14" text-anchor="end" font-family="ui-monospace, monospace" font-size="11.5" fill="#6EE7B7">88 / 100</text>
+
+      <text x="0" y="44" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#F8FAFC">OSF</text>
+      <rect x="92" y="33" width="176" height="12" rx="6" fill="#1E293B"/><rect x="92" y="33" width="141" height="12" rx="6" fill="#34D399"/>
+      <text x="304" y="44" text-anchor="end" font-family="ui-monospace, monospace" font-size="11.5" fill="#6EE7B7">80 / 100</text>
+
+      <text x="0" y="74" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#F8FAFC">Zenodo</text>
+      <rect x="92" y="63" width="176" height="12" rx="6" fill="#1E293B"/><rect x="92" y="63" width="134" height="12" rx="6" fill="#3B82F6"/>
+      <text x="304" y="74" text-anchor="end" font-family="ui-monospace, monospace" font-size="11.5" fill="#93C5FD">76 / 100</text>
+
+      <text x="0" y="104" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#F8FAFC">Dryad</text>
+      <rect x="92" y="93" width="176" height="12" rx="6" fill="#1E293B"/><rect x="92" y="93" width="127" height="12" rx="6" fill="#60A5FA"/>
+      <text x="304" y="104" text-anchor="end" font-family="ui-monospace, monospace" font-size="11.5" fill="#93C5FD">72 / 100</text>
+
+      <text x="0" y="134" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#F8FAFC">OpenNeuro</text>
+      <rect x="92" y="123" width="176" height="12" rx="6" fill="#1E293B"/><rect x="92" y="123" width="120" height="12" rx="6" fill="#F59E0B"/>
+      <text x="304" y="134" text-anchor="end" font-family="ui-monospace, monospace" font-size="11.5" fill="#FCD34D">68 / 100</text>
+
+      <text x="0" y="168" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">+ NASA, GEO, ClinicalTrials, SRA, OpenAIRE</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you reference SHARE repository capability pledges in your work, please cite this registry."
+title: "SHARE Pledge Registry: Open Machine-Readable Repository Capability Mappings for Scientific Data Sharing Quality"
+type: software
+version: 0.7.0
+date-released: 2026-08-30
+license: MIT
+repository-code: "https://github.com/ConductScience-Foundation/share-pledges"
+url: "https://sharescore.org"
+keywords:
+  - open-science
+  - data-repositories
+  - fair-data
+  - share-score
+  - metadata-standards
+  - zenodo
+  - dryad
+  - osf
+authors:
+  - given-names: Shuhan
+    family-names: He
+    affiliation: "ConductScience Foundation"
+    orcid: "https://orcid.org/0000-0002-9902-5077"
+  - given-names: Yijian Henry
+    family-names: He
+    affiliation: "ConductScience"
+  - given-names: Louise
+    family-names: Corscadden
+    affiliation: "ConductScience"
+  - name: "ConductScience Foundation"
+    website: "https://conductsciencefoundation.org"

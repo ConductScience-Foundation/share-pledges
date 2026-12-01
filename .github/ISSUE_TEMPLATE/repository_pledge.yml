@@ -1,0 +1,32 @@
+name: Repository Pledge Submission or Update
+description: Submit a new scientific repository capability pledge or update an existing mapping.
+labels: ["pledge"]
+body:
+  - type: input
+    id: repo_name
+    attributes:
+      label: Repository Name
+      placeholder: "e.g., Dataverse, Figshare, Dryad, Zenodo"
+    validations:
+      required: true
+  - type: input
+    id: api_url
+    attributes:
+      label: Official Metadata API / Schema URL
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: signals
+    attributes:
+      label: Signals and Evidence Surfaces
+      description: List which SHARE 2.0 signals (S1-E5) are exposed via official metadata fields or file manifests.
+    validations:
+      required: true
+  - type: textarea
+    id: sample_records
+    attributes:
+      label: Public Example Record URLs (2-5 records)
+      description: Full https:// URLs to representative public records for deterministic verification.
+    validations:
+      required: true
