@@ -3,6 +3,33 @@
 All notable registry changes are documented here. Registry versions use
 [Semantic Versioning](https://semver.org/).
 
+## [0.8.0] - 2026-12-21
+
+### Added
+
+- Added a strict, operator-authored ConductScience Data (`https://conductscience.org/data`,
+  DataCite prefix `10.55157/csd.*`) candidate pledge and evidence fixture projection
+  pinned to ShareScore adapter commit `4d207d5afdcabc46c71c4e338573727c0032bbc6`.
+- Added candidate pledge and fixture JSON Schemas plus an offline, atomic,
+  deterministic builder (`scripts/build_conductscience_data_candidate.py`) and
+  verification suite (`tests/test_conductscience_data_candidate.py`).
+- Added machine-readable conflict-of-interest, common-operation, metric-scope,
+  and registry-publisher disclosures alongside pointers to live 6-layer
+  metascoring and SHARE 2.0 (`CS-STD-002`) evaluation on
+  `https://conductscience.org/metrics`.
+- Added explicit private-source and pending-public-mirror states so immutable
+  maintainer provenance cannot be mistaken for unauthenticated public access.
+
+### Preserved
+
+- The candidate is not admitted to the frozen 11-repository global baseline and
+  assigns no terminal signal points inside the candidate manifest.
+- Registry `0.6.0` production pledges (`11` repository labels, `76,402,788`
+  records) and registry `0.7.0` (`pledges/collections/ccdi-data-catalog.json`,
+  `450` records) remain unchanged.
+- All historical pledge, fixture, rubric, policy, migration, and score-release
+  artifacts remain byte-for-byte unchanged.
+
 ## [0.7.0] - 2026-08-30
 
 ### Added
